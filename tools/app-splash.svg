@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="720" viewBox="1006 936 720 720">
+  <!-- Écran de lancement : l'icône et le nom, centrés par le storyboard sur le fond de l'app (LaunchScreen.storyboard). -->
+  <rect width="2732" height="2732" fill="#1f1d1a"/>
+  <defs><clipPath id="r"><rect x="1126" y="1016" width="480" height="480" rx="108"/></clipPath></defs>
+  <g clip-path="url(#r)"><g transform="translate(1126 1016) scale(0.46875)">
+  <!-- Icône de l'app : le cavalier du coach sur quatre cases d'échiquier, avec la bulle de ses commentaires -->
+  <rect width="1024" height="1024" fill="#ae8a68"/>
+  <rect width="512" height="512" fill="#ecd9b9"/>
+  <rect x="512" y="512" width="512" height="512" fill="#ecd9b9"/>
+  <g transform="translate(92 150) scale(18.2)"><g fill="none" fill-rule="evenodd" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path fill="#fff" d="M22 10c10.5 1 16.5 8 16 29H15c0-9 10-6.5 8-21"/><path fill="#fff" d="M24 18c.38 2.91-5.55 7.37-8 9-3 2-2.82 4.34-5 4-1.042-.94 1.41-3.04 0-3-1 0 .19 1.23-1 2-1 0-4.003 1-4-4 0-2 6-12 6-12s1.89-1.9 2-3.5c-.73-.994-.5-2-.5-3 1-1 3 2.5 3 2.5h2s.78-1.992 2.5-3c1 0 1 3 1 3"/><path fill="#000" d="M9.5 25.5a.5.5 0 1 1-1 0 .5.5 0 1 1 1 0m5.433-9.75a.5 1.5 30 1 1-.866-.5.5 1.5 30 1 1 .866.5"/></g></g>
+  <g>
+    <path d="M660 96h216c44 0 80 36 80 80v120c0 44-36 80-80 80H800l-84 78 10-78h-66c-44 0-80-36-80-80V176c0-44 36-80 80-80z" fill="#7fb069" stroke="#1f1d1a" stroke-width="26" stroke-linejoin="round"/>
+    <circle cx="690" cy="236" r="24" fill="#14210f"/><circle cx="768" cy="236" r="24" fill="#14210f"/><circle cx="846" cy="236" r="24" fill="#14210f"/>
+  </g>
+</g></g>
+  <text x="1366" y="1620" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="92" font-weight="700" fill="#ece7df">Coup par coup</text>
+</svg>

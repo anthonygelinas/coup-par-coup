@@ -1,0 +1,10 @@
+Coup par coup : composants tiers
+
+- Stockfish.js 19 (moteur d'échecs), chargé depuis unpkg.com : licence GPLv3.
+  https://github.com/nmrugg/stockfish.js
+- chess.js 1.4.0 (règles du jeu), chargé depuis cdn.jsdelivr.net : licence BSD 2-Clause.
+  https://github.com/jhlywa/chess.js
+- Images des pièces « cburnett » par Colin M.L. Burnett : licence GPLv2+.
+  https://github.com/lichess-org/lila/tree/master/public/piece/cburnett
+- Problèmes tactiques tirés de la base de Lichess : licence CC0 (domaine public).
+  https://database.lichess.org/#puzzles

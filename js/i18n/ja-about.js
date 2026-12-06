@@ -1,0 +1,20 @@
+// Traductions japonaises de la fenêtre « À propos » (js/about.js).
+export default {
+  "moteur d'échecs": 'チェスエンジン',
+  'règles du jeu': 'チェスのルール',
+  'dessin des pièces, par Colin M.L. Burnett': '駒のデザイン（Colin M.L. Burnett 作）',
+  'problèmes tactiques': 'タクティクス問題',
+  "enveloppe de l'app iOS": 'iOSアプリのラッパー',
+  'À propos': 'このアプリについて',
+  'Fermer': '閉じる',
+  'version {}': 'バージョン {0}',
+  'Voix du coach': 'コーチの声',
+  "La voix du coach est une voix de synthèse, générée par intelligence artificielle (OpenAI). Ce n'est pas la voix d'une personne.": 'コーチの声は、人工知能（OpenAI）で作られた合成音声です。実在の人の声ではありません。',
+  'Tes données': 'あなたのデータ',
+  'Tes parties, tes réglages et ta progression sont enregistrés uniquement sur cet appareil.': 'ゲーム、設定、進みぐあいは、この端末にだけ保存されます。',
+  'Logiciel libre': 'フリーソフトウェア',
+  "Coup par coup est un logiciel libre, distribué sous la licence publique générale GNU, version 3 (GPLv3). Tu as le droit de l'utiliser, de l'étudier, de le modifier et de le redistribuer aux conditions de cette licence. Il est fourni sans aucune garantie.": 'Coup par coup はフリーソフトウェア（自由ソフトウェア）で、GNU 一般公衆利用許諾書バージョン3（GPLv3）のもとで配布されています。このライセンスの条件にしたがって、使うこと、調べること、変えること、再配布することができます。保証は一切ありません。',
+  'Code source :': 'ソースコード：',
+  'Composants': 'コンポーネント',
+  'À propos et licences': 'このアプリについてとライセンス',
+};

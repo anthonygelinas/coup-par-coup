@@ -1,0 +1,20 @@
+// Espagnol. Textes de la fenêtre « À propos ». Clé : texte français du code ; valeur : traduction ({0}, {1}… = valeurs variables).
+export default {
+  "moteur d'échecs": "motor de ajedrez",
+  "règles du jeu": "reglas del juego",
+  "dessin des pièces, par Colin M.L. Burnett": "dibujo de las piezas, por Colin M.L. Burnett",
+  "problèmes tactiques": "problemas de táctica",
+  "enveloppe de l'app iOS": "envoltorio de la app para iOS",
+  "À propos": "Acerca de",
+  "Fermer": "Cerrar",
+  "version {}": "versión {0}",
+  "Voix du coach": "Voz del entrenador",
+  "La voix du coach est une voix de synthèse, générée par intelligence artificielle (OpenAI). Ce n'est pas la voix d'une personne.": "La voz del entrenador es una voz sintética, generada por inteligencia artificial (OpenAI). No es la voz de una persona.",
+  "Tes données": "Tus datos",
+  "Tes parties, tes réglages et ta progression sont enregistrés uniquement sur cet appareil.": "Tus partidas, tus ajustes y tu progreso se guardan únicamente en este dispositivo.",
+  "Logiciel libre": "Software libre",
+  "Coup par coup est un logiciel libre, distribué sous la licence publique générale GNU, version 3 (GPLv3). Tu as le droit de l'utiliser, de l'étudier, de le modifier et de le redistribuer aux conditions de cette licence. Il est fourni sans aucune garantie.": "Coup par coup es software libre, distribuido bajo la Licencia Pública General de GNU, versión 3 (GPLv3). Tienes derecho a usarlo, estudiarlo, modificarlo y redistribuirlo según las condiciones de esa licencia. Se ofrece sin ninguna garantía.",
+  "Code source :": "Código fuente:",
+  "Composants": "Componentes",
+  "À propos et licences": "Acerca de y licencias",
+};

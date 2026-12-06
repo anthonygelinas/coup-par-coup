@@ -1,0 +1,20 @@
+// Traductions allemandes de la fenêtre « À propos » (js/about.js).
+export default {
+  "moteur d'échecs": 'Schach-Engine',
+  'règles du jeu': 'Spielregeln',
+  'dessin des pièces, par Colin M.L. Burnett': 'Figurenzeichnungen von Colin M.L. Burnett',
+  'problèmes tactiques': 'Taktikaufgaben',
+  "enveloppe de l'app iOS": 'Hülle der iOS-App',
+  'À propos': 'Über die App',
+  'Fermer': 'Schließen',
+  'version {}': 'Version {0}',
+  'Voix du coach': 'Stimme des Coachs',
+  "La voix du coach est une voix de synthèse, générée par intelligence artificielle (OpenAI). Ce n'est pas la voix d'une personne.": 'Die Stimme des Coachs ist eine synthetische Stimme, die mit künstlicher Intelligenz (OpenAI) erzeugt wurde. Es ist nicht die Stimme eines Menschen.',
+  'Tes données': 'Deine Daten',
+  'Tes parties, tes réglages et ta progression sont enregistrés uniquement sur cet appareil.': 'Deine Partien, deine Einstellungen und dein Fortschritt werden nur auf diesem Gerät gespeichert.',
+  'Logiciel libre': 'Freie Software',
+  "Coup par coup est un logiciel libre, distribué sous la licence publique générale GNU, version 3 (GPLv3). Tu as le droit de l'utiliser, de l'étudier, de le modifier et de le redistribuer aux conditions de cette licence. Il est fourni sans aucune garantie.": 'Coup par coup ist freie Software, veröffentlicht unter der GNU General Public License, Version 3 (GPLv3). Du darfst sie unter den Bedingungen dieser Lizenz nutzen, untersuchen, verändern und weitergeben. Sie wird ohne jede Gewährleistung bereitgestellt.',
+  'Code source :': 'Quellcode:',
+  'Composants': 'Komponenten',
+  'À propos et licences': 'Über die App und Lizenzen',
+};

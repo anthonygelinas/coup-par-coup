@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Coup par coup</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-head">
+    <button id="btnBrand" class="brand" title="Revenir à l'accueil">
+      <span class="brand-logo">♞</span>
+      <span>Coup par coup</span>
+    </button>
+    <span id="modeTitle"></span>
+    <nav class="head-tools at-home" id="headTools">
+      <button id="btnHome" class="with-icon" title="Revenir à l'accueil pour changer de mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.500 12 3l9 7.500"/><path d="M5 9.500V20h14V9.500"/><path d="M10 20v-6h4v6"/></svg><span>Accueil</span></button>
+      <button id="btnNew" class="with-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.300 6.600"/><path d="M20 4v7h-7"/></svg><span id="btnNewLabel">Nouvelle partie</span></button>
+      <button id="btnSettings" class="with-icon" title="Réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>Réglages</span></button>
+    </nav>
+    <div class="profile-menu" id="profileMenu">
+      <button id="btnProfile" class="with-icon" aria-haspopup="true" aria-expanded="false" title="Profils"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span id="profileName"></span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="profile-panel" id="profilePanel" role="group" aria-label="Profils" hidden></div>
+    </div>
+    <button id="btnMenu" class="menu-btn" aria-label="Menu" aria-controls="headTools" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </header>
+
+  <section id="home">
+    <div class="home-box" id="homeMenu">
+      <header class="home-head">
+        <h1 id="homeTitle">Que veux-tu faire aujourd'hui ?</h1>
+        <p>Les échecs avec un coach qui commente tes coups.</p>
+      </header>
+      <button class="resume" id="homeResume" hidden></button>
+      <div class="session-card" id="homeSession"></div>
+      <div class="mode-grid" id="modeGrid"></div>
+      <div class="theme-picks" id="homeThemes" role="group" aria-label="Thème"></div>
+      <p class="home-status" id="homeStatus"></p>
+    </div>
+
+    <div class="home-box wizard" id="wizard" hidden>
+      <div class="wiz-top">
+        <button id="wizBack" class="ghost">← Accueil</button>
+        <span class="wiz-steps" id="wizSteps"></span>
+      </div>
+      <h2 id="wizTitle"></h2>
+      <p class="wiz-sub" id="wizSub"></p>
+      <div class="wiz-options" id="wizOptions"></div>
+      <button class="ghost wiz-adv-toggle" id="wizAdvToggle" aria-expanded="false">Afficher les options avancées</button>
+      <div id="wizAdvanced" hidden></div>
+      <div class="wiz-nav">
+        <button id="wizPrev">Précédent</button>
+        <button id="wizNext" class="primary">Suivant</button>
+      </div>
+    </div>
+
+    <div class="home-box wizard" id="pathBox" hidden>
+      <div class="wiz-top">
+        <button id="pathBack" class="ghost">← Accueil</button>
+      </div>
+      <h2>Mon parcours</h2>
+      <p class="wiz-sub">Les étapes à suivre dans l'ordre, du plus utile au plus avancé. La séance du jour te propose toujours la suivante.</p>
+      <div id="pathBody"></div>
+    </div>
+  </section>
+
+
+  <main hidden>
+    <section class="board-col">
+      <div class="tag" id="topTag"></div>
+      <div class="board-row">
+        <div id="evalbar" title="Évaluation de la position">
+          <div id="evalfill"></div>
+          <span id="evaltext"></span>
+        </div>
+        <div id="board"></div>
+      </div>
+      <div class="tag" id="bottomTag"></div>
+    </section>
+
+    <aside>
+      <div class="card coach" id="coach">
+        <div class="coach-head">
+          <div class="avatar">♞</div>
+          <div>
+            <div class="coach-name">Coach</div>
+            <div class="badge" id="coachBadge"></div>
+          </div>
+          <div class="tools">
+            <button id="btnSound" class="sound-btn" aria-pressed="true"><i id="btnSoundIcon"></i><span id="btnSoundLabel" class="sr-only">Son</span></button>
+            <button id="btnUndo" title="Reculer d'un coup (flèche gauche)" aria-label="Reculer d'un coup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.500a5.500 5.500 0 0 1 0 11H11"/></svg></button>
+            <button id="btnRedo" title="Avancer d'un coup (flèche droite)" aria-label="Avancer d'un coup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.500a5.500 5.500 0 0 0 0 11H13"/></svg></button>
+            <button id="btnHint" class="hint-btn" title="Indice" aria-label="Indice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21.500h4"/><path d="M12 2.500a6 6 0 0 0-3.600 10.800c.7.500 1.100 1.300 1.100 2.200h5c0-.9.400-1.700 1.100-2.200A6 6 0 0 0 12 2.500z"/></svg></button>
+          </div>
+        </div>
+        <div id="coachMsg"></div>
+        <p id="routine" class="routine" hidden></p>
+        <button type="button" id="chatExplain" title="Le coach explique ton dernier coup, ou la position" hidden>Explique-moi</button>
+        <div id="demo" hidden></div>
+        <div id="coachActions"></div>
+        <div id="sessionBar" class="session-bar" hidden></div>
+        <form id="chat" hidden>
+          <div class="composer">
+            <input id="chatInput" type="text" placeholder="Pose une question au coach" autocomplete="off" enterkeyhint="send">
+            <button type="button" id="chatMic" title="Parler au coach" aria-label="Parler au coach" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg></button>
+            <button type="submit" id="chatSend" title="Envoyer" aria-label="Envoyer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card openings" id="openingPanel" hidden>
+        <label class="row">
+          <span>Ouverture</span>
+          <select id="openingSelect"></select>
+        </label>
+        <div class="stages">
+          <button id="stageLearn" title="Le coach montre chaque coup et l'explique">1. Apprendre</button>
+          <button id="stagePractice" title="À toi de retrouver les coups, sans flèche">2. Pratiquer</button>
+        </div>
+        <div id="lineList"></div>
+      </div>
+
+      <div class="card openings" id="tacticsPanel" hidden>
+        <label class="row">
+          <span>Thème</span>
+          <select id="tacTheme"></select>
+        </label>
+        <div class="row">
+          <span id="tacProgress" class="muted"></span>
+          <button id="tacSkip">Autre problème</button>
+        </div>
+      </div>
+
+      <div class="card openings" id="trapsPanel" hidden>
+        <div class="list" id="trapList"></div>
+      </div>
+
+      <div class="card openings" id="endgamePanel" hidden>
+        <div class="list" id="endgameList"></div>
+      </div>
+
+      <div class="card openings" id="lessonPanel" hidden>
+        <div class="list" id="lessonList"></div>
+      </div>
+
+      <div class="card eval-card" id="evalCard">
+        <div class="ec-row">
+          <span class="ec-cap">Ta position</span>
+          <strong id="ecWord">…</strong>
+          <span class="ec-values" id="ecValues"></span>
+        </div>
+        <div class="ev-track"><i class="seg" id="ecSeg"></i><i class="dot from" id="ecFrom" hidden></i><i class="dot to" id="ecTo" style="left:50%"></i></div>
+      </div>
+      <div class="card moves-card">
+        <div id="openingName"></div>
+        <div class="moves" id="moves"></div>
+      </div>
+    </aside>
+  </main>
+
+  <div id="settingsModal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-head">
+        <h2 id="settingsTitle">Réglages</h2>
+        <button id="settingsClose" class="ghost" aria-label="Fermer">✕</button>
+      </div>
+      <div id="settingsSlot">
+      <div class="card settings" id="settings">
+        <label class="row" for="elo">
+          <span>Force de l'adversaire</span>
+          <strong id="eloLabel"></strong>
+        </label>
+        <input type="range" id="elo" min="800" max="3200" step="100">
+        <label class="row" title="En dessous de ce seuil, le coach reste bref : pas de flèches ni de suites de coups">
+          <span>Le coach détaille</span>
+          <select id="detail">
+            <option value="all">Tout, même les petits écarts</option>
+            <option value="mistakes">Les erreurs et les gaffes</option>
+            <option value="blunders">Seulement les gaffes</option>
+          </select>
+        </label>
+        <label class="row" for="maxLine" title="Nombre de coups montrés dans « Meilleure suite » et « Après ton coup, attends-toi à »">
+          <span>Coups à prévoir dans les suites</span>
+          <strong id="maxLineLabel"></strong>
+        </label>
+        <input type="range" id="maxLine" min="1" max="8" step="1">
+        <label class="row in-game">
+          <span>Ma couleur (prochaine partie)</span>
+          <select id="color">
+            <option value="w">Blancs</option>
+            <option value="b">Noirs</option>
+            <option value="r">Au hasard</option>
+          </select>
+        </label>
+        <label class="row check">
+          <span>Mettre en pause quand je fais une erreur</span>
+          <input type="checkbox" id="pause">
+        </label>
+        <label class="row" title="Avant ton coup, le coach regarde ce que ton adversaire attaque ou menace : il peut te prévenir, ou te le faire chercher">
+          <span>Aide sur les menaces</span>
+          <select id="threatHelp">
+            <option value="warn">M'avertir de toute pièce attaquée</option>
+            <option value="ask">Me faire chercher toute pièce attaquée</option>
+            <option value="serious">Me questionner sur les menaces graves</option>
+            <option value="off">Aucune aide</option>
+          </select>
+        </label>
+        <label class="row check" title="Avant chaque coup, le coach compte les échecs et les prises possibles, pour prendre l'habitude de les regarder">
+          <span>Rappeler la routine avant de jouer</span>
+          <input type="checkbox" id="routineOn">
+        </label>
+        <label class="row check" title="Quand ton coup suit un principe (sortir une pièce, contrôler le centre, roquer), le coach te félicite et nomme ce principe">
+          <span>Féliciter les bons réflexes</span>
+          <input type="checkbox" id="encourage">
+        </label>
+        <label class="row check" title="Après une victoire, l'adversaire devient un peu plus fort ; après une défaite, un peu moins">
+          <span>Ajuster la force de l'adversaire à mes résultats</span>
+          <input type="checkbox" id="autoLevel">
+        </label>
+        <label class="row check" title="Après trois parties sans pièce laissée en prise, le coach allège son aide ; si les oublis reviennent, il la renforce">
+          <span>Ajuster l'aide du coach à mes progrès</span>
+          <input type="checkbox" id="autoHelp">
+        </label>
+        <label class="row check keep">
+          <span>Le coach parle</span>
+          <input type="checkbox" id="voice">
+        </label>
+        <label class="row keep" id="voiceRow" hidden>
+          <span>Voix</span>
+          <select id="voiceName"></select>
+        </label>
+        <label class="row check">
+          <span>Afficher la barre d'évaluation</span>
+          <input type="checkbox" id="showEval">
+        </label>
+        <label class="row keep" title="Chaque thème change les couleurs et redessine quelques pièces">
+          <span>Thème</span>
+          <select id="theme">
+            <option value="classic">Classique</option>
+            <option value="licorne">Licornes (rose et mauve)</option>
+            <option value="sorcier">Sorciers (bleu nuit et or)</option>
+            <option value="hockey">Hockey (glace et bleu marine)</option>
+          </select>
+        </label>
+      </div>
+      </div>
+      <div class="modal-foot">
+        <button id="settingsCancel">Annuler</button>
+        <button id="settingsApply" class="primary">Appliquer</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="promo" hidden>
+    <div class="promo-box" id="promoBox"></div>
+  </div>
+
+  <script type="module" src="js/boot.js"></script>
+</body>
+</html>

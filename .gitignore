@@ -1,0 +1,13 @@
+node_modules/
+.env
+.DS_Store
+.claude/settings.local.json
+www/
+ios/build/
+ios/build-tests/
+tests/resultats/
+# Produits ou propres à une machine : enregistrements de la voix, projet Xcode, fiche et captures App Store
+audio/
+online/audio/
+ios/
+appstore/

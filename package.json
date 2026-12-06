@@ -1,0 +1,31 @@
+{
+  "name": "echecs-coach",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Jeu d'échecs contre un coach (Stockfish) qui commente les coups",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "voix": "node --env-file-if-exists=.env tools/record-voice.mjs",
+    "ipad": "HOST=0.0.0.0 PORT=5174 node --env-file-if-exists=.env server.mjs",
+    "paquets": "node tools/pack-audio.mjs",
+    "app": "node tools/build-app.mjs",
+    "ios": "npm run app && cap sync ios",
+    "ios:ouvrir": "cap open ios",
+    "voix:en": "COACH_LANG=en node --env-file-if-exists=.env tools/record-voice.mjs",
+    "captures": "node tools/screenshots.mjs",
+    "test:ios": "node tools/test-ios.mjs",
+    "voix:es": "COACH_LANG=es node --env-file-if-exists=.env tools/record-voice.mjs",
+    "voix:de": "COACH_LANG=de node --env-file-if-exists=.env tools/record-voice.mjs",
+    "voix:zh": "COACH_LANG=zh node --env-file-if-exists=.env tools/record-voice.mjs",
+    "voix:ja": "COACH_LANG=ja node --env-file-if-exists=.env tools/record-voice.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.1.0",
+    "@capacitor/core": "^9.1.0",
+    "@capacitor/ios": "^9.1.0"
+  }
+}
