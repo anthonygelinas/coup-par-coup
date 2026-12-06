@@ -4,7 +4,7 @@ Dernière mise à jour : 6 décembre 2026 · Last updated: December 6, 2026
 
 ## Français
 
-Coup par coup est un jeu d'échecs avec un coach, conçu pour apprendre à tout âge. Cette politique
+Chess Coach est un jeu d'échecs avec un coach, conçu pour apprendre à tout âge. Cette politique
 s'applique à l'app iOS.
 
 **L'app ne collecte aucune donnée.** Elle ne demande ni compte, ni nom réel, ni adresse courriel.
@@ -35,7 +35,7 @@ sa date.
 
 ## English
 
-Coup par coup is a chess game with a coach, made for learning at any age. This policy applies to
+Chess Coach is a chess game with a coach, made for learning at any age. This policy applies to
 the iOS app.
 
 **The app collects no data.** It asks for no account, no real name and no email address. It

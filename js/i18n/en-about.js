@@ -13,7 +13,7 @@ export default {
   'Tes données': 'Your data',
   'Tes parties, tes réglages et ta progression sont enregistrés uniquement sur cet appareil.': 'Your games, settings and progress are saved on this device only.',
   'Logiciel libre': 'Free software',
-  "Coup par coup est un logiciel libre, distribué sous la licence publique générale GNU, version 3 (GPLv3). Tu as le droit de l'utiliser, de l'étudier, de le modifier et de le redistribuer aux conditions de cette licence. Il est fourni sans aucune garantie.": 'Coup par coup is free software, released under the GNU General Public License, version 3 (GPLv3). You may use, study, modify and redistribute it under the terms of that licence. It comes with no warranty.',
+  "Chess Coach est un logiciel libre, distribué sous la licence publique générale GNU, version 3 (GPLv3). Tu as le droit de l'utiliser, de l'étudier, de le modifier et de le redistribuer aux conditions de cette licence. Il est fourni sans aucune garantie.": 'Chess Coach is free software, released under the GNU General Public License, version 3 (GPLv3). You may use, study, modify and redistribute it under the terms of that licence. It comes with no warranty.',
   'Code source :': 'Source code:',
   'Composants': 'Components',
   'À propos et licences': 'About and licences',

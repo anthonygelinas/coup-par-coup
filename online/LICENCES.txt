@@ -1,4 +1,4 @@
-Coup par coup : composants tiers
+Chess Coach : composants tiers
 
 - Stockfish.js 19 (moteur d'échecs), chargé depuis unpkg.com : licence GPLv3.
   https://github.com/nmrugg/stockfish.js

@@ -30,13 +30,13 @@ function build() {
         <button id="aboutClose" class="ghost" aria-label="${t`Fermer`}">✕</button>
       </div>
       <div class="about-body">
-        <p><b>Coup par coup</b> · ${t`version ${VERSION}`}</p>
+        <p><b>Chess Coach</b> · ${t`version ${VERSION}`}</p>
         <h3>${t`Voix du coach`}</h3>
         <p>${t`La voix du coach est une voix de synthèse, générée par intelligence artificielle (OpenAI). Ce n'est pas la voix d'une personne.`}</p>
         <h3>${t`Tes données`}</h3>
         <p>${t`Tes parties, tes réglages et ta progression sont enregistrés uniquement sur cet appareil.`}</p>
         <h3>${t`Logiciel libre`}</h3>
-        <p>${t`Coup par coup est un logiciel libre, distribué sous la licence publique générale GNU, version 3 (GPLv3). Tu as le droit de l'utiliser, de l'étudier, de le modifier et de le redistribuer aux conditions de cette licence. Il est fourni sans aucune garantie.`}</p>
+        <p>${t`Chess Coach est un logiciel libre, distribué sous la licence publique générale GNU, version 3 (GPLv3). Tu as le droit de l'utiliser, de l'étudier, de le modifier et de le redistribuer aux conditions de cette licence. Il est fourni sans aucune garantie.`}</p>
         <p>${t`Code source :`} ${link(SOURCE_URL, SOURCE_URL.replace('https://', ''))}</p>
         <h3>${t`Composants`}</h3>
         <ul>${PARTS.map(([name, role, licence, url]) => `<li>${link(url, name)} : ${role} (${licence})</li>`).join('')}</ul>

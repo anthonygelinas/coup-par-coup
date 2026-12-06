@@ -1,5 +1,7 @@
 // Suite de tests jouée DANS l'app iOS (simulateur iPhone et iPad). Lancer : npm run test:ios
 //
+// Version simplifiée : npm run test:ios:rapide (iPhone seulement, français et anglais, un seul mode).
+//
 // tools/test-ios.mjs ajoute ce fichier à une copie de test de l'app, la lance dans chaque simulateur et lit les
 // lignes « [TEST] » que la suite écrit dans la console. Le fichier n'est jamais livré : la copie de test est
 // remplacée par le contenu normal à la fin.
@@ -10,7 +12,9 @@
 
 (() => {
   const KEY = 'test-suite';
-  const LANGS = ['fr', 'en', 'es', 'de', 'zh', 'ja'];
+  // Version simplifiée (npm run test:ios:rapide) : deux langues et un seul mode, pour un contrôle en deux minutes.
+  const QUICK = !!window.TEST_RAPIDE;
+  const LANGS = QUICK ? ['fr', 'en'] : ['fr', 'en', 'es', 'de', 'zh', 'ja'];
   const run = JSON.parse(localStorage.getItem(KEY) || '{"step":0,"pass":0,"fail":0}');
   const save = () => localStorage.setItem(KEY, JSON.stringify(run));
   const errors = [];
@@ -120,7 +124,7 @@
     check(`${tag()} aucune erreur JavaScript`, errors.length === 0, errors.join(' | '));
   }
 
-  const MODES = [[2, 'ouvertures'], [3, 'tactiques'], [4, 'pièges'], [5, 'finales'], [6, 'leçons']];
+  const MODES = QUICK ? [[3, 'tactiques']] : [[2, 'ouvertures'], [3, 'tactiques'], [4, 'pièges'], [5, 'finales'], [6, 'leçons']];
   async function modeStep(index, name) {
     await until(() => q('#modeGrid .mode-card'), 15000);
     check(`mode ${name} : démarrage`, await startMode(index));

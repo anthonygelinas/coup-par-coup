@@ -2,6 +2,7 @@
 //
 //   npm run test:ios                 iPhone et iPad
 //   npm run test:ios -- "iPhone 17"  un seul simulateur, par son nom
+//   npm run test:ios:rapide          version simplifiée : iPhone seulement, deux langues, un mode (deux minutes)
 //
 // Déroulement : prépare le contenu de l'app (npm run ios), y ajoute la suite (tests/ios-suite.js), construit
 // l'app pour le simulateur, puis pour chaque appareil : installe une app neuve, la lance et lit les lignes
@@ -20,7 +21,9 @@ const run = promisify(execFile);
 const env = { ...process.env, DEVELOPER_DIR: process.env.DEVELOPER_DIR || '/Applications/Xcode.app/Contents/Developer' };
 const sh = (cmd, args, opts = {}) => run(cmd, args, { cwd: root, env, maxBuffer: 64 * 1024 * 1024, ...opts });
 const BUNDLE = JSON.parse(await readFile(join(root, 'capacitor.config.json'), 'utf8')).appId;
-const DEVICES = process.argv.slice(2).length ? process.argv.slice(2) : ['iPhone 17 Pro', 'iPad (A16)'];
+const quick = process.argv.includes('--rapide');
+const named = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+const DEVICES = named.length ? named : quick ? ['iPhone 17 Pro'] : ['iPhone 17 Pro', 'iPad (A16)'];
 const TIMEOUT = 8 * 60 * 1000;   // par appareil
 const publicDir = join(root, 'ios/App/App/public');
 const derived = join(root, 'ios/build-tests');
@@ -69,7 +72,7 @@ try {
   await mkdir(join(publicDir, 'tests'), { recursive: true });
   await cp(join(root, 'tests/ios-suite.js'), join(publicDir, 'tests/ios-suite.js'));
   const page = await readFile(join(publicDir, 'index.html'), 'utf8');
-  await writeFile(join(publicDir, 'index.html'), page.replace('<head>', '<head>\n  <script src="tests/ios-suite.js"></script>'));
+  await writeFile(join(publicDir, 'index.html'), page.replace('<head>', `<head>\n  ${quick ? '<script>window.TEST_RAPIDE = true;</script>' : ''}<script src="tests/ios-suite.js"></script>`));
 
   console.log('Construction de l\'app pour le simulateur…');
   await sh('xcodebuild', ['-project', 'ios/App/App.xcodeproj', '-scheme', 'App', '-configuration', 'Debug', '-sdk', 'iphonesimulator',

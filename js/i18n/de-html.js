@@ -1,7 +1,7 @@
 // Traductions allemandes (html). Clé : le texte français, avec {} à la place de chaque valeur insérée.
 // Valeur : le texte allemand, avec {0}, {1}… pour ces mêmes valeurs, dans l'ordre voulu.
 // Ici : les textes écrits en dur dans index.html (contenu, title, placeholder, aria-label).
-// Le nom de l'app (« Coup par coup »), « Coach » et les symboles ne sont pas traduits.
+// Le nom de l'app (« Chess Coach ») et les symboles ne sont pas traduits.
 export default {
   // En-tête
   "Revenir à l'accueil": 'Zurück zur Startseite',

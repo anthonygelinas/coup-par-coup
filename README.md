@@ -1,4 +1,6 @@
-# Coup par coup
+# Chess Coach
+
+Nom de code du projet : Coup par coup.
 
 Un jeu d'échecs avec un coach qui commente chaque coup : parties contre le moteur, ouvertures,
 problèmes tactiques, pièges d'ouverture, finales et leçons.
@@ -6,12 +8,12 @@ Interface en français, anglais, espagnol, allemand, chinois et japonais. Versio
 
 ## Pourquoi ce projet
 
-L'objectif de Coup par coup est de faciliter l'apprentissage des échecs, chez les enfants comme chez
+L'objectif de Chess Coach est de faciliter l'apprentissage des échecs, chez les enfants comme chez
 les adultes.
 
 ## Licence
 
-Coup par coup est un logiciel libre : tu peux le redistribuer et le modifier selon les termes de la
+Chess Coach est un logiciel libre : tu peux le redistribuer et le modifier selon les termes de la
 licence publique générale GNU, version 3 (GPLv3), telle que publiée par la Free Software Foundation.
 Il est distribué dans l'espoir qu'il sera utile, mais SANS AUCUNE GARANTIE. Le texte complet de la
 licence est dans le fichier [LICENSE](LICENSE).
@@ -60,6 +62,7 @@ npx cap add ios      # crée le projet Xcode (dossier ios/), une seule fois
 npm run ios          # prépare le contenu (dossier www/) et le copie dans le projet Xcode
 npm run ios:ouvrir   # ouvre le projet dans Xcode
 npm run test:ios     # joue la suite de tests dans les simulateurs iPhone et iPad
+npm run test:ios:rapide   # version simplifiée : iPhone, deux langues, deux minutes
 ```
 
 Le projet Xcode n'est pas dans le dépôt : Capacitor le crée à partir de `capacitor.config.json`. L'icône et

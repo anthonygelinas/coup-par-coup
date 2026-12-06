@@ -120,7 +120,7 @@ createServer(async (req, res) => {
     res.end('Introuvable');
   }
 }).listen(port, host, () => {
-  console.log(`Coup par coup : http://localhost:${port}`);
+  console.log(`Chess Coach : http://localhost:${port}`);
   console.log(client ? `Discussion avec le coach activée (${MODEL}).` : 'Discussion avec le coach désactivée : pas de clé ANTHROPIC_API_KEY (voir .env.example).');
   console.log(voiceAvailable() ? `Voix en ligne activée (${voiceConfig().name}, ${voiceConfig().model}).` : 'Voix en ligne désactivée : pas de OPENAI_API_KEY, ni de ELEVENLABS_API_KEY avec ELEVENLABS_VOICE_ID (voir .env.example).');
   if (host !== '127.0.0.1') {
