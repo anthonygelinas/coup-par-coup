@@ -1,7 +1,7 @@
 // Traductions japonaises (html). Clé : le texte français, avec {} à la place de chaque valeur insérée.
 // Valeur : le texte japonais, avec {0}, {1}… pour ces mêmes valeurs, dans l'ordre voulu.
 // Ici : les textes écrits en dur dans index.html (contenu, title, placeholder, aria-label).
-// Le nom de l'app (« Chess Coach ») et les symboles ne sont pas traduits.
+// Le nom de l'app (« Chouki Chess ») et les symboles ne sont pas traduits.
 export default {
   // En-tête
   "Revenir à l'accueil": 'ホームにもどる',
@@ -96,5 +96,4 @@ export default {
   "Les étapes à suivre dans l'ordre, du plus utile au plus avancé. La séance du jour te propose toujours la suivante.": 'いちばん役に立つものから上級のものへ、順番に進むステージです。今日の練習では、いつも次のステージが出てきます。',
   "Ajuster l'aide du coach à mes progrès": 'コーチの助けをわたしの上達に合わせる',
   'Après trois parties sans pièce laissée en prise, le coach allège son aide ; si les oublis reviennent, il la renforce': '3ゲーム続けて駒をタダで取られなければ、コーチは助けを少なくします。見落としがまた増えたら、助けを増やします',
-  "Coach": "コーチ",
 };

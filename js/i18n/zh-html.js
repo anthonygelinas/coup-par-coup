@@ -75,5 +75,4 @@ export default {
   "Les étapes à suivre dans l'ordre, du plus utile au plus avancé. La séance du jour te propose toujours la suivante.": "按顺序完成各个阶段，从最有用的到最进阶的。每日训练总会为你安排下一个阶段。",
   "Ajuster l'aide du coach à mes progrès": "根据我的进步调整教练的帮助",
   "Après trois parties sans pièce laissée en prise, le coach allège son aide ; si les oublis reviennent, il la renforce": "连续三局没有白丢棋子，教练就会减少帮助；如果又开始疏忽，教练会重新加强帮助",
-  "Coach": "教练",
 };

@@ -1,7 +1,7 @@
 // Traductions allemandes (html). Clé : le texte français, avec {} à la place de chaque valeur insérée.
 // Valeur : le texte allemand, avec {0}, {1}… pour ces mêmes valeurs, dans l'ordre voulu.
 // Ici : les textes écrits en dur dans index.html (contenu, title, placeholder, aria-label).
-// Le nom de l'app (« Chess Coach ») et les symboles ne sont pas traduits.
+// Le nom de l'app (« Chouki Chess ») et les symboles ne sont pas traduits.
 export default {
   // En-tête
   "Revenir à l'accueil": 'Zurück zur Startseite',
@@ -96,5 +96,4 @@ export default {
   "Les étapes à suivre dans l'ordre, du plus utile au plus avancé. La séance du jour te propose toujours la suivante.": 'Die Etappen der Reihe nach, vom Nützlichsten zum Fortgeschrittensten. Das Tagestraining schlägt dir immer die nächste vor.',
   "Ajuster l'aide du coach à mes progrès": 'Hilfe des Coachs an meinen Fortschritt anpassen',
   'Après trois parties sans pièce laissée en prise, le coach allège son aide ; si les oublis reviennent, il la renforce': 'Nach drei Partien ohne hängen gelassene Figur nimmt der Coach seine Hilfe zurück; kommen die Versehen wieder, verstärkt er sie',
-  "Coach": "Coach",
 };

@@ -62,7 +62,7 @@ const settings = {
 //             un chapeau pointu, les tours un toit de tour de magicien et les dames une couronne dorée.
 //   hockey : glace et bleu marine ; seuls les pions changent, ce sont de petits joueurs avec casque et bâton.
 const THEME_LIST = {
-  classic: { name: t`Classique`, emblem: '♞', pieces: '' },
+  classic: { name: t`Classique`, emblem: '♞', icon: 'pieces/app-icon.svg', pieces: '' },   // icon : l'icône de l'app, dans les bulles
   licorne: { name: t`Licornes`, emblem: '🦄', pieces: 'nqk' },
   sorcier: { name: t`Sorciers`, emblem: '🧙', pieces: 'nbrq' },
   hockey: { name: t`Hockey`, emblem: '🏒', pieces: 'p' },
@@ -77,7 +77,10 @@ function applyTheme() {
   const theme = THEME_LIST[settings.theme];
   if (settings.theme === 'classic') delete document.documentElement.dataset.theme;
   else document.documentElement.dataset.theme = settings.theme;
-  for (const el of document.querySelectorAll('.brand-logo, .avatar')) el.textContent = theme.emblem;
+  for (const el of document.querySelectorAll('.brand-logo, .avatar')) {
+    if (theme.icon) el.innerHTML = `<img src="${theme.icon}" alt="">`;
+    else el.textContent = theme.emblem;
+  }
   if ($('theme')) $('theme').value = settings.theme;
   // À l'accueil : un bouton par thème, celui en cours est mis en évidence.
   for (const b of document.querySelectorAll('#homeThemes button')) {

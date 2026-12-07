@@ -60,7 +60,7 @@ function board() {
   return html;
 }
 
-const icon = (await readFile(join(root, 'tools', 'app-icon.svg'), 'utf8')).replace(/<\?xml[^>]*>/, '');
+const icon = (await readFile(join(root, 'pieces', 'app-icon.svg'), 'utf8')).replace(/<\?xml[^>]*>/, '');
 
 function page(f, t) {
   const s = f.box;
@@ -69,6 +69,7 @@ function page(f, t) {
   return `<!doctype html><html lang="${t.html}"><meta charset="utf-8"><style>
 *{box-sizing:border-box;margin:0}
 html,body{width:${f.w}px;height:${f.h}px;overflow:hidden;background:#1f1d1a}
+@font-face{font-family:Fredoka;font-weight:300 700;src:url(file://${join(root,'vendor','fredoka-latin.woff2')}) format('woff2')}
 body{font-family:-apple-system,"SF Pro Display","Helvetica Neue","PingFang SC","Hiragino Sans",sans-serif;color:#ece7df;position:relative}
 .decor{position:absolute;left:50%;top:50%;width:${f.w * 1.5}px;height:${f.w * 1.5}px;transform:translate(-50%,-50%) rotate(-14deg);
   background:conic-gradient(#2b2824 25%,#24211e 0 50%,#2b2824 0 75%,#24211e 0) 0 0/${f.h * 0.22}px ${f.h * 0.22}px}
@@ -82,7 +83,7 @@ body{font-family:-apple-system,"SF Pro Display","Helvetica Neue","PingFang SC","
 .sq.last.light{background:#cfd98a}.sq.last.dark{background:#a9a850}
 .sq{position:relative}.sq img{position:absolute;inset:4%;width:92%;height:92%}
 .side{flex:1;min-width:0;display:flex;flex-direction:column;gap:${u * 5.5}px}
-.brand{display:flex;align-items:center;gap:${u * 3}px;font-size:${u * 6.6}px;font-weight:600;color:#a39c90;letter-spacing:.01em}
+.brand{font-family:Fredoka,-apple-system,sans-serif;display:flex;align-items:center;gap:${u * 3}px;font-size:${u * 6.6}px;font-weight:600;color:#a39c90;letter-spacing:.01em}
 .brand svg{width:${u * 11}px;height:${u * 11}px;border-radius:${u * 2.5}px;flex:none}
 h1{font-size:${u * 17}px;line-height:1.08;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
 .bulle{background:#2b2824;border:${u * 0.5}px solid #4f5f45;border-radius:${u * 3.6}px;padding:${u * 4}px ${u * 4.6}px;display:flex;flex-direction:column;gap:${u * 2}px;
@@ -95,7 +96,7 @@ h1{font-size:${u * 17}px;line-height:1.08;font-weight:800;letter-spacing:-.02em;
 <div class="safe">
   <div class="board">${board()}</div>
   <div class="side">
-    <div class="brand">${icon}<span>Chess Coach</span></div>
+    <div class="brand">${icon}<span>Chouki Chess</span></div>
     <h1>${t.title}</h1>
     <div class="bulle"><div class="tag"><span class="dot"></span>${t.good}</div><div class="why">${t.why}</div></div>
   </div>

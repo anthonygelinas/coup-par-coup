@@ -80,7 +80,7 @@ for (const file of files) {
 }
 if (!process.argv.slice(2).length) {
   // index.html : les mêmes textes et attributs que translatePage (js/lang.js) traduit dans la page.
-  const SAME = new Set(['Chess Coach']);   // nom de l'app : identique dans toutes les langues
+  const SAME = new Set(['Chouki Chess', 'Chouki']);   // nom de l'app : identique dans toutes les langues
   const body = (await readFile(join(root, 'index.html'), 'utf8')).replace(/^[\s\S]*?<body/, '<body')
     .replace(/<(svg|script|style)[\s\S]*?<\/\1>/g, '');
   const texts = new Set();

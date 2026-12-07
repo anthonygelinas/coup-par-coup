@@ -1,4 +1,4 @@
-Chess Coach : composants tiers
+Chouki Chess : composants tiers
 
 - Stockfish.js 19 (moteur d'échecs), chargé depuis unpkg.com : licence GPLv3.
   https://github.com/nmrugg/stockfish.js
@@ -8,3 +8,5 @@ Chess Coach : composants tiers
   https://github.com/lichess-org/lila/tree/master/public/piece/cburnett
 - Problèmes tactiques tirés de la base de Lichess : licence CC0 (domaine public).
   https://database.lichess.org/#puzzles
+- Police Fredoka, © The Fredoka Project Authors : licence SIL Open Font License 1.1.
+  https://github.com/hafontia/Fredoka-One

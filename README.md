@@ -1,4 +1,4 @@
-# Chess Coach
+# Chouki Chess
 
 Nom de code du projet : Coup par coup.
 
@@ -8,12 +8,12 @@ Interface en français, anglais, espagnol, allemand, chinois et japonais. Versio
 
 ## Pourquoi ce projet
 
-L'objectif de Chess Coach est de faciliter l'apprentissage des échecs, chez les enfants comme chez
+L'objectif de Chouki Chess est de faciliter l'apprentissage des échecs, chez les enfants comme chez
 les adultes.
 
 ## Licence
 
-Chess Coach est un logiciel libre : tu peux le redistribuer et le modifier selon les termes de la
+Chouki Chess est un logiciel libre : tu peux le redistribuer et le modifier selon les termes de la
 licence publique générale GNU, version 3 (GPLv3), telle que publiée par la Free Software Foundation.
 Il est distribué dans l'espoir qu'il sera utile, mais SANS AUCUNE GARANTIE. Le texte complet de la
 licence est dans le fichier [LICENSE](LICENSE).
@@ -66,7 +66,7 @@ npm run test:ios:rapide   # version simplifiée : iPhone, deux langues, deux min
 ```
 
 Le projet Xcode n'est pas dans le dépôt : Capacitor le crée à partir de `capacitor.config.json`. L'icône et
-l'écran de lancement se refont à partir de `tools/app-icon.svg` et `tools/app-splash.svg`. Dans Xcode, choisis
+l'écran de lancement se refont à partir de `pieces/app-icon.svg` (aussi affichée dans l'app) et `tools/app-splash.svg`. Dans Xcode, choisis
 ton équipe de signature (cible « App », onglet « Signing & Capabilities »), puis lance l'app sur un simulateur
 ou un appareil. L'app fonctionne entièrement hors ligne.
 

@@ -1,7 +1,7 @@
 // Traductions anglaises (html). Clé : le texte français, avec {} à la place de chaque valeur insérée.
 // Valeur : le texte anglais, avec {0}, {1}… pour ces mêmes valeurs, dans l'ordre voulu.
 // Ici : les textes écrits en dur dans index.html (contenu, title, placeholder, aria-label).
-// Le nom de l'app (« Chess Coach ») et les symboles ne sont pas traduits.
+// Le nom de l'app (« Chouki Chess ») et les symboles ne sont pas traduits.
 export default {
   // En-tête
   "Revenir à l'accueil": 'Back to the home screen',
@@ -96,5 +96,4 @@ export default {
   "Les étapes à suivre dans l'ordre, du plus utile au plus avancé. La séance du jour te propose toujours la suivante.": "The stages to follow in order, from the most useful to the most advanced. Today's session always offers you the next one.",
   "Ajuster l'aide du coach à mes progrès": "Adjust the coach's help to my progress",
   'Après trois parties sans pièce laissée en prise, le coach allège son aide ; si les oublis reviennent, il la renforce': 'After three games without leaving a piece hanging, the coach eases off its help; if the oversights come back, it steps the help up again',
-  "Coach": "Coach",
 };

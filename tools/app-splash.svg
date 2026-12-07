@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="720" viewBox="1006 936 720 720">
+  <style>@font-face{font-family:Fredoka;font-weight:300 700;src:url(../vendor/fredoka-latin.woff2) format('woff2')}</style>
   <!-- Écran de lancement : l'icône et le nom, centrés par le storyboard sur le fond de l'app (LaunchScreen.storyboard). -->
   <rect width="2732" height="2732" fill="#1f1d1a"/>
   <defs><clipPath id="r"><rect x="1126" y="1016" width="480" height="480" rx="108"/></clipPath></defs>
@@ -13,5 +14,5 @@
     <circle cx="690" cy="236" r="24" fill="#14210f"/><circle cx="768" cy="236" r="24" fill="#14210f"/><circle cx="846" cy="236" r="24" fill="#14210f"/>
   </g>
 </g></g>
-  <text x="1366" y="1620" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="92" font-weight="700" fill="#ece7df">Chess Coach</text>
+  <text x="1366" y="1620" text-anchor="middle" font-family="Fredoka, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="96" font-weight="600" fill="#ece7df">Chouki Chess</text>
 </svg>

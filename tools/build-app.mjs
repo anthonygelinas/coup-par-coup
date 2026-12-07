@@ -34,7 +34,7 @@ const shell = `- Capacitor 9 (enveloppe de l'app iOS), © Drifty Co. : licence M
 - Apache Cordova (couche de compatibilité incluse dans Capacitor) : licence Apache 2.0, texte dans vendor/cordova-LICENSE.txt.
   https://cordova.apache.org
 `;
-await writeFile(join(out, 'LICENCES.txt'), licences.trimEnd() + '\n' + shell + '\nTextes des autres licences : LICENSE.txt (GPLv3), vendor/stockfish-LICENSE.txt, vendor/chess.js-LICENSE.txt.\n');
+await writeFile(join(out, 'LICENCES.txt'), licences.trimEnd() + '\n' + shell + '\nTextes des autres licences : LICENSE.txt (GPLv3), vendor/stockfish-LICENSE.txt, vendor/chess.js-LICENSE.txt, vendor/fredoka-LICENSE.txt.\n');
 await cp(join(root, 'LICENSE'), join(out, 'LICENSE.txt'));   // texte de la GPLv3, livré avec l'app
 
 async function size(dir) {

@@ -74,5 +74,4 @@ export default {
   "Les étapes à suivre dans l'ordre, du plus utile au plus avancé. La séance du jour te propose toujours la suivante.": "Las etapas que hay que seguir en orden, de la más útil a la más avanzada. La sesión del día siempre te propone la siguiente.",
   "Ajuster l'aide du coach à mes progrès": "Ajustar la ayuda del entrenador a mi progreso",
   "Après trois parties sans pièce laissée en prise, le coach allège son aide ; si les oublis reviennent, il la renforce": "Después de tres partidas sin dejar ninguna pieza colgada, el entrenador reduce su ayuda; si los descuidos vuelven, la refuerza",
-  "Coach": "Entrenador",
 };
