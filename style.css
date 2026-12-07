@@ -274,7 +274,7 @@ select {
   gap: 2px 6px;
   font-variant-numeric: tabular-nums;
 }
-.moves:empty::before { content: "Aucun coup joué."; color: var(--muted); grid-column: 1 / -1; }
+.moves:empty::before { content: attr(data-empty); color: var(--muted); grid-column: 1 / -1; }
 .moves .num { color: var(--muted); }
 .moves .mv { font-weight: 600; }
 .moves .mv.inaccuracy { color: var(--inaccuracy); }
@@ -618,7 +618,7 @@ body.exercise .eval-card { display: none; }
 .site-head .profile-panel .profile-item:hover:not(:disabled) { background: var(--hover); color: var(--text); }
 .site-head .profile-panel .profile-item.current { font-weight: 700; }
 .site-head .profile-panel .profile-item.current::after { content: "✓"; float: right; color: var(--accent); }
-.site-head .profile-panel .profile-item.primary { background: var(--accent); color: var(--accent-ink, #14210f); text-align: center; }
+.site-head .profile-panel .profile-item.primary { background: var(--accent); color: var(--on-accent); text-align: center; }
 .site-head .profile-panel .profile-item.danger { background: var(--blunder); color: #fff; text-align: center; }
 .profile-row { display: flex; gap: 6px; margin-top: 4px; }
 .profile-row .profile-item { flex: 1; text-align: center; }
@@ -774,4 +774,17 @@ html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
   .tools svg { width: 22px; height: 22px; }
   #home { padding-top: 4vh; }
   .home-box { width: min(100%, 680px); }
+}
+
+/* ---------- Téléphone à l'horizontale ----------
+   Peu de hauteur : l'échiquier prend celle qui reste sous l'entête (il se voit en entier), et le coach
+   se place à côté, dans une colonne qui défile. */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 900px) {
+  /* 88px : lignes au-dessus et au-dessous de l'échiquier (32 + 32), marges de la page (8 + 16) */
+  :root { --size: min(calc(100dvh - var(--head) - 88px), calc(100vw - 320px)); }
+  main { flex-direction: row; align-items: flex-start; gap: 12px; padding: 8px 12px 16px; }
+  aside {
+    flex: 1; width: auto; min-width: 0; min-height: 0; margin-top: 8px;
+    max-height: calc(100dvh - var(--head) - 24px); overflow-y: auto; -webkit-overflow-scrolling: touch;
+  }
 }

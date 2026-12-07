@@ -49,10 +49,24 @@ export function htmlToSpeech(html) {
 // Découpe un texte en phrases. Chaque phrase est lue (et enregistrée) séparément : une phrase fixe
 // reste ainsi reconnaissable même quand elle est entourée de phrases qui changent à chaque coup.
 // Un numéro de coup (« 1. e4 ») ne termine pas une phrase.
+// (Écrit sans « lookbehind » dans les expressions régulières : Safari ne les comprend qu'à partir d'iOS 16.4.)
+const END = /[.!?…][»")]?\s+(?=[A-ZÀ-Ý«"(¿¡])|[。！？][」』”）]?(?![」』”）。！？\s]|$)/g;
+const MOVE_NUMBER = /(?:^|\s)\d{1,3}\.$/;
 export function sentences(text) {
-  // Dernière branche : en chinois et en japonais, les phrases se suivent sans espace après « 。 », « ！ » ou « ？ ».
-  return String(text).split(/\n+|(?<!(?:^|\s)\d{1,3}\.)(?<=[.!?…][»")]?)\s+(?=[A-ZÀ-Ý«"(¿¡])|(?<=[。！？][」』”）]?)(?![」』”）。！？\s]|$)/)
-    .map((s) => s.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  const out = [];
+  for (const line of String(text).split(/\n+/)) {
+    let start = 0;
+    END.lastIndex = 0;
+    for (let m = END.exec(line); m; m = END.exec(line)) {
+      const head = line.slice(0, m.index + 1);
+      // « 1. e4 » : le point d'un numéro de coup ne termine pas la phrase.
+      if (line[m.index] === '.' && MOVE_NUMBER.test(head)) continue;
+      out.push(line.slice(start, m.index + m[0].length));
+      start = m.index + m[0].length;
+    }
+    out.push(line.slice(start));
+  }
+  return out.map((s) => s.replace(/\s+/g, ' ').trim()).filter(Boolean);
 }
 
 // Identifiant stable d'une phrase : nom de son fichier audio (audio/<clé>.mp3).

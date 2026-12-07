@@ -85,6 +85,7 @@ export default {
   'Sorciers (bleu nuit et or)': 'Zauberer (Nachtblau und Gold)',
   'Hockey (glace et bleu marine)': 'Eishockey (Eis und Marineblau)',
   'Annuler': 'Abbrechen',
+  'Aucun coup joué.': 'Noch kein Zug gespielt.',
   'Appliquer': 'Übernehmen',
   'Profils': 'Profile',
   'Féliciter les bons réflexes': 'Gute Reflexe loben',

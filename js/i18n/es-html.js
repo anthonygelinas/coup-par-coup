@@ -65,6 +65,7 @@ export default {
   "Sorciers (bleu nuit et or)": "Magos (azul noche y oro)",
   "Hockey (glace et bleu marine)": "Hockey (hielo y azul marino)",
   "Annuler": "Cancelar",
+  "Aucun coup joué.": "Todavía no se ha hecho ninguna jugada.",
   "Appliquer": "Aplicar",
   "Profils": "Perfiles",
   "Féliciter les bons réflexes": "Felicitar los buenos reflejos",

@@ -16,7 +16,7 @@
 // d'un message dont le reste change à chaque coup. Ce script n'a pas besoin d'être exact : une phrase
 // oubliée passe simplement par le service en ligne, une phrase en trop coûte quelques caractères.
 
-import { readFile, writeFile, mkdir, readdir, unlink } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, readdir, unlink, rename } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { execFile } from 'node:child_process';
@@ -139,7 +139,7 @@ add(`<p>${t`Trouve le meilleur coup pour les Blancs.`}</p>`);
 add(`<p>${t`Trouve le meilleur coup pour les Noirs.`}</p>`);
 for (const cls of ['inaccuracy', 'mistake', 'blunder']) add(`${classLabel(cls)}.`);
 for (let n = 1; n <= 6; n++) {
-  add(`<p>Tu avais un mat en ${n}. À toi de le trouver !</p>`);
+  add(`<p>${t`Tu avais un mat en ${n}. À toi de le trouver !`}</p>`);
 }
 
 // Phrases écrites directement dans le code : on relève les chaînes de caractères des fichiers,
@@ -211,15 +211,24 @@ function inLang(lit) {
   return found == null ? null : found.replace(/\{\d+\}/g, '\u0000');
 }
 
+// Une phrase complète : elle commence par une majuscule (ou « ¡ », « ¿ » en espagnol, ou un caractère chinois ou
+// japonais) et finit par une ponctuation de fin, y compris « 。 », « ！ » et « ？ ». En chinois et en japonais,
+// une phrase de deux ou trois caractères est déjà complète (« 将军！ »).
+const CJK = lang === 'zh' || lang === 'ja';
+const MIN_LENGTH = CJK ? 2 : 5;
+const ENDS = /[.!?…。！？]/;
+const ENDS_LAST = /[.!?…。！？][」』”]?$/;
+const STARTS = CJK ? /^[A-Z「『“\u3040-\u30ff\u3400-\u9fff]/ : /^[A-ZÀ-Ý«¡¿]/;
+
 async function scan(file, trim = (s) => s) {
   const src = trim(await readFile(join(root, file), 'utf8'));
   for (const french of literals(src)) {
     const lit = inLang(french);
     if (lit == null) continue;
-    if (!/[.!?…]/.test(lit)) continue;
+    if (!ENDS.test(lit)) continue;
     for (const s of sentences(htmlToSpeech(lit))) {
-      if (s.includes('\u0000') || s.length < 5 || s.length > 300) continue;
-      if (!/^[A-ZÀ-Ý«]/.test(s) || !/[.!?…]$/.test(s) || /[<>{}=;]/.test(s)) continue;
+      if (s.includes('\u0000') || s.length < MIN_LENGTH || s.length > 300) continue;
+      if (!STARTS.test(s) || !ENDS_LAST.test(s) || /[<>{}=;]/.test(s)) continue;
       corpus.set(voiceKey(s), s);
     }
   }
@@ -245,8 +254,11 @@ try { files = (await readdir(audioDir)).filter((f) => f.endsWith('.mp3')); } cat
 const onDisk = new Set(files.map((f) => f.slice(0, -4)));
 // Les fichiers des autres langues sont dans le même dossier : ils ne sont jamais « en trop ».
 const otherClips = {};
-for (const f of (await readdir(audioDir)).filter((name) => /^manifest.*\.json$/.test(name) && name !== manifestName)) {
-  try { Object.assign(otherClips, JSON.parse(await readFile(join(audioDir, f), 'utf8')).clips); } catch { /* manifeste illisible */ }
+let unreadable = null;   // manifeste d'une autre langue illisible : on ne sait plus quels fichiers sont les siens
+let others = [];
+try { others = (await readdir(audioDir)).filter((name) => /^manifest.*\.json$/.test(name) && name !== manifestName); } catch { /* dossier absent */ }
+for (const f of others) {
+  try { Object.assign(otherClips, JSON.parse(await readFile(join(audioDir, f), 'utf8')).clips); } catch { unreadable = f; }
 }
 
 const service = voiceConfig(lang);
@@ -284,7 +296,11 @@ await mkdir(audioDir, { recursive: true });
 if (force) manifest.clips = {};
 manifest.voice = config.voice;
 manifest.model = config.model;
-const saveManifest = () => writeFile(manifestPath, `${JSON.stringify(manifest, null, 1)}\n`);
+// Écrit à côté puis renommé : un arrêt en cours d'écriture ne laisse jamais un manifeste à moitié écrit.
+const saveManifest = async () => {
+  await writeFile(`${manifestPath}.tmp`, `${JSON.stringify(manifest, null, 1)}\n`);
+  await rename(`${manifestPath}.tmp`, manifestPath);
+};
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 let done = 0;
@@ -319,10 +335,12 @@ try {
   failed += pending.length + 1;
 }
 
-if (args.has('--prune')) {
+if (args.has('--prune') && unreadable) {
+  console.error(`Rien n'est supprimé : audio/${unreadable} est illisible, ses enregistrements seraient pris pour des fichiers en trop.`);
+} else if (args.has('--prune')) {
   for (const key of stale) { await unlink(join(audioDir, `${key}.mp3`)); delete manifest.clips[key]; }
+  for (const key of Object.keys(manifest.clips)) if (!corpus.has(key)) delete manifest.clips[key];
 }
-for (const key of Object.keys(manifest.clips)) if (!corpus.has(key) && args.has('--prune')) delete manifest.clips[key];
 await saveManifest();
 console.log(`Terminé : ${done} phrases enregistrées${failed ? `, ${failed} en échec (relance la commande pour les reprendre)` : ''}.`);
 process.exit(failed ? 1 : 0);

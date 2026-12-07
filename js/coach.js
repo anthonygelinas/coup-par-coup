@@ -2,7 +2,7 @@
 // Fonctions pures (aucun accès au DOM) pour pouvoir les tester hors navigateur.
 import { Chess } from '../vendor/chess.js';
 import { t, lang, grammar } from './lang.js';
-import { critiques, merits, phaseTip, enPrise, forkTargets, nameTargets, pins, trapped, matePattern, mateThreat, isEndgame, skewer, discovery, newPin, openedFile } from './principles.js';
+import { critiques, merits, phaseTip, enPrise, forkTargets, nameTargets, pins, trapped, matePattern, mateThreat, isEndgame, skewer, discovery, newPin, openedFile, capturedSquare } from './principles.js';
 
 // Nom de chaque pièce et ses petits mots, dans la langue de l'interface (js/i18n/<langue>-grammar.js),
 // avec sa valeur en pions.
@@ -417,11 +417,12 @@ function reason({ move, pre, post, bestMove, bestSan, bestLine, playedLine, fenB
       if (bestMove.captured) {
         if (hide) return MATERIAL;
         const p = PIECES[bestMove.captured];
-        const free = !new Chess(fenBefore).attackers(bestMove.to, player === 'w' ? 'b' : 'w').length;
+        const at = capturedSquare(bestMove);   // prise en passant : le pion pris n'est pas sur la case d'arrivée
+        const free = !new Chess(fenBefore).attackers(at, player === 'w' ? 'b' : 'w').length;
         const open = shelterPawn(fenBefore, bestMove) ? t` Tu gagnais un pion et tu ouvrais le roi adverse.` : '';
         return free
-          ? t`${CAP(p.art)} ${p.name} en ${bestMove.to} n'était pas défendu${E(p)} : tu pouvais ${p.poss === 'ta' ? 'la' : 'le'} prendre avec <b>${bestSan}</b>.`
-          : t`Tu pouvais capturer ${p.art} ${p.name} en ${bestMove.to} avec <b>${bestSan}</b>.${open}`;
+          ? t`${CAP(p.art)} ${p.name} en ${at} n'était pas défendu${E(p)} : tu pouvais ${p.poss === 'ta' ? 'la' : 'le'} prendre avec <b>${bestSan}</b>.`
+          : t`Tu pouvais capturer ${p.art} ${p.name} en ${at} avec <b>${bestSan}</b>.${open}`;
       }
       if (dBest >= 2) {
         if (hide) return MATERIAL;
@@ -702,8 +703,11 @@ export function hintFor(fen, bestUci, prev = null, pv = null) {
     tip = t`Tu as un échec et mat !`;
     why = t`et c'est mat`;
   } else if (new Chess(fen).inCheck()) {
+    const start = new Chess(fen);
+    const king = start.board().flat().find((x) => x && x.type === 'k' && x.color === m.color);
+    const takesChecker = !!m.captured && start.attackers(king.square, m.color === 'w' ? 'b' : 'w').includes(capturedSquare(m));
     tip = t`Tu es en échec. Trois façons de parer : bouger le roi, interposer une pièce, ou prendre la pièce qui donne échec.`;
-    why = m.captured ? t`pour parer l'échec en prenant la pièce qui le donne` : m.piece === 'k' ? t`pour mettre ton roi hors d'échec` : t`pour parer l'échec en interposant une pièce`;
+    why = takesChecker ? t`pour parer l'échec en prenant la pièce qui le donne` : m.piece === 'k' ? t`pour mettre ton roi hors d'échec` : t`pour parer l'échec en interposant une pièce`;
   } else if (mer) {
     tip = mer.tip;
     why = mer.why;
@@ -812,7 +816,7 @@ export function findThreat(nullFen, res) {
   if (material(chess, first.color) - material(chess, me) - before < 2) return null;
   const c = PIECES[first.captured];
   return {
-    uci, from: first.from, to: first.to, targets: [first.to],
-    text: t`Il menace <b>${san}</b> : il prendrait ${c.poss} ${c.name} en ${first.to}.`,
+    uci, from: first.from, to: first.to, targets: [capturedSquare(first)],
+    text: t`Il menace <b>${san}</b> : il prendrait ${c.poss} ${c.name} en ${capturedSquare(first)}.`,
   };
 }

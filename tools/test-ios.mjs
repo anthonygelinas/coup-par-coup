@@ -65,6 +65,18 @@ function runSuite(udid) {
   });
 }
 
+// Interrompu (Ctrl-C) : le « finally » ci-dessous doit quand même retirer la suite de tests du projet Xcode,
+// sinon une app construite ensuite depuis Xcode se piloterait toute seule au lancement.
+// Le projet Xcode retrouve le contenu normal, sans la suite de tests.
+const restore = () => sh('npx', ['cap', 'copy', 'ios']).catch((err) => console.error(`Remise en état impossible : ${err.message}`));
+for (const signal of ['SIGINT', 'SIGTERM']) {
+  process.on(signal, async () => {
+    console.log('\nInterrompu : remise en état du projet Xcode…');
+    await restore();
+    process.exit(130);
+  });
+}
+
 let failed = 0;
 try {
   console.log('Préparation du contenu de l\'app…');
@@ -95,8 +107,7 @@ try {
     console.log(end ? `   → ${end.slice(11)}` : `   → suite interrompue (${reason}) après ${lines.length} lignes`);
   }
 } finally {
-  // Le projet Xcode retrouve le contenu normal, sans la suite de tests.
-  await sh('npx', ['cap', 'copy', 'ios']).catch((err) => console.error(`Remise en état impossible : ${err.message}`));
+  await restore();
 }
 console.log(failed ? `\n${failed} appareil(s) en échec.` : '\nTous les tests passent.');
 process.exit(failed ? 1 : 0);

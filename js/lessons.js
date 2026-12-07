@@ -120,8 +120,8 @@ export const LESSONS = [
       },
       {
         type: 'quiz',
-        fen: '3r2k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1',
-        text: t`<p>Attention au revers de la médaille. Ton roi est enfermé derrière ses trois pions. Si tu échanges les tours en d8, tout va bien. Mais si ta tour quitte la première rangée, que se passe-t-il ?</p>`,
+        fen: '3r2k1/5pp1/7p/8/8/8/5PPP/R5K1 w - - 0 1',
+        text: t`<p>Attention au revers de la médaille. Ton roi est enfermé derrière ses trois pions. Tant que ta tour reste sur la première rangée, tout va bien. Mais si elle la quitte, que se passe-t-il ?</p>`,
         options: [
           { label: t`Rien de spécial`, feedback: t`Regarde : la tour noire descendrait en d1 avec échec, et ton roi n'aurait aucune case. C'est le mat du couloir.` },
           { label: t`La tour noire me mate en d1`, correct: true, feedback: t`Oui, c'est le mat du couloir : le roi est coincé derrière ses propres pions. Pour l'éviter, avance un pion (h3 par exemple) pour donner une case de fuite à ton roi.` },

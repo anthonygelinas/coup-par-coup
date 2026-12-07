@@ -1,6 +1,8 @@
 // Liste les textes passés à t (t`…` ou t('…')) qui n'ont pas de traduction anglaise, et les traductions
 // qui ne servent plus. Lancer : node tools/check-i18n.mjs [fichier.js …]   (sans fichier : tout js/)
-// Les textes de index.html sont vérifiés à part : toute chaîne française visible doit être une clé de en-html.js.
+// Les textes de index.html sont vérifiés aussi : tout texte visible (contenu, infobulles, textes d'aide, data-empty)
+// doit avoir une traduction. Un texte affiché par le CSS (content: "…") ne peut pas être traduit : la vérification
+// échoue s'il y en a un dans style.css.
 
 import { readFile, readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -77,8 +79,23 @@ for (const file of files) {
   for (const k of lacking) console.log(`   · ${JSON.stringify(k)}`);
 }
 if (!process.argv.slice(2).length) {
+  // index.html : les mêmes textes et attributs que translatePage (js/lang.js) traduit dans la page.
+  const SAME = new Set(['Chess Coach']);   // nom de l'app : identique dans toutes les langues
+  const body = (await readFile(join(root, 'index.html'), 'utf8')).replace(/^[\s\S]*?<body/, '<body')
+    .replace(/<(svg|script|style)[\s\S]*?<\/\1>/g, '');
+  const texts = new Set();
+  for (const m of body.matchAll(/>([^<]+)</g)) texts.add(m[1].trim());
+  for (const m of body.matchAll(/\s(?:title|placeholder|aria-label|data-empty)="([^"]+)"/g)) texts.add(m[1].trim());
+  const lackingHtml = [...texts].filter((s) => /\p{L}{2}/u.test(s) && !SAME.has(s)).filter((s) => { used.add(s); return dicts[s] == null; });
+  missing += lackingHtml.length;
+  console.log(`index.html : ${texts.size} textes, ${lackingHtml.length} sans traduction`);
+  for (const k of lackingHtml) console.log(`   · ${JSON.stringify(k)}`);
+  const css = (await readFile(join(root, 'style.css'), 'utf8')).replace(/\/\*[\s\S]*?\*\//g, '');
+  const cssTexts = [...css.matchAll(/content:\s*"([^"]*\p{L}{2}[^"]*)"/gu)].map((m) => m[1]);
+  missing += cssTexts.length;
+  for (const k of cssTexts) console.log(`style.css : texte affiché par le CSS, impossible à traduire (le mettre dans index.html, attribut data-empty) : ${JSON.stringify(k)}`);
   const unused = Object.keys(dicts).filter((k) => !used.has(k));
-  console.log(`Traductions non retrouvées dans js/ (textes de index.html compris) : ${unused.length}`);
+  console.log(`Traductions qui ne servent plus (ni dans js/, ni dans index.html) : ${unused.length}`);
   if (process.env.LIST_UNUSED) for (const k of unused) console.log(`   · ${JSON.stringify(k)}`);
 }
 process.exit(missing || broken ? 1 : 0);

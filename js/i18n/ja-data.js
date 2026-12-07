@@ -409,7 +409,7 @@ export default {
   "<p>Ta tour tient la colonne d. Son objectif : entrer dans le camp adverse. La <b>septième rangée</b> est la meilleure case d'une tour : elle y attaque les pions qui n'ont pas bougé. Vas-y.</p>": '<p>ルークがdファイルをおさえています。目標は、相手の陣地に入ることです。<b>7段目</b>は、ルークにとっていちばん良い場所です。そこから、まだ動いていないポーンを攻撃できます。さあ、どうぞ。</p>',
   "Avance ta tour le long de la colonne d, jusqu'à la rangée des pions noirs.": 'ルークをdファイルにそって、黒のポーンが並ぶ段まで進めましょう。',
   '<p>Excellent. Ta tour attaque le pion c7, et la tour noire doit rester passive pour le défendre. Une tour en septième vaut souvent un pion de plus.</p>': '<p>すばらしい。ルークがc7のポーンを攻撃し、黒のルークはそれを守るために動けなくなります。7段目のルークは、ポーン1つ分の価値があることが多いです。</p>',
-  '<p>Attention au revers de la médaille. Ton roi est enfermé derrière ses trois pions. Si tu échanges les tours en d8, tout va bien. Mais si ta tour quitte la première rangée, que se passe-t-il ?</p>': '<p>でも、弱点にも気をつけましょう。あなたのキングは、3つのポーンの後ろに閉じこめられています。d8でルークを交換するなら大丈夫です。でも、ルークが1段目をはなれたら、何が起こるでしょう？</p>',
+  '<p>Attention au revers de la médaille. Ton roi est enfermé derrière ses trois pions. Tant que ta tour reste sur la première rangée, tout va bien. Mais si elle la quitte, que se passe-t-il ?</p>': '<p>でも、弱点にも気をつけましょう。あなたのキングは、3つのポーンの後ろに閉じこめられています。ルークが1段目にいるあいだは大丈夫です。でも、ルークが1段目をはなれたら、何が起こるでしょう？</p>',
   'Rien de spécial': '特に何も起こらない',
   "Regarde : la tour noire descendrait en d1 avec échec, et ton roi n'aurait aucune case. C'est le mat du couloir.": '見てください：黒のルークがチェックしながらd1に下りてきて、あなたのキングには逃げるマスがありません。これがバックランクメイトです。',
   'La tour noire me mate en d1': '黒のルークにd1でメイトされる',

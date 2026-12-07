@@ -11,7 +11,7 @@ import { TRAPS } from './traps.js';
 import { storeKey, profiles, currentProfile, addProfile, switchProfile, renameProfile, removeProfile, nameSession } from './profile.js';
 import { ERROR_THEMES, dueAfter, isDue, whenText, recordMistake, allMistakes, dueMistakes, nextMistakeDue, reviewMistake, weakestTheme, recordGame, previousAverage, themeTrends, helpStreak } from './review.js';
 import { PATH } from './path.js';
-import { t, lang, grammar, LANGS, setLang, translatePage } from './lang.js';
+import { t, lang, grammar, LANGS, setLang, translatePage, lower } from './lang.js';
 
 const STORE_KEY = storeKey('echecs-coach');   // chaque profil a ses réglages et sa partie
 let PRE_DEPTH = 18;      // profondeur d'analyse du coach avant ton coup
@@ -125,6 +125,7 @@ const state = {
     player: saved.player ?? 'w',
     moves: Array.isArray(saved.moves) ? saved.moves : [],
     notes: Array.isArray(saved.notes) ? saved.notes : [],
+    errors: Array.isArray(saved.errors) ? saved.errors : [],
   },
   op: null,            // état du mode Ouvertures
   trap: null,          // état du mode Pièges d'ouverture
@@ -136,11 +137,18 @@ const state = {
 
 let coach;
 let opponent;
+// Réglages tels qu'ils étaient à l'ouverture de la fenêtre des réglages (pour « Annuler »), sinon null.
+let settingsBefore = null;
+// Un réglage que le coach vient d'ajuster lui-même (force, aide) n'est pas défait par « Annuler ».
+const keepAuto = (...keys) => { if (settingsBefore) for (const k of keys) settingsBefore[k] = settings[k]; };
+
+// La partie du mode coach telle qu'on la met de côté ou qu'on la sauvegarde : coups, notes et erreurs relevées.
+const gameSnap = () => ({ player: state.player, moves: game.history(), notes: state.notes.slice(), errors: state.gameErrors.slice() });
 
 function save() {
   try {
     // En mode Ouvertures, c'est la partie du mode coach (mise de côté) qui reste sauvegardée.
-    const snap = state.stash || { player: state.player, moves: game.history(), notes: state.notes };
+    const snap = state.stash || gameSnap();
     localStorage.setItem(STORE_KEY, JSON.stringify({ ...settings, ...snap }));
   } catch { /* stockage indisponible : la partie ne sera pas conservée */ }
 }
@@ -565,7 +573,9 @@ function revealAnswer(verdict, review) {
   verdict.revealed = true;
   // Le déroulement de la partie remplace les boutons à la reprise : on relit donc l'état au moment du clic.
   const paused = state.phase === 'review' ? review : null;
+  const ask = state.ask;
   setCoach(verdict.cls, verdict.htmlFull, verdictActions(verdict, paused), { label: verdict.label });
+  if (ask) askThreat(ask);   // le message vient d'être remplacé : la question en cours est reposée
   if (state.lastMove && state.lastMove.verdict === verdict && game.history().length - 1 === state.lastMove.ply) revealBest(verdict);
   renderBoard();
 }
@@ -636,7 +646,7 @@ function trainOn(mode, choice = {}) {
   abortAsync();
   stopDemo();
   stopSpeaking();
-  if (state.mode === 'coach') state.stash = { player: state.player, moves: game.history(), notes: state.notes.slice() };
+  if (state.mode === 'coach') state.stash = gameSnap();
   launch(mode, choice);
 }
 
@@ -695,7 +705,7 @@ function gameSummary(result) {
   const key = [...errors].sort((a, b) => (b.loss || 0) - (a.loss || 0) || a.ply - b.ply)[0];
   if (key) {
     const move = `${Math.floor(key.ply / 2) + 1}${key.ply % 2 ? '...' : '.'} ${frSan(key.san)}`;
-    html += `<p class="note">${t`Le moment clé : <b>${move}</b> (${classLabel(key.cls).toLowerCase()}). C'est la position à retravailler en premier.`}</p>`;
+    html += `<p class="note">${t`Le moment clé : <b>${move}</b> (${lower(classLabel(key.cls))}). C'est la position à retravailler en premier.`}</p>`;
   }
   const weak = weakestTheme(errors.map((e) => e.theme));
   if (weak) html += `<p class="note">${t`À travailler : <b>${weak.name}</b>. ${weak.tip}`}</p>`;
@@ -714,6 +724,7 @@ function gameSummary(result) {
     recordGame({ result, moves: mine.length, themes: errors.map((e) => e.theme) });
     const way = helpStreak(missed);
     const change = way && settings.autoHelp ? adjustHelp(way) : '';
+    keepAuto('threatHelp', 'routine');
     if (change) html += `<p class="note">${change}</p>`;
   }
   // La force de l'adversaire suit le résultat, pour viser des parties serrées.
@@ -722,6 +733,7 @@ function gameSummary(result) {
     if (elo !== settings.elo) {
       state.leveled = true;
       setElo(elo);
+      keepAuto('elo');
       html += `<p class="note">${result === 'win'
         ? t`Tu as gagné : ton prochain adversaire sera un peu plus fort (${eloName(elo)}).`
         : t`Ton prochain adversaire sera un peu moins fort (${eloName(elo)}), pour des parties plus serrées.`}</p>`;
@@ -864,6 +876,9 @@ async function playerMove(moveSpec) {
   }
 
   state.lastMove = { fenBefore, san: move.san, ply, verdict, pv: preRes ? preRes.pv : null };
+  // Un coup joué ici remplace ceux qui avaient été repris : leurs erreurs ne comptent plus. (Reculer les garde,
+  // pour qu'« avancer » les retrouve ; le bilan ne lit que celles des coups encore sur l'échiquier.)
+  state.gameErrors = state.gameErrors.filter((e) => e.ply < ply);
   if (verdict) {
     state.verdict = verdict;
     state.notes[ply] = verdict.cls;
@@ -933,7 +948,6 @@ function undo(retry) {
   if (game.turn() !== state.player) pop();
   state.redo.push(group);
   state.notes.length = Math.min(state.notes.length, game.history().length);
-  state.gameErrors = state.gameErrors.filter((e) => e.ply < game.history().length);
   if (search) {
     state.retry = { fen: game.fen(), hints: 0 };
     setCoach('', t`<p>Bonne idée de reprendre ton coup. Cherche d'abord par toi-même : quel coup évite le problème ? Je te donne un indice quand tu veux.</p>`,
@@ -1058,7 +1072,7 @@ function restoreCoach() {
   setPosition(null, stash.player);
   try { for (const san of stash.moves) game.move(san); } catch { game.reset(); }
   state.notes = stash.notes;
-  state.gameErrors = [];
+  state.gameErrors = Array.isArray(stash.errors) ? stash.errors : [];
   state.leveled = game.isGameOver();   // une partie déjà finie ne compte pas deux fois
   state.logged = state.leveled;
   setCoach('', t`<p>On reprend la partie où tu l'avais laissée.</p>`);
@@ -1071,6 +1085,9 @@ function continueWithCoach() {
   state.stash = null;
   state.notes = [];
   state.redo = [];
+  state.gameErrors = [];
+  state.leveled = false;
+  state.logged = false;
   applyMode('coach');
   coach.newGame();
   opponent.newGame();
@@ -1944,12 +1961,12 @@ function startLesson(lesson) {
 
 const lessonContinue = () => ({ label: t`Continuer`, primary: true, onClick: nextLessonStep });
 
-function quizActions(step, head) {
+function quizActions(step) {
   return step.options.map((o) => ({
     label: o.label,
     onClick: () => {
       if (o.correct) setCoach('good', `<p>${o.feedback}</p>`, [lessonContinue()]);
-      else setCoach('ok', `<p>${o.feedback}</p><p>${t`Essaie encore.`}</p>`, quizActions(step, head));
+      else setCoach('ok', `<p>${o.feedback}</p><p>${t`Essaie encore.`}</p>`, quizActions(step));
       $('coachBadge').textContent = '';
     },
   }));
@@ -1969,7 +1986,7 @@ function showLessonStep() {
     const last = les.step === steps.length - 1;
     setCoach('', head + s.text, [{ ...lessonContinue(), label: last ? t`Terminer la leçon` : t`Continuer` }]);
   } else if (s.type === 'quiz') {
-    setCoach('', head + s.text, quizActions(s, head));
+    setCoach('', head + s.text, quizActions(s));
   } else {
     setCoach('', head + s.text);
   }
@@ -2048,6 +2065,7 @@ const MODE_TEXT = {
   coach: t`une partie contre le moteur d'échecs`,
   opening: t`un exercice d'apprentissage d'une ouverture`,
   tactics: t`un problème tactique à résoudre`,
+  traps: t`un exercice sur un piège d'ouverture`,
   endgame: t`un exercice de finale contre le moteur`,
   lesson: t`une leçon guidée`,
 };
@@ -2145,7 +2163,7 @@ function chatSpeech(text) {
   return text.replace(SPOKEN_MOVE, (m) => sayMove(m));
 }
 
-const cleanAnswer = (text) => text.replace(/\s*—\s*/g, ', ').replace(/[*_#`]/g, '').trim();
+const cleanAnswer = (text) => text.replace(/\s*—\s*/g, ', ').replace(/[*_`]/g, '').replace(/^#+\s*/gm, '').trim();
 
 // Bouton « Explique-moi », toujours disponible : Claude explique le dernier coup du joueur
 // s'il vient d'être joué, sinon la position en cours.
@@ -2253,6 +2271,8 @@ async function askCoach(question, spoken, extra = '', baseFen = null) {
   a.className = 'chat-a';
   a.textContent = '…';
   box.append(q, a);
+  // Un message du coach a pu remplacer la discussion pendant l'attente : la question et sa réponse y reviennent.
+  const reattach = () => { if (!a.isConnected) box.append(q, a); };
   const fen = game.fen();
   try {
     const context = await chatContext(fen, lastCoach);
@@ -2263,10 +2283,16 @@ async function askCoach(question, spoken, extra = '', baseFen = null) {
       cache: false,
     });
     const answer = cleanAnswer(res.text) || t`Je n'ai pas de réponse à ça.`;
-    showAnswer(a, answer, [baseFen, game.fen()].filter(Boolean));
     chatLog.push({ role: 'user', content: question }, { role: 'assistant', content: answer });
+    if (!$('home').hidden) return;   // retour à l'accueil entre-temps : plus rien à afficher ni à lire
+    reattach();
+    // La position a changé pendant la réponse (coup joué, coup repris, autre exercice) : la réponse reste
+    // lisible, mais ses coups ne sont plus tracés sur l'échiquier et elle ne coupe pas la parole au coach.
+    if (game.fen() !== fen) { a.textContent = answer; return; }
+    showAnswer(a, answer, [baseFen, fen].filter(Boolean));
     if (settings.voice || spoken) speak(chatSpeech(answer));
   } catch (err) {
+    reattach();
     const code = err && err.code;
     if (code === 'not_granted') {
       a.textContent = t`Je ne peux pas répondre : l'accès à Claude a été refusé pour cette page.`;
@@ -2277,9 +2303,10 @@ async function askCoach(question, spoken, extra = '', baseFen = null) {
     } else {
       a.textContent = t`Je n'ai pas réussi à répondre. Réessaie.`;
     }
+  } finally {
+    chatBusy = false;
+    $('chatSend').disabled = false;
   }
-  chatBusy = false;
-  $('chatSend').disabled = false;
 }
 
 // Micro : dictée fournie par la page en ligne, sinon reconnaissance vocale du navigateur.
@@ -2293,6 +2320,7 @@ function initMic(dictation) {
   const sendSpoken = () => {
     if (!viaMic) return;
     viaMic = false;
+    if (chatBusy) return;   // une réponse est en cours : la question dictée reste dans le champ, à envoyer ensuite
     const text = input.value;
     input.value = '';
     askCoach(text, true);
@@ -2632,7 +2660,6 @@ function initControls() {
   }
   $('homeThemes').after(langPicks);
   // Fenêtre des réglages : les changements s'essaient tout de suite ; « Annuler » remet ceux d'avant.
-  let before = null;
   const syncControls = () => {
     elo.value = settings.elo;
     $('eloLabel').textContent = eloName(settings.elo);
@@ -2652,25 +2679,23 @@ function initControls() {
     $('evalbar').classList.toggle('hidden', !settings.showEval);
     $('voice').checked = settings.voice;
     renderSound();
-    if (settings.voiceName != null && [...voiceSel.options].some((o) => o.value === settings.voiceName)) voiceSel.value = settings.voiceName;
-    applyVoice();
-    setVoice(voiceSel.value);
+    fillVoices();   // la voix des réglages, ou celle par défaut si aucune n'avait été choisie
     renderTags();
   };
   closeSettings = (apply) => {
     if (!state.settingsOpen) return;
-    if (!apply && before) {
-      Object.assign(settings, before);
+    if (!apply && settingsBefore) {
+      Object.assign(settings, settingsBefore);
       syncControls();
       stopSpeaking();
       save();
     }
-    before = null;
+    settingsBefore = null;
     state.settingsOpen = false;
     renderSettings();
   };
   $('btnSettings').onclick = () => {
-    before = { ...settings };
+    settingsBefore = { ...settings };
     state.settingsOpen = true;
     renderSettings();
   };
@@ -2799,7 +2824,7 @@ const solvedIn = (pool) => pool.filter((p) => tacStore.solved[p.id]).length;
 function modeProgress(id) {
   if (id === 'coach') {
     const weak = weakestTheme();
-    return t`Adversaire : ${eloName(settings.elo)}` + (weak ? ` · ${t`à travailler : ${weak.name.toLowerCase()}`}` : '');
+    return t`Adversaire : ${eloName(settings.elo)}` + (weak ? ` · ${t`à travailler : ${lower(weak.name)}`}` : '');
   }
   if (id === 'traps') {
     return t`${plural(TRAPS.filter((x) => (trapStore[x.id] || {}).done).length, t`piège déjoué`, t`pièges déjoués`)} sur ${TRAPS.length}`;
@@ -2867,7 +2892,7 @@ function goHome() {
   abortAsync();
   stopDemo();
   stopSpeaking();
-  if (state.mode === 'coach') state.stash = { player: state.player, moves: game.history(), notes: state.notes.slice() };
+  if (state.mode === 'coach') state.stash = gameSnap();
   state.phase = 'over';
   state.settingsOpen = false;
   showHome(true);
@@ -2898,7 +2923,7 @@ function pathInfo(it) {
   }
   if (it.kind === 'tactics') {
     const n = Math.min(it.n, solvedIn(tacPool(it.theme)));
-    const name = it.theme === 'mix' ? t`mélange de tous les thèmes` : THEMES[it.theme].name.toLowerCase();
+    const name = it.theme === 'mix' ? t`mélange de tous les thèmes` : lower(THEMES[it.theme].name);
     return { label: t`Tactique : ${name}`, done: n >= it.n, count: [n, it.n], go: ['tactics', { theme: it.theme }] };
   }
   if (it.kind === 'traps') {
@@ -2990,18 +3015,22 @@ function switchTo(mode, choice = {}, resume = false) {
     abortAsync();
     stopDemo();
     stopSpeaking();
-    if (state.mode === 'coach') state.stash = { player: state.player, moves: game.history(), notes: state.notes.slice() };
+    if (state.mode === 'coach') state.stash = gameSnap();
   }
   launch(mode, choice, resume);
 }
 
+// Vrai entre le choix d'une étape de la séance et son lancement : toute autre activité lancée sort de la séance.
+let sessionLaunch = false;
+
 function launchStep(step) {
+  sessionLaunch = true;
   session.on = true;
   session.at = session.steps.indexOf(step);
   saveStore(SES_KEY, session);
   if (step.kind === 'game') {
     // Pas encore de niveau choisi : l'assistant le demande, puis lance la partie.
-    if (!settings.levelSet) { if ($('home').hidden) goHome(); openWizard('coach'); return; }
+    if (!settings.levelSet) { if ($('home').hidden) goHome(); openWizard('coach'); sessionLaunch = true; return; }
     const stash = state.stash;
     let resume = false;
     if (stash && stash.moves.length) {
@@ -3287,6 +3316,7 @@ function wizardSteps(mode, c) {
 }
 
 function openWizard(mode) {
+  sessionLaunch = false;
   const choice = {};
   wiz = { mode, step: 0, choice, steps: wizardSteps(mode, choice), busy: false };
   // Les options avancées sont les réglages du jeu ; hors du mode coach, seules celles de la voix s'appliquent.
@@ -3368,8 +3398,14 @@ function wizardKey(e) {
 let launching = false;
 async function launch(mode, choice = {}, resume = false) {
   if (launching) return;
-  // La séance du jour est finie : son bandeau ne suit pas dans l'activité suivante.
-  if (session.on && !session.steps.some((x) => !x.done)) { session.on = false; saveStore(SES_KEY, session); }
+  // Une activité choisie hors de la séance du jour (accueil, parcours, exercice proposé par le coach) n'en fait
+  // pas partie : elle ne fait pas avancer ses étapes. Exception : reprendre sa partie pendant l'étape « partie ».
+  const fromSession = sessionLaunch;
+  sessionLaunch = false;
+  const current = Array.isArray(session.steps) ? session.steps[session.at] : null;
+  const sameGame = mode === 'coach' && current && current.kind === 'game' && !current.done;
+  // De même quand la séance est finie : son bandeau ne suit pas dans l'activité suivante.
+  if (session.on && ((!fromSession && !sameGame) || !session.steps.some((x) => !x.done))) { session.on = false; saveStore(SES_KEY, session); }
   launching = true;
   if (wiz) { wiz.busy = true; renderWizard(); }
   const ok = await engineReady;
@@ -3406,6 +3442,9 @@ async function launch(mode, choice = {}, resume = false) {
   }
 }
 
+// Nom affiché d'un profil. Le tout premier, s'il n'a jamais été nommé, s'appelle « Joueur 1 » dans la langue du moment.
+const nameOf = (p) => p.name || t`Joueur 1`;
+
 // Profils (facultatifs) : sur un appareil partagé, chacun retrouve ses réglages et sa progression.
 // form : null, 'add' (nouveau profil), 'rename' ou 'remove' (confirmation).
 function renderProfiles(form = null) {
@@ -3428,9 +3467,9 @@ function renderProfiles(form = null) {
     return d;
   };
   // Dans l'entête : le nom du profil actif (ou « Profil » tant qu'il n'y en a aucun).
-  $('profileName').textContent = me ? me.name : t`Profil`;
+  $('profileName').textContent = me ? nameOf(me) : t`Profil`;
   $('btnProfile').classList.toggle('anon', !me);   // sans profil, le libellé disparaît sur petit écran
-  if (me) $('homeTitle').textContent = t`Bonjour ${me.name} ! Que veux-tu faire aujourd'hui ?`;
+  if (me) $('homeTitle').textContent = t`Bonjour ${nameOf(me)} ! Que veux-tu faire aujourd'hui ?`;
   if (form === 'add' || form === 'rename' || form === 'name') {
     const input = document.createElement('input');
     input.type = 'text';
@@ -3439,10 +3478,10 @@ function renderProfiles(form = null) {
     input.autocomplete = 'off';   // ce n'est pas un formulaire d'identité : pas de remplissage automatique
     input.placeholder = t`Prénom`;
     input.setAttribute('aria-label', t`Prénom`);
-    if (form === 'rename') input.value = me.name;
+    if (form === 'rename') input.value = nameOf(me);
     const ok = () => {
       if (!input.value.trim()) { input.focus(); return; }
-      if (form === 'add') addProfile(input.value, t`Joueur 1`);   // recharge la page
+      if (form === 'add') addProfile(input.value);   // recharge la page
       else if (form === 'name') { nameSession(input.value); renderProfiles(); }
       else { renameProfile(input.value); renderProfiles(); }
     };
@@ -3456,7 +3495,7 @@ function renderProfiles(form = null) {
   if (form === 'remove') {
     const p = document.createElement('p');
     p.className = 'profile-ask';
-    p.textContent = t`Supprimer le profil ${me.name}, avec ses réglages et toute sa progression ?`;
+    p.textContent = t`Supprimer le profil ${nameOf(me)}, avec ses réglages et toute sa progression ?`;
     box.appendChild(p);
     const actions = row();
     actions.append(button(t`Annuler`, () => renderProfiles()), button(t`Supprimer`, () => removeProfile(), 'danger'));   // recharge la page
@@ -3474,7 +3513,7 @@ function renderProfiles(form = null) {
     return;
   }
   for (const p of list) {
-    const b = button(p.name, () => (p === me ? toggleProfileMenu(false) : switchProfile(p.id)), p === me ? 'current' : '');
+    const b = button(nameOf(p), () => (p === me ? toggleProfileMenu(false) : switchProfile(p.id)), p === me ? 'current' : '');
     b.setAttribute('aria-pressed', p === me);
   }
   box.appendChild(document.createElement('hr'));
@@ -3528,7 +3567,7 @@ async function loadEngines() {
     coach = engines.create();
     opponent = engines.create();
     await Promise.all([coach.ready, opponent.ready]);
-    coach._send('setoption name Hash value 64');
+    coach.configure('setoption name Hash value 64');
     return true;
   } catch (err) {
     console.error(err);

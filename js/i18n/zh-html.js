@@ -66,6 +66,7 @@ export default {
   "Sorciers (bleu nuit et or)": "魔法师（深蓝色和金色）",
   "Hockey (glace et bleu marine)": "冰球（冰白色和海军蓝）",
   "Annuler": "取消",
+  "Aucun coup joué.": "目前还没有走棋。",
   "Appliquer": "应用",
   "Profils": "档案",
   "Féliciter les bons réflexes": "表扬好习惯",

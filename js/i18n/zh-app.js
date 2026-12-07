@@ -319,6 +319,8 @@ export default {
   "Quel piège veux-tu apprendre à déjouer ?": "你想学会识破哪个陷阱？",
   "Le coach joue l'attaque. Si tu tombes dans le piège, il te montre pourquoi, puis tu reprends ton coup.": "教练负责进攻。如果你掉进陷阱，教练会告诉你为什么，然后你可以收回这步棋。",
   "demain": "明天",
+  "dans quelques minutes": "几分钟后",
+  "un exercice sur un piège d'ouverture": "一道开局陷阱练习",
   "dans {} jours": "{0}天后",
   "Pièces en prise": "白丢棋子",
   "Avant chaque coup, vérifie que la pièce que tu joues et celles que tu laisses sont défendues.": "每走一步之前，检查一下你要走的子和留在原地的子是不是都有保护。",

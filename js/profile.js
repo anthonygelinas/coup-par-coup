@@ -29,11 +29,12 @@ export const storeKey = (key) => (data.current ? `${key}@${data.current}` : key)
 const clean = (name) => name.trim().replace(/\s+/g, ' ').slice(0, 20);
 
 // Crée un profil vierge et y passe. Au tout premier ajout, les données déjà présentes deviennent
-// le profil « firstName », pour ne rien perdre. La page se recharge avec le nouveau profil.
-export function addProfile(name, firstName) {
+// le premier profil, pour ne rien perdre. Il n'a pas de nom (null) tant qu'on ne le renomme pas : la page
+// affiche alors « Joueur 1 » dans la langue du moment. La page se recharge avec le nouveau profil.
+export function addProfile(name) {
   name = clean(name);
   if (!name) return;
-  if (!data.list.length) data.list.push({ id: '', name: firstName });
+  if (!data.list.length) data.list.push({ id: '', name: null });
   const id = Date.now().toString(36);
   data.list.push({ id, name });
   data.current = id;
@@ -71,7 +72,7 @@ export function removeProfile() {
   if (!p) return;
   try {
     const mine = (k) => (p.id ? k.endsWith(`@${p.id}`)
-      : !k.includes('@') && k !== KEY && (k.startsWith('echecs-') || k === 'quatre-en-ligne'));
+      : !k.includes('@') && k !== KEY && k.startsWith('echecs-'));
     const keys = [];
     for (let i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i));
     for (const k of keys) if (mine(k)) localStorage.removeItem(k);

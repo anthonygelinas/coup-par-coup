@@ -33,6 +33,9 @@ const load = (part) => import(`./i18n/${lang}-${part}.js`).then((m) => m.default
 export const grammar = await load('grammar');
 const DICT = lang === 'fr' ? null : Object.assign({}, ...(await Promise.all(PARTS.map(load))));
 
+// Met en minuscules un nom repris au milieu d'une phrase, sauf dans les langues où les noms gardent leur majuscule.
+export const lower = (text) => (grammar.keepCase ? text : text.toLowerCase());
+
 export function setLang(next) {
   if (!LANGS[next] || next === lang) return;
   try { localStorage.setItem(KEY, next); } catch { /* stockage indisponible */ }
@@ -56,7 +59,8 @@ export function t(strings, ...values) {
   return out;
 }
 
-// Traduit les textes écrits en dur dans la page (index.html) : contenu, infobulles, textes d'aide.
+// Traduit les textes écrits en dur dans la page (index.html) : contenu, infobulles, textes d'aide, et
+// data-empty (texte qu'une règle CSS affiche dans une liste vide : le CSS lui-même ne peut pas être traduit).
 export function translatePage(root = document) {
   root.documentElement.lang = grammar.html;
   if (!DICT) return;
@@ -69,8 +73,8 @@ export function translatePage(root = document) {
     const next = swap(node.nodeValue);
     if (next != null) node.nodeValue = next;
   }
-  for (const el of root.querySelectorAll('[title], [placeholder], [aria-label]')) {
-    for (const attr of ['title', 'placeholder', 'aria-label']) {
+  for (const el of root.querySelectorAll('[title], [placeholder], [aria-label], [data-empty]')) {
+    for (const attr of ['title', 'placeholder', 'aria-label', 'data-empty']) {
       const next = el.hasAttribute(attr) ? swap(el.getAttribute(attr)) : null;
       if (next != null) el.setAttribute(attr, next);
     }

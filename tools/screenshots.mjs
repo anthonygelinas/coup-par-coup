@@ -2,7 +2,7 @@
 // Chrome sans fenêtre. Lancer : npm run captures
 //
 // Résultat : appstore/captures/<langue>/<appareil>-<n>-<scène>.png, pour le français et l'anglais,
-// en iPhone 6,9 pouces (1320 x 2868) et iPad 13 pouces (2064 x 2752).
+// en iPhone 6,3 pouces (1206 x 2622) et iPad 13 pouces (2064 x 2752).
 // Le jeu est servi par le serveur local sans clé d'API : comme dans l'app, il n'y a pas de discussion
 // avec le coach. Les parties jouées ici utilisent un stockage temporaire, pas tes données.
 
@@ -20,7 +20,7 @@ const URL_APP = `http://127.0.0.1:${PORT}/`;
 const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 const DEVICES = [
-  { id: 'iphone', width: 440, height: 956, scale: 3 },    // 1320 x 2868
+  { id: 'iphone', width: 402, height: 874, scale: 3 },    // 1206 x 2622 (6,3 pouces)
   { id: 'ipad', width: 1032, height: 1376, scale: 2 },    // 2064 x 2752
 ];
 const LANGS = ['fr', 'en', 'es', 'de', 'zh', 'ja'];

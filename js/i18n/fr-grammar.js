@@ -5,6 +5,7 @@ export default {
   speech: 'fr-FR',       // langue demandée à la voix et à la dictée de l'appareil
   decimal: ',',          // séparateur décimal des évaluations
   zeroPlural: false,     // « 0 victoire » (false) ou « 0 wins » (true)
+  // keepCase: true      // (allemand) les noms gardent leur majuscule au milieu d'une phrase : voir lower() dans js/lang.js
   googleVoice: 'google fran[cç]ais',   // voix préférée dans Chrome
   macVoice: 'Amélie',    // voix du Mac pour les enregistrements d'essai (npm run voix -- --local)
   // Lettres des pièces dans la notation affichée (clés : notation du moteur).

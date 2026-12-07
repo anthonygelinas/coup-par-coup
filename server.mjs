@@ -51,21 +51,51 @@ async function readJson(req, limit = 200_000) {
   return JSON.parse(Buffer.concat(chunks).toString('utf8'));
 }
 
+// Les relais (discussion, voix) utilisent tes clés d'API : seule la page du jeu servie par ce serveur y a droit.
+//  - L'en-tête Origin doit être présent et désigner ce serveur : un autre site ouvert dans le navigateur,
+//    ou un outil qui n'envoie pas cet en-tête, est refusé.
+//  - L'adresse demandée (Host) doit être une adresse de cet ordinateur : un site étranger qui se ferait
+//    passer pour lui en changeant son adresse (« DNS rebinding ») est refusé.
+// Avec HOST=0.0.0.0, un appareil du même réseau qui imite ces en-têtes peut encore utiliser les relais :
+// à n'ouvrir que sur un réseau de confiance (le démarrage le rappelle).
+function ownHosts() {
+  const names = new Set(['localhost', '127.0.0.1', '[::1]']);
+  if (host !== '127.0.0.1') {
+    for (const list of Object.values(networkInterfaces())) {
+      for (const net of list) names.add(net.family === 'IPv6' ? `[${net.address}]` : net.address);
+    }
+  }
+  return names;
+}
+function fromGamePage(req) {
+  const hostHeader = String(req.headers.host || '');
+  try {
+    if (new URL(String(req.headers.origin)).host !== hostHeader) return false;
+    return ownHosts().has(new URL(`http://${hostHeader}`).hostname);
+  } catch {
+    return false;   // en-tête absent ou illisible (« null », par exemple)
+  }
+}
+
 async function handleChat(req, res) {
   if (!client) return sendJson(res, 503, { error: 'no_key' });
-  // Seule la page du jeu elle-même peut utiliser le relais (pas un autre site ouvert dans le navigateur).
-  const origin = req.headers.origin;
-  if (origin && new URL(origin).host !== req.headers.host) return sendJson(res, 403, { error: 'forbidden' });
+  if (!fromGamePage(req)) return sendJson(res, 403, { error: 'forbidden' });
   let body;
   try { body = await readJson(req); } catch { return sendJson(res, 400, { error: 'bad_request' }); }
-  if (!Array.isArray(body.messages) || !body.messages.length) return sendJson(res, 400, { error: 'bad_request' });
+  if (!body || typeof body !== 'object' || !Array.isArray(body.messages) || !body.messages.length || body.messages.length > 60) {
+    return sendJson(res, 400, { error: 'bad_request' });
+  }
+  // Seuls les outils décrits par la page (exécutés par elle) passent : pas d'outil exécuté par le service, facturé à part.
+  const tools = Array.isArray(body.tools)
+    ? body.tools.filter((x) => x && typeof x === 'object' && (x.type == null || x.type === 'custom') && x.input_schema).slice(0, 8)
+    : [];
   try {
     const response = await client.messages.create({
       model: MODEL,
       max_tokens: 2000,
       output_config: { effort: 'low' },
       messages: body.messages,
-      ...(Array.isArray(body.tools) && body.tools.length ? { tools: body.tools } : {}),
+      ...(tools.length ? { tools } : {}),
     });
     sendJson(res, 200, { content: response.content, stop_reason: response.stop_reason });
   } catch (err) {
@@ -79,11 +109,10 @@ async function handleChat(req, res) {
 // Seules les phrases qui ne sont pas préenregistrées (dossier audio/) arrivent ici.
 async function handleTts(req, res) {
   if (!voiceAvailable()) return sendJson(res, 503, { error: 'no_key' });
-  const origin = req.headers.origin;
-  if (origin && new URL(origin).host !== req.headers.host) return sendJson(res, 403, { error: 'forbidden' });
+  if (!fromGamePage(req)) return sendJson(res, 403, { error: 'forbidden' });
   let body;
   try { body = await readJson(req, 10_000); } catch { return sendJson(res, 400, { error: 'bad_request' }); }
-  const text = typeof body.text === 'string' ? body.text.trim() : '';
+  const text = body && typeof body.text === 'string' ? body.text.trim() : '';
   if (!text || text.length > 800) return sendJson(res, 400, { error: 'bad_request' });
   try {
     const audio = await synthesize(text, { lang: ['en', 'es', 'de', 'zh', 'ja'].includes(body.lang) ? body.lang : 'fr' });
@@ -95,30 +124,13 @@ async function handleTts(req, res) {
   }
 }
 
-createServer(async (req, res) => {
-  const route = new URL(req.url, 'http://x').pathname;
-  if (route === '/api/chat/status') return sendJson(res, 200, { available: !!client });
-  if (route === '/api/chat') {
-    if (req.method !== 'POST') return sendJson(res, 405, { error: 'method' });
-    return handleChat(req, res);
-  }
-  if (route === '/api/tts/status') return sendJson(res, 200, { available: voiceAvailable() });
-  if (route === '/api/tts') {
-    if (req.method !== 'POST') return sendJson(res, 405, { error: 'method' });
-    return handleTts(req, res);
-  }
-  try {
-    let path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-    if (path.endsWith('/')) path += 'index.html';
-    const file = normalize(join(root, path));
-    if (!file.startsWith(root) || file.slice(root.length).split(sep).some((part) => part.startsWith('.'))) throw new Error('forbidden');
-    const data = await readFile(file);
-    res.writeHead(200, { 'Content-Type': types[extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
-    res.end(data);
-  } catch {
-    res.writeHead(404, { 'Content-Type': 'text/plain' });
-    res.end('Introuvable');
-  }
+createServer((req, res) => {
+  // Une demande mal formée ne doit jamais arrêter le serveur : toute erreur imprévue donne une réponse 400 ou 500.
+  handle(req, res).catch((err) => {
+    console.error('Demande en erreur :', req.url, err && err.message);
+    if (!res.headersSent) res.writeHead(500, { 'Content-Type': 'text/plain' });
+    res.end();
+  });
 }).listen(port, host, () => {
   console.log(`Chess Coach : http://localhost:${port}`);
   console.log(client ? `Discussion avec le coach activée (${MODEL}).` : 'Discussion avec le coach désactivée : pas de clé ANTHROPIC_API_KEY (voir .env.example).');
@@ -130,5 +142,33 @@ createServer(async (req, res) => {
         if (net.family === 'IPv4' && !net.internal) console.log(`Sur le réseau local : http://${net.address}:${port}`);
       }
     }
+    if (client || voiceAvailable()) console.log('Attention : le jeu est ouvert au réseau local, et la discussion et la voix utilisent tes clés d\'API. À faire seulement sur un réseau de confiance.');
   }
 });
+
+async function handle(req, res) {
+  let route;
+  try { route = new URL(req.url, 'http://x').pathname; } catch { res.writeHead(400, { 'Content-Type': 'text/plain' }); res.end(); return; }
+  if (route === '/api/chat/status') return sendJson(res, 200, { available: !!client });
+  if (route === '/api/chat') {
+    if (req.method !== 'POST') return sendJson(res, 405, { error: 'method' });
+    return handleChat(req, res);
+  }
+  if (route === '/api/tts/status') return sendJson(res, 200, { available: voiceAvailable() });
+  if (route === '/api/tts') {
+    if (req.method !== 'POST') return sendJson(res, 405, { error: 'method' });
+    return handleTts(req, res);
+  }
+  try {
+    let path = decodeURIComponent(route);
+    if (path.endsWith('/')) path += 'index.html';
+    const file = normalize(join(root, path));
+    if (!file.startsWith(root) || file.slice(root.length).split(sep).some((part) => part.startsWith('.'))) throw new Error('forbidden');
+    const data = await readFile(file);
+    res.writeHead(200, { 'Content-Type': types[extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
+    res.end(data);
+  } catch {
+    res.writeHead(404, { 'Content-Type': 'text/plain' });
+    res.end('Introuvable');
+  }
+}

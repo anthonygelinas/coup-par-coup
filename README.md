@@ -39,7 +39,7 @@ dans le dossier `audio/` (il faut une clé OpenAI ou ElevenLabs dans `.env`).
 
 ## Lancer la version web
 
-Il faut [Node.js](https://nodejs.org) 22 ou plus récent.
+Il faut [Node.js](https://nodejs.org) 22.9 ou plus récent.
 
 ```
 npm install

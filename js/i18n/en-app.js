@@ -370,6 +370,8 @@ export default {
 
   // js/review.js : répétition espacée, thèmes d'erreur
   'demain': 'tomorrow',
+  'dans quelques minutes': 'in a few minutes',
+  "un exercice sur un piège d'ouverture": 'an exercise on an opening trap',
   'dans {} jours': 'in {0} days',
   'Pièces en prise': 'Hanging pieces',
   'Avant chaque coup, vérifie que la pièce que tu joues et celles que tu laisses sont défendues.': 'Before each move, check that the piece you move and the ones you leave behind are defended.',

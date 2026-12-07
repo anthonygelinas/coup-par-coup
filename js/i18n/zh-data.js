@@ -319,7 +319,7 @@ export default {
   "<p>Ta tour tient la colonne d. Son objectif : entrer dans le camp adverse. La <b>septième rangée</b> est la meilleure case d'une tour : elle y attaque les pions qui n'ont pas bougé. Vas-y.</p>": "<p>你的车控制着d线。它的目标是：打进对方的阵地。<b>第七横线</b>是车最好的位置：在那里它能攻击那些还没动过的兵。上吧。</p>",
   "Avance ta tour le long de la colonne d, jusqu'à la rangée des pions noirs.": "让你的车沿着d线前进，一直走到黑兵所在的横线。",
   "<p>Excellent. Ta tour attaque le pion c7, et la tour noire doit rester passive pour le défendre. Une tour en septième vaut souvent un pion de plus.</p>": "<p>太棒了。你的车攻击c7兵，黑车只能被动地守着它。一个车在第七横线，常常相当于多一个兵。</p>",
-  "<p>Attention au revers de la médaille. Ton roi est enfermé derrière ses trois pions. Si tu échanges les tours en d8, tout va bien. Mais si ta tour quitte la première rangée, que se passe-t-il ?</p>": "<p>注意事情的另一面。你的王被关在三个兵的后面。如果你在d8兑车，一切都好。但如果你的车离开了第一横线，会发生什么？</p>",
+  "<p>Attention au revers de la médaille. Ton roi est enfermé derrière ses trois pions. Tant que ta tour reste sur la première rangée, tout va bien. Mais si elle la quitte, que se passe-t-il ?</p>": "<p>注意事情的另一面。你的王被关在三个兵的后面。只要你的车留在第一横线，一切都好。但如果它离开了，会发生什么？</p>",
   "Rien de spécial": "没什么特别的",
   "Regarde : la tour noire descendrait en d1 avec échec, et ton roi n'aurait aucune case. C'est le mat du couloir.": "看：黑车会下到d1将军，你的王无处可逃。这就是底线杀。",
   "La tour noire me mate en d1": "黑车会在d1将死我",

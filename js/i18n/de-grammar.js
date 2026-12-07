@@ -13,6 +13,7 @@ export default {
   speech: 'de-DE',
   decimal: ',',
   zeroPlural: true,      // « 0 Siege »
+  keepCase: true,        // les noms gardent leur majuscule au milieu d'une phrase
   googleVoice: 'google deutsch',
   macVoice: 'Anna',
   letters: { K: 'K', Q: 'D', R: 'T', B: 'L', N: 'S' },

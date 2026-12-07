@@ -16,11 +16,14 @@ const FALLBACK_LANG = grammar.speech;   // sans voix trouvée : langue demandée
 
 function loadVoices() {
   if (!synth) return;
-  // Seulement les voix de la langue de l'interface (français ou anglais).
-  const locale = (navigator.language || lang).toLowerCase();
-  voices = synth.getVoices().filter((v) => v.lang.toLowerCase().startsWith(lang));
-  // Voix de la même région que le navigateur en premier, puis les voix de meilleure qualité.
-  const rank = (v) => (v.lang.toLowerCase() === locale ? 0 : 2)
+  // Seulement les voix de la langue de l'interface.
+  const norm = (code) => String(code).toLowerCase().replace('_', '-');
+  const locale = norm(navigator.language || lang);
+  const usual = norm(grammar.speech);
+  voices = synth.getVoices().filter((v) => norm(v.lang).startsWith(lang));
+  // Voix de la même région que le navigateur en premier, puis celles de la variante habituelle de la langue
+  // (le mandarin de Chine avant le cantonais, par exemple), puis les voix de meilleure qualité.
+  const rank = (v) => (norm(v.lang) === locale ? 0 : norm(v.lang) === usual ? 2 : 4)
     + (/premium|enhanced|améliorée|natural|google/i.test(v.name) ? 0 : 1);
   voices.sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
 }
@@ -120,6 +123,7 @@ function fromPack(key) {
   const id = key[0];
   if (!packs.has(id)) {
     packs.set(id, fetch(`audio/pack-${lang === 'fr' ? '' : lang + '-'}${id}.mp3`).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null));
+    packs.get(id).then((data) => { if (!data) packs.delete(id); });   // échec passager : on réessaiera
   }
   return packs.get(id).then((data) => (data
     ? URL.createObjectURL(new Blob([data.slice(where[0], where[0] + where[1])], { type: 'audio/mpeg' }))
@@ -129,13 +133,14 @@ function fromPack(key) {
 function sourceFor(text) {
   if (!useClips) return Promise.resolve(null);
   const key = voiceKey(text);
-  if (clips[key]) {
-    if (!packed) return Promise.resolve(`audio/${key}.mp3`);
-    if (!fetched.has(key)) fetched.set(key, fromPack(key));
-    return fetched.get(key);
+  if (clips[key] && !packed) return Promise.resolve(`audio/${key}.mp3`);
+  if (!clips[key] && !relay) return Promise.resolve(null);
+  if (!fetched.has(key)) {
+    const src = clips[key] ? fromPack(key) : fetchOnline(key, text);
+    fetched.set(key, src);
+    // Un échec (réseau, service saturé) n'est pas gardé : la phrase sera redemandée la prochaine fois.
+    src.then((url) => { if (!url) fetched.delete(key); });
   }
-  if (!relay) return Promise.resolve(null);
-  if (!fetched.has(key)) fetched.set(key, fetchOnline(key, text));
   return fetched.get(key);
 }
 

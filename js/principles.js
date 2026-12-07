@@ -7,6 +7,8 @@ import { t } from './lang.js';
 const VALUE = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
 const other = (c) => (c === 'w' ? 'b' : 'w');
 const CENTER = ['d4', 'e4', 'd5', 'e5'];
+// Case de la pièce prise par le coup m : pour une prise en passant, le pion pris n'est pas sur la case d'arrivée.
+export const capturedSquare = (m) => (m.flags && m.flags.includes('e') ? m.to[0] + m.from[1] : m.to);
 
 const HOME = {
   w: { n: ['b1', 'g1'], b: ['c1', 'f1'] },
@@ -80,7 +82,8 @@ const DIRS = {
 DIRS.q = [...DIRS.b, ...DIRS.r];
 
 // Pièces de `color` clouées : sur la ligne d'un fou, d'une tour ou d'une dame adverse, avec le roi
-// (ou la dame, si l'attaquant vaut moins qu'elle) juste derrière.
+// (ou la dame, si l'attaquant vaut moins qu'elle) juste derrière. Une pièce qui peut simplement prendre
+// celle qui la « cloue » sans y perdre (fou contre fou, tour contre tour, attaquant non défendu) n'est pas clouée.
 export function pins(chess, color) {
   const out = [];
   for (const s of pieces(chess, other(color))) {
@@ -99,7 +102,9 @@ export function pins(chess, color) {
           front = { ...p, square: sq };
           continue;
         }
-        if (p.type === 'k' || (p.type === 'q' && s.type !== 'q' && front.type !== 'q')) {
+        const takesBack = chess.attackers(s.square, color).includes(front.square)
+          && (VALUE[front.type] <= VALUE[s.type] || !chess.attackers(s.square, other(color)).length);
+        if (!takesBack && (p.type === 'k' || (p.type === 'q' && s.type !== 'q' && front.type !== 'q'))) {
           out.push({ square: front.square, type: front.type, by: s.square, byType: s.type, behind: p.type });
         }
         break;
@@ -170,6 +175,18 @@ export function matePattern(chess, last) {
   return '';
 }
 
+// Le roi en `from` (au trait, en échec) a-t-il un coup après lequel la pièce en `target` reste défendue ?
+function kingKeepsGuard(chess, from, target) {
+  const king = chess.get(from);
+  if (!king || chess.turn() !== king.color) return false;
+  return chess.moves({ square: from, verbose: true }).some((m) => {
+    if (m.to === target) return false;
+    const next = new Chess(chess.fen());
+    next.move(m.san);
+    return next.attackers(target, king.color).length > 0;
+  });
+}
+
 // Enfilade : la pièce posée en sq attaque une pièce de valeur (roi, ou pièce plus chère qu'elle), et une
 // autre pièce adverse, juste derrière sur la même ligne, sera à prendre quand la première s'écartera.
 export function skewer(chess, sq) {
@@ -192,7 +209,9 @@ export function skewer(chess, sq) {
       }
       if (p.type === 'p' || p.type === 'k') break;
       const guards = chess.attackers(s, opp).filter((x) => x !== front.square);
-      if (VALUE[p.type] > VALUE[a.type] || !guards.length) return { front, back: { ...p, square: s } };
+      if (VALUE[p.type] > VALUE[a.type]) return { front, back: { ...p, square: s } };
+      // Un roi qui s'écarte d'une case peut encore défendre la pièce derrière lui : pas d'enfilade dans ce cas.
+      if (!guards.length && !(front.type === 'k' && kingKeepsGuard(chess, front.square, s))) return { front, back: { ...p, square: s } };
       break;
     }
   }
@@ -565,7 +584,7 @@ export function merits({ fenBefore, bestMove, prev = null }) {
   // Prendre, ou reprendre
   if (bestMove.captured) {
     const C = pieceInfo(bestMove.captured);
-    const what = t`${C.art} ${C.name} en ${bestMove.to}`;
+    const what = t`${C.art} ${C.name} en ${capturedSquare(bestMove)}`;
     if (prev && prev.captured && prev.to === bestMove.to) {
       out.push({ kind: 'capture', text: t`${san} reprenait ${what}.`, hint: t`Tu pouvais reprendre la pièce qui venait de capturer.`, tip: t`Tu peux reprendre.`, why: t`pour reprendre ${what}`, now: t`Tu reprends ${C.art} ${C.name}.` });
     } else {
@@ -622,7 +641,7 @@ export function merits({ fenBefore, bestMove, prev = null }) {
     out.push({ kind: 'center', text: t`${san} occupait le centre avec un pion et donnait de l'espace à tes pièces.`, hint: t`Regarde du côté du centre.`, tip: t`Tu peux prendre de l'espace au centre.`, why: t`pour occuper le centre`, now: t`Tu occupes le centre et tu donnes de l'espace à tes pièces.` });
   }
   if (bestMove.piece === 'r' && bestMove.from[0] !== bestMove.to[0]
-    && !pieces(after, me).some((p) => p.type === 'p' && p.square[0] === bestMove.to[0])) {
+    && ![...pieces(after, me), ...pieces(after, opp)].some((p) => p.type === 'p' && p.square[0] === bestMove.to[0])) {
     out.push({ kind: 'file', text: t`${san} plaçait ta tour sur une colonne ouverte, où elle est bien plus active.`, hint: t`Tes tours sont plus fortes sur les colonnes ouvertes.`, tip: t`Tes tours sont plus fortes sur les colonnes ouvertes.`, why: t`pour placer ta tour sur une colonne ouverte`, now: t`Ta tour prend une colonne ouverte.` });
   }
   if (endgame && bestMove.piece === 'p' && !bestMove.promotion && isPassed(after, bestMove.to, me)) {

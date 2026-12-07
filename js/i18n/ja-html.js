@@ -85,6 +85,7 @@ export default {
   'Sorciers (bleu nuit et or)': 'まほうつかい（夜空の青と金）',
   'Hockey (glace et bleu marine)': 'ホッケー（氷の色とネイビー）',
   'Annuler': 'キャンセル',
+  'Aucun coup joué.': 'まだ1手も指されていません。',
   'Appliquer': '適用',
   'Profils': 'プロフィール',
   'Féliciter les bons réflexes': '良い判断をほめる',

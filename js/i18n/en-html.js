@@ -85,6 +85,7 @@ export default {
   'Sorciers (bleu nuit et or)': 'Wizards (midnight blue and gold)',
   'Hockey (glace et bleu marine)': 'Hockey (ice and navy blue)',
   'Annuler': 'Cancel',
+  'Aucun coup joué.': 'No moves played yet.',
   'Appliquer': 'Apply',
   'Profils': 'Profiles',
   'Féliciter les bons réflexes': 'Praise good instincts',

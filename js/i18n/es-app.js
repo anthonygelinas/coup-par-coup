@@ -318,6 +318,8 @@ export default {
   "Quel piège veux-tu apprendre à déjouer ?": "¿Qué trampa quieres aprender a evitar?",
   "Le coach joue l'attaque. Si tu tombes dans le piège, il te montre pourquoi, puis tu reprends ton coup.": "El entrenador juega el ataque. Si caes en la trampa, te muestra por qué, y luego deshaces tu jugada.",
   "demain": "mañana",
+  "dans quelques minutes": "dentro de unos minutos",
+  "un exercice sur un piège d'ouverture": "un ejercicio sobre una trampa de apertura",
   "dans {} jours": "dentro de {0} días",
   "Pièces en prise": "Piezas colgadas",
   "Avant chaque coup, vérifie que la pièce que tu joues et celles que tu laisses sont défendues.": "Antes de cada jugada, comprueba que la pieza que mueves y las que dejas atrás están defendidas.",

@@ -37,28 +37,75 @@ export async function pickEngine() {
       local = res.ok;
     } catch { /* pas de moteur local */ }
   }
-  if (local) return { fast: true, create: () => new Engine(new Worker(LOCAL_ENGINE)) };
+  // Dans l'app (Capacitor), le moteur est toujours celui de l'app : rien n'est jamais chargé d'un autre site.
+  const cap = globalThis.Capacitor;
+  const native = !!(cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform());
+  if (local || native) return { fast: true, create: () => new Engine(() => new Worker(LOCAL_ENGINE)) };
   const blob = new Blob([`importScripts(${JSON.stringify(CDN_ENGINE)});`], { type: 'text/javascript' });
   const url = URL.createObjectURL(blob);
-  return { fast: false, create: () => new Engine(new Worker(url)) };
+  return { fast: false, create: () => new Engine(() => new Worker(url)) };
 }
 
 export class Engine {
-  constructor(worker) {
-    this.worker = worker;
+  // make : fonction qui crée le « worker » du moteur. Elle sert de nouveau si le moteur plante en cours de route.
+  constructor(make) {
+    this.make = make;
     this.current = null;
     this.chain = Promise.resolve();
-    this.failed = false;
-    this.worker.onmessage = (e) => this._onLine(String(e.data));
-    this.ready = new Promise((resolve, reject) => {
+    this.failed = false;     // moteur perdu pour de bon : les recherches renvoient null
+    this.restarts = 0;
+    this.setup = [];         // réglages permanents (configure), renvoyés après un redémarrage
+    this.ready = this._boot();
+  }
+
+  _boot() {
+    return new Promise((resolve, reject) => {
+      this.worker = this.make();
+      this.worker.onmessage = (e) => this._onLine(String(e.data));
       this._onReady = resolve;
-      this.worker.onerror = (e) => { this.failed = true; reject(e); };
+      this.worker.onerror = (e) => {
+        if (this._onReady) { this._onReady = null; this.failed = true; reject(e); } else this._crashed();
+      };
+      this._send('uci');
+      for (const cmd of this.setup) this._send(cmd);
+      this._send('isready');
     });
-    this._send('uci');
-    this._send('isready');
+  }
+
+  // Le moteur a planté après son démarrage (mémoire, par exemple) : on le relance, et la recherche en cours
+  // est reprise une fois. Sans cela, elle ne finirait jamais et toutes les suivantes attendraient derrière elle.
+  _crashed() {
+    const job = this.current;
+    this.current = null;
+    try { this.worker.terminate(); } catch { /* déjà arrêté */ }
+    const giveUp = () => { if (job && !job.done) { job.done = true; job._resolve(null); } };
+    if (this.restarts >= 3) { this.failed = true; giveUp(); return; }
+    this.restarts++;
+    this.ready = this._boot().then(() => {
+      if (!job) return;
+      if (job.cancelled || job.retried) { giveUp(); return; }
+      job.retried = true;
+      this._start(job);
+    }, () => { this.failed = true; giveUp(); });
   }
 
   _send(cmd) { this.worker.postMessage(cmd); }
+
+  // Réglage permanent du moteur (ex. « setoption name Hash value 64 »).
+  configure(cmd) {
+    this.setup.push(cmd);
+    this._send(cmd);
+  }
+
+  _start(job) {
+    job.info = null;
+    this.current = job;
+    for (const [name, value] of Object.entries(job.options)) {
+      this._send(`setoption name ${name} value ${value}`);
+    }
+    this._send(`position ${job.position}`);
+    this._send(`go ${job.go}`);
+  }
 
   _onLine(line) {
     if (this._onReady && line.startsWith('readyok')) {
@@ -100,18 +147,13 @@ export class Engine {
   search({ position, go, options = {}, onInfo }) {
     const job = {
       cancelled: false, started: false, done: false,
-      info: null, result: null, onInfo, stopAtDepth: 0,
+      info: null, result: null, onInfo, stopAtDepth: 0, position, go, options,
     };
     job.promise = this.chain.then(() => this.ready).then(() => new Promise((resolve) => {
-      if (job.cancelled) { job.done = true; resolve(null); return; }
+      if (job.cancelled || this.failed) { job.done = true; resolve(null); return; }
       job.started = true;
       job._resolve = resolve;
-      this.current = job;
-      for (const [name, value] of Object.entries(options)) {
-        this._send(`setoption name ${name} value ${value}`);
-      }
-      this._send(`position ${position}`);
-      this._send(`go ${go}`);
+      this._start(job);
     }));
     this.chain = job.promise.catch(() => {});
 

@@ -370,6 +370,8 @@ export default {
 
   // js/review.js : répétition espacée, thèmes d'erreur
   'demain': '明日',
+  'dans quelques minutes': '数分後',
+  "un exercice sur un piège d'ouverture": 'オープニングの罠の練習',
   'dans {} jours': '{0}日後',
   'Pièces en prise': 'タダで取られる駒',
   'Avant chaque coup, vérifie que la pièce que tu joues et celles que tu laisses sont défendues.': '指す前にいつも、動かす駒と残していく駒が守られているか確かめましょう。',

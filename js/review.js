@@ -11,14 +11,19 @@ export const INTERVALS = [1, 3, 7, 21];
 export const dueAfter = (n, now = Date.now()) => (n > INTERVALS.length ? null : now + INTERVALS[n - 1] * DAY);
 export const isDue = (item, now = Date.now()) => !!item && item.due != null && item.due <= now;
 
-// « demain », « dans 3 jours »
+// « dans quelques minutes » (position ratée, reposée dans la même séance), « demain », « dans 3 jours »
 export function whenText(due, now = Date.now()) {
+  if (due - now < 3600 * 1000) return t`dans quelques minutes`;
   const days = Math.max(1, Math.round((due - now) / DAY));
   return days <= 1 ? t`demain` : t`dans ${days} jours`;
 }
 
+// Une valeur abîmée (autre chose qu'un objet) est ignorée : on repart d'un suivi vide.
 function load(key) {
-  try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; }
+  try {
+    const value = JSON.parse(localStorage.getItem(key));
+    return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+  } catch { return {}; }
 }
 function persist(key, value) {
   try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* stockage indisponible */ }
