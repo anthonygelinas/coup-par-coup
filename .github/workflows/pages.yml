@@ -1,0 +1,60 @@
+# Publie le jeu sur GitHub Pages à chaque envoi sur main (ou à la main, onglet Actions).
+# Le site contient la page, le moteur d'échecs (WASM), les pièces et les polices : rien n'est chargé d'un CDN.
+# La discussion avec le coach et la voix à la demande passent par le serveur local (server.mjs), absent ici :
+# la page s'en passe d'elle-même.
+#
+# Voix enregistrée : les paquets audio ne sont pas dans le dépôt. S'ils sont publiés comme fichier
+# « audio.tar » d'une « release » nommée « voix », ils sont ajoutés au site ; sinon le coach parle avec
+# la voix de l'appareil. Pour les publier ou les remplacer, après « npm run paquets » :
+#   tar -cf /tmp/audio.tar -C online/audio .
+#   gh release create voix /tmp/audio.tar --title "Voix du coach" --notes "Paquets audio du site"
+#   (ensuite : gh release upload voix /tmp/audio.tar --clobber, puis relancer ce déploiement)
+name: Site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Contenu du site
+        run: |
+          mkdir _site
+          cp -R index.html style.css js pieces vendor _site/
+          cp LICENSE _site/LICENSE.txt
+          sed -E "s/, chargé depuis [a-z.]+/, inclus dans le site/" online/LICENCES.txt > _site/LICENCES.txt
+
+      - name: Voix enregistrée (si elle est publiée)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release download voix --pattern audio.tar --dir "$RUNNER_TEMP"; then
+            mkdir _site/audio
+            tar -xf "$RUNNER_TEMP/audio.tar" -C _site/audio
+          else
+            echo "Pas de voix enregistrée publiée : le coach parlera avec la voix de l'appareil."
+          fi
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v5
