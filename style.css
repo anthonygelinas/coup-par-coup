@@ -498,7 +498,8 @@ button.ghost:hover:not(:disabled) { background: var(--card); color: var(--text);
 }
 body { padding-top: var(--head); }
 .site-head button { background: transparent; white-space: nowrap; }
-.brand { display: flex; align-items: center; gap: 9px; padding: 4px 8px 4px 4px; font-size: 16.5px; font-weight: 700; letter-spacing: -.01em; }
+/* Le nom de l'app reste affiché à toutes les largeurs : sur téléphone, c'est le titre du mode qui se raccourcit. */
+.brand { flex: none; white-space: nowrap; display: flex; align-items: center; gap: 9px; padding: 4px 8px 4px 4px; font-size: 16.5px; font-weight: 700; letter-spacing: -.01em; }
 .brand:hover:not(:disabled) { background: var(--hover); }
 .brand-logo { width: 30px; height: 30px; border-radius: 50%; background: var(--line); display: grid; place-items: center; font-size: 19px; }
 #modeTitle { color: var(--muted); font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
@@ -516,9 +517,6 @@ body { padding-top: var(--head); }
 .head-tools button:hover:not(:disabled) { background: var(--hover); color: var(--text); }
 .head-tools .icon { width: 36px; height: 34px; padding: 0; display: grid; place-items: center; font-size: 17px; line-height: 1; }
 .head-tools .icon svg { width: 18px; height: 18px; }
-@media (max-width: 620px) {
-  .brand span:last-child { display: none; }
-}
 .head-tools .with-icon { display: flex; align-items: center; gap: 7px; }
 .head-tools .with-icon svg { width: 16px; height: 16px; }
 @media (max-width: 620px) { .head-tools .with-icon span { display: none; } }

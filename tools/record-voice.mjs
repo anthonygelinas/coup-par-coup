@@ -316,6 +316,8 @@ async function record([key, text]) {
     } catch (err) {
       // Trop de demandes à la fois : on attend un peu et on réessaie. Autre erreur : on arrête tout de suite
       // si c'est la clé ou le forfait (inutile d'insister), sinon on passe à la phrase suivante.
+      // Compte sans crédit : le service répond aussi 429, mais attendre n'y change rien.
+      if (err.status === 429 && /credit|quota|billing/i.test(err.message)) throw err;
       if (err.status === 429 && attempt < 5) { await sleep(2000 * attempt); continue; }
       if (err.status === 401 || err.status === 402 || err.status === 403) throw err;
       failed++;
