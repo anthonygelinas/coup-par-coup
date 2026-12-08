@@ -1,5 +1,5 @@
 // Prépare le site web (chouki-chess.com) dans _site/ : la page de présentation dans chaque langue
-// (le français à la racine, les autres dans /en/, /es/, /de/, /zh/, /ja/), et le jeu dans play/.
+// (l'anglais à la racine, les autres dans /fr/, /es/, /de/, /zh/, /ja/), et le jeu dans play/.
 // Lancer : npm run site
 // Le déploiement (.github/workflows/pages.yml) lance ce même script, puis ajoute la voix enregistrée.
 //
@@ -18,14 +18,14 @@ import TEXTS from '../site/texts.mjs';
 
 const ORIGIN = 'https://chouki-chess.com';
 const NAMES = { fr: 'Français', en: 'English', es: 'Español', de: 'Deutsch', zh: '中文', ja: '日本語' };
-const DEFAULT = 'en';   // langue proposée aux visiteurs dont la langue n'est pas offerte (hreflang x-default)
+const DEFAULT = 'en';   // langue de la page d'accueil (racine du site), aussi proposée aux visiteurs dont la langue n'est pas offerte (hreflang x-default)
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const out = join(root, '_site');
 const game = join(out, 'play');
 const exists = (path) => access(path).then(() => true, () => false);
 const escape = (text) => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const folder = (lang) => (lang === 'fr' ? '' : `${lang}/`);
+const folder = (lang) => (lang === DEFAULT ? '' : `${lang}/`);
 const address = (lang) => `${ORIGIN}/${folder(lang)}`;
 
 await rm(out, { recursive: true, force: true });
@@ -41,7 +41,7 @@ const alternates = [...langs.map((l) => [TEXTS[l].htmlLang, address(l)]), ['x-de
 
 for (const lang of langs) {
   const text = TEXTS[lang];
-  const base = lang === 'fr' ? '' : '../';
+  const base = lang === DEFAULT ? '' : '../';
   // Description du jeu pour les moteurs de recherche (schema.org)
   const jsonld = {
     '@context': 'https://schema.org',
@@ -63,6 +63,7 @@ for (const lang of langs) {
   // Valeurs calculées (déjà du HTML), puis textes de la langue (échappés)
   const built = {
     lang,
+    root: DEFAULT,
     base,
     home: base || './',
     origin: ORIGIN,
@@ -88,7 +89,7 @@ for (const item of ['style.css', 'js', 'pieces', 'vendor']) {
 // La page du jeu sert aussi à l'app iOS : son adresse et sa description pour les moteurs de recherche ne
 // sont ajoutées qu'ici, dans la copie du site.
 const gamePage = await readFile(join(root, 'index.html'), 'utf8');
-const gameHead = `  <meta name="description" content="${escape(TEXTS.fr.desc)}">
+const gameHead = `  <meta name="description" content="${escape(TEXTS[DEFAULT].desc)}">
   <link rel="canonical" href="${ORIGIN}/play/">
   <link rel="icon" type="image/svg+xml" href="pieces/app-icon.svg">
 `;

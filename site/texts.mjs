@@ -1,5 +1,5 @@
 // Textes de la page de présentation du site, par langue (repris de la fiche App Store et adaptés au web).
-// tools/build-site.mjs en fait une page par langue : le français à la racine, les autres dans /en/, /es/, etc.
+// tools/build-site.mjs en fait une page par langue : l'anglais à la racine, les autres dans /fr/, /es/, etc.
 // Dans site/page.html, {{clé}} est remplacé par le texte de la langue. Toutes les langues ont les mêmes clés.
 export default {
   fr: {

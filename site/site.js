@@ -1,4 +1,4 @@
-// Langues de la page de présentation. Chaque langue a sa propre page (/, /en/, /es/, ...) : ce script ne
+// Langues de la page de présentation. Chaque langue a sa propre page (/, /fr/, /es/, ...) : ce script ne
 // traduit rien. Il fait deux choses :
 //  - le menu des langues ouvre la page de la langue choisie, et enregistre ce choix pour le jeu (js/lang.js) ;
 //  - si la langue du visiteur (son choix enregistré, sinon celle de son appareil) n'est pas celle de la page,
@@ -16,7 +16,7 @@
   };
   var html = document.documentElement;
   var here = html.dataset.lang;
-  var address = function (lang) { return html.dataset.base + (lang === 'fr' ? '' : lang + '/') || './'; };
+  var address = function (lang) { return html.dataset.base + (lang === html.dataset.root ? '' : lang + '/') || './'; };
 
   var select = document.getElementById('lang');
   select.value = here;   // au retour sur la page, le navigateur peut avoir gardé l'ancien choix du menu
