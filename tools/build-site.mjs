@@ -32,63 +32,6 @@ const address = (lang) => `${ORIGIN}/${folder(lang)}`;
 await rm(out, { recursive: true, force: true });
 await mkdir(game, { recursive: true });
 
-// ---------- Page de présentation, une par langue ----------
-for (const file of ['site.css', 'site.js', 'img']) {
-  await cp(join(root, 'site', file), join(out, file), { recursive: true, filter: (src) => !src.endsWith('.DS_Store') });
-}
-const template = await readFile(join(root, 'site', 'page.html'), 'utf8');
-// Empreinte du style et du script, ajoutée à leur adresse (site.js?v=...) : le navigateur et Cloudflare les
-// gardent en cache plusieurs heures, et sans elle une page neuve tournerait avec un ancien script.
-const version = createHash('sha1')
-  .update(await readFile(join(root, 'site', 'site.css'))).update(await readFile(join(root, 'site', 'site.js')))
-  .digest('hex').slice(0, 8);
-const langs = Object.keys(TEXTS);
-const alternates = [...langs.map((l) => [TEXTS[l].htmlLang, address(l)]), ['x-default', address(DEFAULT)]];
-
-for (const lang of langs) {
-  const text = TEXTS[lang];
-  const base = lang === DEFAULT ? '' : '../';
-  // Description du jeu pour les moteurs de recherche (schema.org)
-  const jsonld = {
-    '@context': 'https://schema.org',
-    '@type': ['WebApplication', 'VideoGame'],
-    name: 'Chouki Chess',
-    description: text.desc,
-    url: `${ORIGIN}/play/`,
-    image: `${ORIGIN}/img/${lang}/partage.jpg`,
-    applicationCategory: 'GameApplication',
-    genre: 'Chess',
-    operatingSystem: 'Any',
-    browserRequirements: 'Requires JavaScript',
-    inLanguage: langs.map((l) => TEXTS[l].htmlLang),
-    isAccessibleForFree: true,
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    license: 'https://www.gnu.org/licenses/gpl-3.0.html',
-    author: { '@type': 'Person', name: 'Anthony Gelinas' },
-  };
-  // Valeurs calculées (déjà du HTML), puis textes de la langue (échappés)
-  const built = {
-    lang,
-    root: DEFAULT,
-    v: version,
-    base,
-    home: base || './',
-    origin: ORIGIN,
-    url: address(lang),
-    alternates: alternates.map(([code, href]) => `  <link rel="alternate" hreflang="${code}" href="${href}">`).join('\n'),
-    options: langs.map((l) => `        <option value="${l}"${l === lang ? ' selected' : ''}>${NAMES[l]}</option>`).join('\n'),
-    langLinks: langs.map((l) => `      <a href="${base}${folder(l)}" lang="${TEXTS[l].htmlLang}" hreflang="${TEXTS[l].htmlLang}">${NAMES[l]}</a>`).join('\n'),
-    jsonld: JSON.stringify(jsonld).replace(/</g, '\\u003c'),
-  };
-  const page = template.replace(/\{\{(\w+)\}\}/g, (mark, key) => {
-    if (key in built) return built[key];
-    if (key in text) return escape(text[key]);
-    throw new Error(`site/page.html : pas de texte « ${key} » en ${lang} (site/texts.mjs)`);
-  });
-  await mkdir(join(out, folder(lang)), { recursive: true });
-  await writeFile(join(out, folder(lang), 'index.html'), page);
-}
-
 // ---------- Jeu, dans play/ ----------
 // Les fichiers du jeu (style, scripts, pièces, moteur, voix) sont rangés dans play/v/<empreinte>/, où l'empreinte
 // est calculée sur leur contenu, et la page les y trouve grâce à sa balise <base>. Le navigateur et Cloudflare
@@ -137,6 +80,66 @@ await writeFile(join(game, 'index.html'), gamePage
   .replace('<head>', `<head>\n  <base href="v/${gameVersion}/">`)
   .replace('</head>', `${gameHead}</head>`));
 console.log(`Jeu : ${gameFiles.length} fichiers dans play/v/${gameVersion}/`);
+
+// ---------- Page de présentation, une par langue ----------
+// Écrite après le jeu : ses images (logo, pièces) sont celles du jeu, dans le dossier à empreinte ({{pieces}}).
+for (const file of ['site.css', 'site.js', 'img']) {
+  await cp(join(root, 'site', file), join(out, file), { recursive: true, filter: (src) => !src.endsWith('.DS_Store') });
+}
+const template = await readFile(join(root, 'site', 'page.html'), 'utf8');
+// Empreinte du style et du script, ajoutée à leur adresse (site.js?v=...) : le navigateur et Cloudflare les
+// gardent en cache plusieurs heures, et sans elle une page neuve tournerait avec un ancien script.
+const version = createHash('sha1')
+  .update(await readFile(join(root, 'site', 'site.css'))).update(await readFile(join(root, 'site', 'site.js')))
+  .digest('hex').slice(0, 8);
+const langs = Object.keys(TEXTS);
+const alternates = [...langs.map((l) => [TEXTS[l].htmlLang, address(l)]), ['x-default', address(DEFAULT)]];
+
+for (const lang of langs) {
+  const text = TEXTS[lang];
+  const base = lang === DEFAULT ? '' : '../';
+  // Description du jeu pour les moteurs de recherche (schema.org)
+  const jsonld = {
+    '@context': 'https://schema.org',
+    '@type': ['WebApplication', 'VideoGame'],
+    name: 'Chouki Chess',
+    description: text.desc,
+    url: `${ORIGIN}/play/`,
+    image: `${ORIGIN}/img/${lang}/partage.jpg`,
+    applicationCategory: 'GameApplication',
+    genre: 'Chess',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires JavaScript',
+    inLanguage: langs.map((l) => TEXTS[l].htmlLang),
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    license: 'https://www.gnu.org/licenses/gpl-3.0.html',
+    author: { '@type': 'Person', name: 'Anthony Gelinas' },
+  };
+  // Valeurs calculées (déjà du HTML), puis textes de la langue (échappés)
+  const built = {
+    lang,
+    root: DEFAULT,
+    v: version,
+    base,
+    pieces: `${base}play/v/${gameVersion}/pieces/`,
+    home: base || './',
+    origin: ORIGIN,
+    url: address(lang),
+    alternates: alternates.map(([code, href]) => `  <link rel="alternate" hreflang="${code}" href="${href}">`).join('\n'),
+    options: langs.map((l) => `        <option value="${l}"${l === lang ? ' selected' : ''}>${NAMES[l]}</option>`).join('\n'),
+    langLinks: langs.map((l) => `      <a href="${base}${folder(l)}" lang="${TEXTS[l].htmlLang}" hreflang="${TEXTS[l].htmlLang}">${NAMES[l]}</a>`).join('\n'),
+    jsonld: JSON.stringify(jsonld).replace(/</g, '\\u003c'),
+  };
+  const page = template.replace(/\{\{(\w+)\}\}/g, (mark, key) => {
+    if (key in built) return built[key];
+    if (key in text) return escape(text[key]);
+    throw new Error(`site/page.html : pas de texte « ${key} » en ${lang} (site/texts.mjs)`);
+  });
+  await mkdir(join(out, folder(lang)), { recursive: true });
+  await writeFile(join(out, folder(lang), 'index.html'), page);
+}
+
 
 // Même liste de composants que la version en ligne d'origine, mais ici tout est servi par le site.
 const licences = (await readFile(join(root, 'online', 'LICENCES.txt'), 'utf8')).replace(/, chargé depuis [\w.]+/g, ', inclus dans le site');

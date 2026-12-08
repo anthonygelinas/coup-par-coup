@@ -192,9 +192,27 @@ function unlockPlayer() {
   player.src = URL.createObjectURL(new Blob([wav.buffer], { type: 'audio/wav' }));
   player.play().catch(() => {});
 }
-for (const type of ['pointerdown', 'keydown']) {
+// Safari sur iPhone et iPad ne compte pas toujours pointerdown comme un geste : touchend et click aussi.
+const GESTURES = ['pointerdown', 'touchend', 'click', 'keydown'];
+for (const type of GESTURES) {
   window.addEventListener(type, unlockPlayer, { once: true, capture: true });
 }
+
+// Même règle pour la voix de l'appareil (speechSynthesis) : sur iPhone et iPad, elle reste muette tant qu'une
+// première phrase n'a pas été lancée pendant un geste. Les phrases qui changent à chaque coup (la fourchette,
+// la pièce en prise…) arrivent après l'analyse du moteur, donc hors geste : sans ce déverrouillage, seules les
+// phrases enregistrées étaient dites. On lance donc une phrase vide et muette au premier toucher.
+let synthUnlocked = false;
+function unlockSynth() {
+  if (synthUnlocked || !synth) return;
+  synthUnlocked = true;
+  for (const type of GESTURES) window.removeEventListener(type, unlockSynth, true);
+  if (synth.speaking || synth.pending) return;   // le coach parle déjà : la voix est donc utilisable
+  const u = new SpeechSynthesisUtterance(' ');
+  u.volume = 0;
+  synth.speak(u);
+}
+for (const type of GESTURES) window.addEventListener(type, unlockSynth, true);
 
 function playUrl(url) {
   return new Promise((resolve) => {
@@ -216,6 +234,8 @@ function browserSay(text) {
     u.onend = resolve;
     u.onerror = resolve;
     current = { stop: () => { synth.cancel(); resolve(); } };
+    // Sur iOS, la voix peut rester en pause après une autre lecture audio : on la relance avant de parler.
+    if (synth.paused) synth.resume();
     synth.speak(u);
   });
 }
@@ -236,7 +256,7 @@ function loudContext() {
   return loudCtx;
 }
 // Comme le lecteur, ce contexte audio ne démarre qu'à la suite d'un geste de l'utilisateur.
-for (const type of ['pointerdown', 'keydown']) {
+for (const type of GESTURES) {
   window.addEventListener(type, loudContext, { once: true, capture: true });
 }
 
