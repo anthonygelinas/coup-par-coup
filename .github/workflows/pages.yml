@@ -35,19 +35,21 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Contenu du site
-        run: node tools/build-site.mjs
-
+      # Avant de préparer le site : les paquets audio comptent dans l'empreinte des fichiers du jeu
+      # (dossier play/v/<empreinte>/), pour qu'une voix republiée ne soit jamais lue depuis un ancien cache.
       - name: Voix enregistrée (si elle est publiée)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           if gh release download voix --pattern audio.tar --dir "$RUNNER_TEMP"; then
-            mkdir _site/play/audio
-            tar -xf "$RUNNER_TEMP/audio.tar" -C _site/play/audio
+            mkdir -p online/audio
+            tar -xf "$RUNNER_TEMP/audio.tar" -C online/audio
           else
             echo "Pas de voix enregistrée publiée : le coach parlera avec la voix de l'appareil."
           fi
+
+      - name: Contenu du site
+        run: node tools/build-site.mjs
 
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5

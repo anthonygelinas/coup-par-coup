@@ -117,12 +117,36 @@ let useClips = true;
 export function setUseClips(on) { useClips = on; }
 
 // Version en ligne : la phrase est découpée dans son paquet, téléchargé une seule fois.
+// Taille attendue de chaque paquet, d'après le manifeste : la somme de ses phrases.
+let packSizes = null;
+function packSize(id) {
+  if (!packSizes) {
+    packSizes = {};
+    for (const [key, [, length]] of Object.entries(packed)) packSizes[key[0]] = (packSizes[key[0]] || 0) + length;
+  }
+  return packSizes[id];
+}
+
+// Un paquet et le manifeste doivent venir du même enregistrement : les phrases y sont rangées bout à bout, et
+// une seule phrase ajoutée décale toutes les suivantes. Un paquet resté en cache (navigateur, CDN) avec un
+// manifeste plus récent ferait dire au coach la phrase voisine, à la place de la bonne. On vérifie donc la
+// taille du paquet : s'il ne correspond pas, il est redemandé sans passer par le cache ; s'il ne correspond
+// toujours pas, il n'est pas utilisé (la voix de l'appareil lit la phrase).
+async function loadPack(id) {
+  const url = `audio/pack-${lang === 'fr' ? '' : lang + '-'}${id}.mp3`;
+  const get = (cache) => fetch(url, { cache }).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null);
+  const fits = (data) => !!data && data.byteLength === packSize(id);
+  let data = await get('default');
+  if (data && !fits(data)) data = await get('reload');
+  return fits(data) ? data : null;
+}
+
 function fromPack(key) {
   const where = packed[key];
   if (!where) return Promise.resolve(null);
   const id = key[0];
   if (!packs.has(id)) {
-    packs.set(id, fetch(`audio/pack-${lang === 'fr' ? '' : lang + '-'}${id}.mp3`).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null));
+    packs.set(id, loadPack(id));
     packs.get(id).then((data) => { if (!data) packs.delete(id); });   // échec passager : on réessaiera
   }
   return packs.get(id).then((data) => (data

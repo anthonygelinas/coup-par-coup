@@ -1,7 +1,7 @@
 // Prépare le site web (chouki-chess.com) dans _site/ : la page de présentation dans chaque langue
 // (l'anglais à la racine, les autres dans /fr/, /es/, /de/, /zh/, /ja/), et le jeu dans play/.
 // Lancer : npm run site
-// Le déploiement (.github/workflows/pages.yml) lance ce même script, puis ajoute la voix enregistrée.
+// Le déploiement (.github/workflows/pages.yml) télécharge la voix enregistrée dans online/audio, puis lance ce même script.
 //
 // Pour voir le résultat sur cet ordinateur : npm run site, puis
 //   python3 -m http.server 5180 --directory _site      et ouvrir http://localhost:5180
@@ -11,7 +11,7 @@
 // les autres langues (hreflang), une image de partage et une description structurée du jeu (schema.org) ;
 // le site a un sitemap.xml et un robots.txt.
 
-import { cp, rm, mkdir, readFile, writeFile, access } from 'node:fs/promises';
+import { cp, rm, mkdir, readFile, writeFile, access, readdir, rename } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
@@ -90,9 +90,29 @@ for (const lang of langs) {
 }
 
 // ---------- Jeu, dans play/ ----------
+// Les fichiers du jeu (style, scripts, pièces, moteur, voix) sont rangés dans play/v/<empreinte>/, où l'empreinte
+// est calculée sur leur contenu, et la page les y trouve grâce à sa balise <base>. Le navigateur et Cloudflare
+// gardent ces fichiers en cache plusieurs heures : sans cela, une page neuve tournerait avec d'anciens scripts,
+// ou un manifeste de voix neuf avec d'anciens paquets audio (le coach dirait alors une phrase pour une autre).
+// Au moindre changement, l'adresse de tous ces fichiers change ; seule la page (10 minutes de cache) garde la sienne.
+const staging = join(game, 'v', 'tmp');
+await mkdir(staging, { recursive: true });
 for (const item of ['style.css', 'js', 'pieces', 'vendor']) {
-  await cp(join(root, item), join(game, item), { recursive: true });
+  await cp(join(root, item), join(staging, item), { recursive: true, filter: (src) => !src.endsWith('.DS_Store') });
 }
+// Voix enregistrée : les paquets (npm run paquets) ne sont pas dans le dépôt. On les copie s'ils sont dans
+// online/audio ; le déploiement les y télécharge depuis la « release » nommée « voix » avant de lancer ce script.
+if (await exists(join(root, 'online', 'audio', 'manifest.json'))) {
+  await cp(join(root, 'online', 'audio'), join(staging, 'audio'), { recursive: true, filter: (src) => !src.endsWith('.DS_Store') });
+} else {
+  console.log("Pas de paquets audio (online/audio) : le site est préparé sans la voix enregistrée.");
+}
+const gameFiles = (await readdir(staging, { recursive: true, withFileTypes: true }))
+  .filter((e) => e.isFile()).map((e) => join(e.parentPath, e.name)).sort();
+const gameHash = createHash('sha1');
+for (const file of gameFiles) gameHash.update(file.slice(staging.length)).update(await readFile(file));
+const gameVersion = gameHash.digest('hex').slice(0, 10);
+await rename(staging, join(game, 'v', gameVersion));
 // La page du jeu sert aussi à l'app iOS : son adresse, sa description pour les moteurs de recherche et son
 // aperçu de partage (titre, texte et image, dans la langue de la page d'accueil) ne sont ajoutés qu'ici,
 // dans la copie du site.
@@ -110,21 +130,18 @@ const gameHead = `  <meta name="description" content="${escape(TEXTS[DEFAULT].de
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="pieces/app-icon.svg">
 `;
-if (!gamePage.includes('</head>')) throw new Error('index.html : balise </head> introuvable');
-await writeFile(join(game, 'index.html'), gamePage.replace('</head>', `${gameHead}</head>`));
-
-// Voix enregistrée : les paquets (npm run paquets) ne sont pas dans le dépôt. Sur cet ordinateur on les copie
-// s'ils existent ; en ligne, le déploiement les prend dans la « release » nommée « voix ».
-if (await exists(join(root, 'online', 'audio', 'manifest.json'))) {
-  await cp(join(root, 'online', 'audio'), join(game, 'audio'), { recursive: true });
-} else {
-  console.log("Pas de paquets audio (online/audio) : le site est préparé sans la voix enregistrée.");
-}
+if (!gamePage.includes('<head>') || !gamePage.includes('</head>')) throw new Error('index.html : balise <head> ou </head> introuvable');
+// <base> vient en premier dans l'en-tête : toutes les adresses relatives de la page (style, script, pièces,
+// moteur, voix) partent alors du dossier à empreinte.
+await writeFile(join(game, 'index.html'), gamePage
+  .replace('<head>', `<head>\n  <base href="v/${gameVersion}/">`)
+  .replace('</head>', `${gameHead}</head>`));
+console.log(`Jeu : ${gameFiles.length} fichiers dans play/v/${gameVersion}/`);
 
 // Même liste de composants que la version en ligne d'origine, mais ici tout est servi par le site.
 const licences = (await readFile(join(root, 'online', 'LICENCES.txt'), 'utf8')).replace(/, chargé depuis [\w.]+/g, ', inclus dans le site');
 await writeFile(join(game, 'LICENCES.txt'), licences.trimEnd()
-  + '\n\nTextes des licences : LICENSE.txt (GPLv3), vendor/stockfish-LICENSE.txt, vendor/chess.js-LICENSE.txt, vendor/fredoka-LICENSE.txt.\n');
+  + `\n\nTextes des licences : LICENSE.txt (GPLv3), et dans v/${gameVersion}/vendor/ : stockfish-LICENSE.txt, chess.js-LICENSE.txt, fredoka-LICENSE.txt.\n`);
 await cp(join(root, 'LICENSE'), join(game, 'LICENSE.txt'));
 
 // ---------- Plan du site et consignes pour les moteurs de recherche ----------
