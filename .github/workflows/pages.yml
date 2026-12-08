@@ -1,5 +1,6 @@
 # Publie le jeu sur GitHub Pages à chaque envoi sur main (ou à la main, onglet Actions).
-# Le site contient la page, le moteur d'échecs (WASM), les pièces et les polices : rien n'est chargé d'un CDN.
+# Le site (tools/build-site.mjs) contient la page de présentation à la racine et le jeu dans play/, avec le
+# moteur d'échecs (WASM), les pièces et les polices : rien n'est chargé d'un CDN.
 # La discussion avec le coach et la voix à la demande passent par le serveur local (server.mjs), absent ici :
 # la page s'en passe d'elle-même.
 #
@@ -35,19 +36,15 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Contenu du site
-        run: |
-          mkdir _site
-          cp -R index.html style.css js pieces vendor _site/
-          cp LICENSE _site/LICENSE.txt
-          sed -E "s/, chargé depuis [a-z.]+/, inclus dans le site/" online/LICENCES.txt > _site/LICENCES.txt
+        run: node tools/build-site.mjs
 
       - name: Voix enregistrée (si elle est publiée)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           if gh release download voix --pattern audio.tar --dir "$RUNNER_TEMP"; then
-            mkdir _site/audio
-            tar -xf "$RUNNER_TEMP/audio.tar" -C _site/audio
+            mkdir _site/play/audio
+            tar -xf "$RUNNER_TEMP/audio.tar" -C _site/play/audio
           else
             echo "Pas de voix enregistrée publiée : le coach parlera avec la voix de l'appareil."
           fi

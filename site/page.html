@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="{{htmlLang}}" data-lang="{{lang}}" data-base="{{base}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{title}}</title>
+  <meta name="description" content="{{desc}}">
+  <meta name="theme-color" content="#1f1d1a">
+  <link rel="canonical" href="{{url}}">
+{{alternates}}
+  <meta property="og:site_name" content="Chouki Chess">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{desc}}">
+  <meta property="og:url" content="{{url}}">
+  <meta property="og:locale" content="{{ogLocale}}">
+  <meta property="og:image" content="{{origin}}/img/{{lang}}/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="{{base}}play/pieces/app-icon.svg">
+  <link rel="stylesheet" href="{{base}}site.css">
+  <script type="application/ld+json">{{jsonld}}</script>
+</head>
+<body>
+  <!-- Gabarit de la page de présentation : tools/build-site.mjs en fait une page par langue en remplaçant
+       les clés entre doubles accolades par les textes de site/texts.mjs. -->
+  <a class="other-lang" id="otherLang" hidden></a>
+  <header class="top">
+    <a class="brand" href="{{home}}">
+      <img src="{{base}}play/pieces/app-icon.svg" alt="" width="36" height="36">
+      <span>Chouki Chess</span>
+    </a>
+    <div class="top-tools">
+      <select id="lang" aria-label="{{langLabel}}">
+{{options}}
+      </select>
+      <a class="btn small" href="{{base}}play/">{{navPlay}}</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <h1>{{tagline}}</h1>
+        <p class="lead">{{lead}}</p>
+        <a class="btn big" href="{{base}}play/">{{cta}}</a>
+        <p class="note">{{ctaNote}}</p>
+      </div>
+      <div class="phone hero-phone">
+        <img src="{{base}}img/{{lang}}/coach.webp" fetchpriority="high" alt="{{altCoach}}" width="600" height="1304">
+      </div>
+    </section>
+
+    <section class="block coach">
+      <div>
+        <h2>{{coachT}}</h2>
+        <p class="intro">{{coachP}}</p>
+        <p class="chips" aria-hidden="true">
+          <span class="chip good">{{q1}}</span>
+          <span class="chip inaccuracy">{{q2}}</span>
+          <span class="chip mistake">{{q3}}</span>
+          <span class="chip blunder">{{q4}}</span>
+        </p>
+      </div>
+      <ul class="points">
+        <li>{{c1}}</li>
+        <li>{{c2}}</li>
+        <li>{{c3}}</li>
+        <li>{{c4}}</li>
+        <li>{{c5}}</li>
+      </ul>
+    </section>
+
+    <section class="modes">
+      <h2>{{modesT}}</h2>
+      <div class="mode-grid">
+        <article class="mode"><span class="tile"><img src="{{base}}play/pieces/wN.svg" alt="" width="40" height="40"></span>
+          <div><h3>{{m1n}}</h3><p>{{m1d}}</p></div></article>
+        <article class="mode"><span class="tile dark"><img src="{{base}}play/pieces/wP.svg" alt="" width="40" height="40"></span>
+          <div><h3>{{m2n}}</h3><p>{{m2d}}</p></div></article>
+        <article class="mode"><span class="tile"><img src="{{base}}play/pieces/bQ.svg" alt="" width="40" height="40"></span>
+          <div><h3>{{m3n}}</h3><p>{{m3d}}</p></div></article>
+        <article class="mode"><span class="tile dark"><img src="{{base}}play/pieces/bB.svg" alt="" width="40" height="40"></span>
+          <div><h3>{{m4n}}</h3><p>{{m4d}}</p></div></article>
+        <article class="mode"><span class="tile"><img src="{{base}}play/pieces/wK.svg" alt="" width="40" height="40"></span>
+          <div><h3>{{m5n}}</h3><p>{{m5d}}</p></div></article>
+        <article class="mode"><span class="tile dark"><img src="{{base}}play/pieces/wR.svg" alt="" width="40" height="40"></span>
+          <div><h3>{{m6n}}</h3><p>{{m6d}}</p></div></article>
+      </div>
+      <div class="shots">
+        <div class="phone"><img src="{{base}}img/{{lang}}/accueil.webp" alt="{{altHome}}" width="600" height="1304" loading="lazy"></div>
+        <div class="phone"><img src="{{base}}img/{{lang}}/tactiques.webp" alt="{{altTactics}}" width="600" height="1304" loading="lazy"></div>
+      </div>
+    </section>
+
+    <section class="pair">
+      <div class="block">
+        <h2>{{famT}}</h2>
+        <ul class="points">
+          <li>{{f1}}</li>
+          <li>{{f2}}</li>
+          <li>{{f3}}</li>
+        </ul>
+        <p class="themes" aria-hidden="true">
+          <span class="tile"><img src="{{base}}play/pieces/wN.svg" alt="" width="48" height="48"></span>
+          <span class="tile dark"><img src="{{base}}play/pieces/licorne/wN.svg" alt="" width="48" height="48"></span>
+          <span class="tile"><img src="{{base}}play/pieces/sorcier/bN.svg" alt="" width="48" height="48"></span>
+          <span class="tile dark"><img src="{{base}}play/pieces/hockey/wP.svg" alt="" width="48" height="48"></span>
+        </p>
+      </div>
+      <div class="block">
+        <h2>{{simT}}</h2>
+        <ul class="points">
+          <li>{{s1}}</li>
+          <li>{{s2}}</li>
+          <li>{{s3}}</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="end">
+      <h2>{{endT}}</h2>
+      <a class="btn big" href="{{base}}play/">{{cta}}</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>{{voice}}</p>
+    <p class="links">
+      <a href="https://github.com/anthonygelinas/coup-par-coup">{{src}}</a>
+      <a href="https://github.com/anthonygelinas/coup-par-coup/blob/main/PRIVACY.md">{{priv}}</a>
+      <a href="{{base}}play/LICENCES.txt">{{lic}}</a>
+      <span>© 2026 Anthony Gelinas</span>
+    </p>
+    <p class="links langs">
+{{langLinks}}
+    </p>
+  </footer>
+
+  <script src="{{base}}site.js"></script>
+</body>
+</html>
