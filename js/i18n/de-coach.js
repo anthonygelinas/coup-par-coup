@@ -408,4 +408,5 @@ export default {
   "C'est un sacrifice : l'adversaire peut prendre {} {}, mais la suite montre pourquoi c'est bon pour toi.": "Das ist ein Opfer: Dein Gegner kann {0:acc} {1:acc} schlagen, aber die Folge zeigt, warum das gut für dich ist.",
   "Il menace <b>{}</b> : son pion va faire dame.": "Dein Gegner droht <b>{0}</b>: Sein Bauer wird zur Dame.",
   "{} {} en {}, en passant": "{0:acc} {1:acc} auf {2}, en passant",
+  "Il menace <b>{}</b> : {} {} en {} serait attaqué{} et ne pourrait pas se sauver.": "Dein Gegner droht <b>{0}</b>: {1:gross} {2} auf {3} wäre angegriffen und nicht mehr zu retten.",
 };

@@ -537,7 +537,8 @@ export function critiques({ fenBefore, move, line = [], best = [], severe = fals
   }
   if (move.piece === 'p' && !move.captured && move.from[1] === homeRank && !endgame) {
     const kf = king.square[0];
-    if (move.from[0] === 'f' && kf === 'e' && opening && dogma) {
+    // (Seulement si l'adversaire peut aussitôt en profiter par un échec : la Hollandaise ou f3 dans l'Est-indienne ne risquent rien.)
+    if (move.from[0] === 'f' && kf === 'e' && opening && dogma && new Chess(move.after).moves().some((x) => x.includes('+'))) {
       out.push(t`Avancer le pion f ouvre des lignes vers ton roi, qui n'a pas encore roqué.`);
     } else if (dogma && 'gh'.includes(kf) && 'gh'.includes(move.from[0])) {
       out.push(t`Avancer les pions devant ton roi affaiblit son abri.`);

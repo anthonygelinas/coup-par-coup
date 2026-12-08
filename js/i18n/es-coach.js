@@ -356,4 +356,5 @@ export default {
   "C'est un sacrifice : l'adversaire peut prendre {} {}, mais la suite montre pourquoi c'est bon pour toi.": "Es un sacrificio: tu rival puede capturar {0} {1}, pero la continuación muestra por qué te conviene.",
   "Il menace <b>{}</b> : son pion va faire dame.": "Tu rival amenaza <b>{0}</b>: su peón va a coronar.",
   "{} {} en {}, en passant": "{0} {1} en {2}, al paso",
+  "Il menace <b>{}</b> : {} {} en {} serait attaqué{} et ne pourrait pas se sauver.": "Tu rival amenaza <b>{0}</b>: {1} {2} en {3} quedaría atacad{2:o} y no podría salvarse.",
 };

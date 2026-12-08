@@ -357,4 +357,5 @@ export default {
   "C'est un sacrifice : l'adversaire peut prendre {} {}, mais la suite montre pourquoi c'est bon pour toi.": "这是弃子：对方可以吃掉{0}{1}，但接下来的变化会告诉你为什么这样对你有利。",
   "Il menace <b>{}</b> : son pion va faire dame.": "对方威胁走<b>{0}</b>：他的兵就要升变成后了。",
   "{} {} en {}, en passant": "{0}{2}{1}（吃过路兵）",
+  "Il menace <b>{}</b> : {} {} en {} serait attaqué{} et ne pourrait pas se sauver.": "对方威胁走<b>{0}</b>：{1}{3}{2}会受到攻击，而且逃不掉。",
 };

@@ -408,4 +408,5 @@ export default {
   "C'est un sacrifice : l'adversaire peut prendre {} {}, mais la suite montre pourquoi c'est bon pour toi.": "これはサクリファイスです。相手は{0}{1}を取れますが、続きを見れば、なぜあなたに良いのかがわかります。",
   "Il menace <b>{}</b> : son pion va faire dame.": "相手は<b>{0}</b>をねらっています。ポーンがクイーンになります。",
   "{} {} en {}, en passant": "{0}{2}の{1}（アンパッサン）",
+  "Il menace <b>{}</b> : {} {} en {} serait attaqué{} et ne pourrait pas se sauver.": "相手は<b>{0}</b>をねらっています。{1}{3}の{2}が攻撃されて、逃げられなくなります。",
 };

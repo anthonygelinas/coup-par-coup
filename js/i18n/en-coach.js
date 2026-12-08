@@ -408,4 +408,5 @@ export default {
   "C'est un sacrifice : l'adversaire peut prendre {} {}, mais la suite montre pourquoi c'est bon pour toi.": "It's a sacrifice: your opponent can take {0} {1}, but what follows shows why it is good for you.",
   "Il menace <b>{}</b> : son pion va faire dame.": "Your opponent is threatening <b>{0}</b>: their pawn is about to queen.",
   "{} {} en {}, en passant": "{0} {1} on {2}, en passant",
+  "Il menace <b>{}</b> : {} {} en {} serait attaqué{} et ne pourrait pas se sauver.": "Your opponent is threatening <b>{0}</b>: {1} {2} on {3} would be attacked and could not be saved.",
 };

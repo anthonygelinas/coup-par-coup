@@ -398,4 +398,14 @@ export default [
     oui: [/laisse échapper le gain : la partie devrait finir nulle/] },
   { nom: 'tempo-de-pion-gagnant', niveau: 'club', fen: '8/8/4k3/8/4K3/8/4P3/8 w - - 0 1', coups: 'e3',
     oui: [/classe=best/], non: [/trop tôt/] },
+
+  // ----- Derniers ajouts : sacrifice d'une autre pièce, pion f sans danger, pièce clouée menacée -----
+  { nom: 'sacrifice-muzio', niveau: 'novice', coups: 'e4 e5 f4 exf4 Nf3 g5 Bc4 g4 O-O',
+    oui: [/\[menace\] question : Il menace gxf3 : il prendrait ton cavalier en f3/, /C'est un sacrifice : l'adversaire peut prendre ton cavalier/], note: 'la pièce offerte n\'est pas celle qui bouge' },
+  { nom: 'sacrifice-qualite-dragon', niveau: 'club', coups: 'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Bd7 O-O-O Rc8 Bb3 Ne5 h4 h5 Bh6 Bxh6 Qxh6 Rxc3',
+    oui: [/C'est un sacrifice : l'adversaire peut prendre ta tour/] },
+  { nom: 'hollandaise-pion-f', niveau: 'novice', coups: 'd4 f5',
+    oui: [/classe=good/], non: [/Avancer le pion f/], note: 'aucun échec ne profite de la poussée : pas de rappel' },
+  { nom: 'piece-clouee-menacee', niveau: 'debutant', fen: 'r3k2r/ppp2ppp/4b3/8/5P2/2N5/PPP3PP/R3R1K1 b kq - 0 1', coups: 'a6 a3 h6',
+    oui: [/\[menace\] avertissement : Il menace f5 : ton fou en e6 serait attaqué et ne pourrait pas se sauver/, /ton fou en e6 se fait enfermer : après f5/] },
 ];

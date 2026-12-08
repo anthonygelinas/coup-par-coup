@@ -600,11 +600,18 @@ function tipFor(fenBefore, move, bestMove, dogma) {
 // line : le coup joué puis la suite prévue, en UCI.
 function sacrificeNote(fenBefore, move, line, maxLine) {
   const landed = new Chess(move.after);
-  const given = { square: move.to, type: move.promotion || move.piece, color: move.color };
-  const g = PIECES[given.type];
-  if (landed.isGameOver() || g.value < 3 || !enPrise(landed, given) || g.value <= (move.captured ? PIECES[move.captured].value : 0)) return null;
+  if (landed.isGameOver()) return null;
+  const took = move.captured ? PIECES[move.captured].value : 0;
+  // La pièce offerte : celle qui vient de jouer, sinon une autre pièce laissée en prise (le cavalier f3 du gambit Muzio).
   // (Quand l'adversaire doit d'abord parer un échec sans pouvoir prendre, rien n'est offert.)
-  if (!landed.moves({ verbose: true }).some((m) => m.captured && m.to === move.to)) return null;
+  const takes = landed.moves({ verbose: true }).filter((m) => m.captured);
+  const offered = (p) => PIECES[p.type].value >= 3 && PIECES[p.type].value > took && enPrise(landed, p) && takes.some((m) => m.to === p.square);
+  const moved = { square: move.to, type: move.promotion || move.piece, color: move.color };
+  const given = offered(moved) ? moved : landed.board().flat()
+    .filter((p) => p && p.color === move.color && p.type !== 'k' && p.square !== move.to && offered(p))
+    .sort((a, b) => PIECES[b.type].value - PIECES[a.type].value)[0];
+  if (!given) return null;
+  const g = PIECES[given.type];
   const n = cutLine(fenBefore, line, maxLine + 1);
   if (n < 2) return null;
   return `<p>${t`C'est un sacrifice : l'adversaire peut prendre ${g.poss} ${g.name}, mais la suite montre pourquoi c'est bon pour toi.`}</p>`
@@ -1166,6 +1173,18 @@ export function findThreat(nullFen, res) {
   // Si la pièce « gagnée » ne vaut pas plus que ce qu'il donne en route, ce n'est qu'un échange : seule la première prise compte.
   const paid = sumValues(even.filter((m) => m.captured && m.color !== first.color).map((m) => m.captured));
   if (top && PIECES[top.captured].value <= paid) top = first.captured ? first : null;
+  // Coup tranquille qui attaque une pièce incapable de se sauver (clouée, enfermée) : elle tombe dans la suite.
+  if (top && !first.captured && PIECES[top.captured].value >= 3) {
+    const sq = capturedSquare(top);
+    const victim = before.get(sq);
+    if (victim && victim.color === me && victim.type === top.captured && after.attackers(sq, first.color).includes(first.to)) {
+      const v = PIECES[victim.type];
+      return {
+        uci, from: first.from, to: first.to, targets: [sq],
+        text: t`Il menace <b>${san}</b> : ${v.poss} ${v.name} en ${sq} serait attaqué${E(v)} et ne pourrait pas se sauver.`,
+      };
+    }
+  }
   // Sans motif reconnu, un premier coup tranquille ne suffit pas : la fin d'une suite du moteur est trop incertaine.
   if (!top || !(first.captured || first.san.includes('+'))) return null;
   const c = PIECES[top.captured];
