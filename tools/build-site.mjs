@@ -93,11 +93,21 @@ for (const lang of langs) {
 for (const item of ['style.css', 'js', 'pieces', 'vendor']) {
   await cp(join(root, item), join(game, item), { recursive: true });
 }
-// La page du jeu sert aussi à l'app iOS : son adresse et sa description pour les moteurs de recherche ne
-// sont ajoutées qu'ici, dans la copie du site.
+// La page du jeu sert aussi à l'app iOS : son adresse, sa description pour les moteurs de recherche et son
+// aperçu de partage (titre, texte et image, dans la langue de la page d'accueil) ne sont ajoutés qu'ici,
+// dans la copie du site.
 const gamePage = await readFile(join(root, 'index.html'), 'utf8');
 const gameHead = `  <meta name="description" content="${escape(TEXTS[DEFAULT].desc)}">
   <link rel="canonical" href="${ORIGIN}/play/">
+  <meta property="og:site_name" content="Chouki Chess">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="${escape(TEXTS[DEFAULT].title)}">
+  <meta property="og:description" content="${escape(TEXTS[DEFAULT].desc)}">
+  <meta property="og:url" content="${ORIGIN}/play/">
+  <meta property="og:image" content="${ORIGIN}/img/${DEFAULT}/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="pieces/app-icon.svg">
 `;
 if (!gamePage.includes('</head>')) throw new Error('index.html : balise </head> introuvable');
