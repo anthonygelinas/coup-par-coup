@@ -2,7 +2,7 @@ import { Chess } from '../vendor/chess.js';
 import { pickEngine } from './engine.js';
 import { OPENINGS, matchingLines, nextMoves, ideaFor, openingName } from './openings.js';
 import { initVoices, setVoice, speak, speakAfter, shout, stopSpeaking, htmlToSpeech, voiceSupported, setTts, sayMove, setUseClips, recordedReady } from './voice.js';
-import { judge, classLabel, frSan, winPct, scoreToCp, uciToMove, pieceInfo, playLine, hintFor, opportunityNote, nullMoveFen, findThreat, attackNotice, negate, fmtScore, evalWord } from './coach.js';
+import { judge, brief, teaches, extraDepth, LEVEL_HELP, classLabel, frSan, winPct, scoreToCp, uciToMove, pieceInfo, playLine, hintFor, opportunityNote, nullMoveFen, findThreat, attackNotice, negate, fmtScore, evalWord } from './coach.js';
 import { PUZZLES } from './puzzles.js';
 import { ENDGAMES } from './endgames.js';
 import { LESSONS } from './lessons.js';
@@ -529,26 +529,11 @@ async function runDemo(demo) {
   if (alive() && settings.voice) speak(htmlToSpeech(`<p>${demo.summary}</p>`));
 }
 
-// Sous le seuil choisi, le coach reste bref : pas de flèches, pas de suites de coups.
-// Le détail complet reste disponible sur demande.
-function soften(verdict) {
-  const rank = { good: 0, inaccuracy: 1, mistake: 2, blunder: 3 }[verdict.cls];
-  const threshold = { all: 0, mistakes: 2, blunders: 3 }[settings.detail];
-  // Les félicitations du mode débutant restent affichées, même quand le coach est réglé sur « bref ».
-  if (rank == null || rank >= threshold || verdict.missedMate || verdict.praised) return verdict;
-  const text = verdict.cls === 'good' ? t`Bon coup.`
-    : verdict.cls === 'inaccuracy' ? t`Coup jouable. Il y avait un peu mieux, mais l'écart est faible.`
-      : t`Coup jouable. Il y avait mieux, mais ta position tient bon.`;
-  return {
-    ...verdict,
-    quiet: true,
-    shownCls: verdict.cls === 'good' ? 'good' : 'ok',
-    html: `<p>${text}</p>`,
-    htmlFull: verdict.htmlFull || (verdict.demos ? verdict.html : null),
-    showBest: false,
-    threatUci: null,
-  };
-}
+// Les rappels de principe ne s'adressent qu'à ceux qui apprennent (voir teaches dans coach.js).
+const learner = () => teaches(settings.elo);
+
+// Sous le seuil choisi, le coach reste bref (voir brief dans coach.js).
+const soften = (verdict) => brief(verdict, settings.detail);
 
 function revealBest(verdict) {
   if (!verdict.bestUci) return;
@@ -781,15 +766,17 @@ function startPlayerTurn() {
     coach.search({ position: `fen ${nullFen}`, go: `depth ${THREAT_DEPTH}` }).promise.then((res) => {
       if (!res || gen !== state.gen || state.pre !== holder || state.phase !== 'player') return;
       // Une menace sérieuse (mat, grosse perte) d'abord ; sinon, pour les débutants, toute pièce attaquée.
-      const threat = findThreat(nullFen, res) || (help === 'warn' || help === 'ask' ? attackNotice(fen, last, ref) : null);
+      const threat = findThreat(nullFen, res) || (help === 'warn' || help === 'ask' ? attackNotice(fen, last, ref, res) : null);
       if (!threat) return;
       if (help === 'warn') warnThreat(threat);
       else askThreat(threat);
     });
   }
+  // Finales de pions et positions à très peu de pièces : tout se joue à un temps près, et la recherche
+  // y est rapide. Le coach regarde donc plus loin, pour ne pas féliciter un coup qui laisse filer le gain.
   const job = coach.search({
     position: positionCmd(),
-    go: `depth ${PRE_DEPTH}`,
+    go: `depth ${PRE_DEPTH + extraDepth(game.fen())}`,
     onInfo: (info) => { if (gen === state.gen) setEval(info.score, side); },
   });
   holder = { job, complete: false };
@@ -869,7 +856,7 @@ async function playerMove(moveSpec) {
     if (uci === preRes.best || post || over) {
       const drawReason = !over ? null : game.isStalemate() ? 'stalemate' : game.isThreefoldRepetition() ? 'repetition'
         : game.isInsufficientMaterial() ? 'material' : 'fifty';
-      verdict = soften(judge({ fenBefore, move, pre: preRes, post, drawnAfter: over, drawReason, maxLine: settings.maxLine, prev, encourage: settings.encourage }));
+      verdict = soften(judge({ fenBefore, move, pre: preRes, post, drawnAfter: over, drawReason, maxLine: settings.maxLine, prev, encourage: settings.encourage, dogma: learner() }));
     }
   }
   // Après une erreur, tu as repris ton coup et trouvé mieux : c'est l'effort de recherche qu'on salue.
@@ -1006,7 +993,8 @@ function hint() {
     return;
   }
   const h = hintFor(game.fen(), best, game.history({ verbose: true }).pop() || null,
-    (job.result && job.result.pv) || (job.info && job.info.pv) || null);
+    (job.result && job.result.pv) || (job.info && job.info.pv) || null,
+    (job.result && job.result.score) || (job.info && job.info.score) || null);
   if (!h) return;
   if (state.retry) state.retry.hints++;
   state.hintStep++;
@@ -2079,8 +2067,9 @@ const TOOL = lang === 'fr'
   : { name: 'evaluate_move', move: 'move', legalMoves: 'legal_moves', result: 'result', evaluation: 'evaluation', after: 'evaluation_after_this_move', line: 'likely_continuation' };
 
 // Consignes données à Claude (en anglais, elles demandent des réponses en anglais et la notation anglaise).
-const CHAT_RULES = [
-  t`Tu es un coach d'échecs bienveillant qui parle à un débutant, en français, en le tutoyant.`,
+const chatRules = () => [
+  t`Tu es un coach d'échecs bienveillant qui parle à son élève, en français, en le tutoyant.`,
+  t`Niveau de l'élève : ${levelOf(settings.elo)} (environ ${settings.elo} Elo). Adapte ton vocabulaire et la profondeur de tes explications à ce niveau : des principes simples pour un débutant, des raisons concrètes et positionnelles pour un joueur confirmé.`,
   t`Règles :`,
   t`- Réponds en 2 à 4 phrases courtes, en texte simple, sans mise en forme, sans liste et sans tiret long.`,
   t`- Écris les coups en notation française (R roi, D dame, T tour, F fou, C cavalier), par exemple Cf3 ou Fxc6.`,
@@ -2279,7 +2268,7 @@ async function askCoach(question, spoken, extra = '', baseFen = null) {
   const fen = game.fen();
   try {
     const context = await chatContext(fen, lastCoach);
-    const messages = [...chatLog.slice(-6), { role: 'user', content: `${CHAT_RULES}\n\n${context}${extra ? `\n\n${extra}` : ''}\n\n${t`Question de l'élève : ${question}`}` }];
+    const messages = [...chatLog.slice(-6), { role: 'user', content: `${chatRules()}\n\n${context}${extra ? `\n\n${extra}` : ''}\n\n${t`Question de l'élève : ${question}`}` }];
     const res = await sampler(messages, {
       onText: ({ text }) => { a.textContent = cleanAnswer(text) || '…'; },
       tools: chatTools(fen),
@@ -2774,22 +2763,17 @@ const MODES = [
 // Niveaux proposés au départ : chacun règle la force de l'adversaire et l'aide du coach.
 //   help : aide sur les menaces ; routine : rappel avant chaque coup ; detail : ce que le coach détaille ;
 //   maxLine : longueur des suites montrées. « Personnalisé » laisse tout régler à la main.
-const LEVELS = [
-  { elo: 800, name: t`Débutant`, desc: t`Je découvre le jeu. Le coach m'avertit de chaque pièce attaquée et me rappelle quoi regarder avant de jouer.`,
-    help: 'warn', routine: true, encourage: true, detail: 'mistakes', maxLine: 2 },
-  { elo: 1200, name: t`Novice`, desc: t`Je connais les règles et quelques principes. Le coach me fait chercher les pièces attaquées.`,
-    help: 'ask', routine: false, encourage: true, detail: 'mistakes', maxLine: 3 },
-  { elo: 1600, name: t`Joueur de club`, desc: t`Je joue régulièrement. Le coach ne me questionne que sur les menaces graves.`,
-    help: 'serious', routine: false, detail: 'mistakes', maxLine: 3 },
-  { elo: 2000, name: t`Fort joueur`, desc: t`Je veux un adversaire solide, sans aide sur les menaces.`,
-    help: 'off', routine: false, detail: 'mistakes', maxLine: 4 },
-  { elo: 2300, name: t`Maître`, desc: t`Très peu d'erreurs à exploiter. Le coach détaille même les petits écarts.`,
-    help: 'off', routine: false, detail: 'all', maxLine: 5 },
-  { elo: 2700, name: t`Grand maître`, desc: t`Presque imbattable.`,
-    help: 'off', routine: false, detail: 'all', maxLine: 5 },
-  { elo: 3200, name: t`Maximum`, desc: t`Le moteur à pleine puissance.`,
-    help: 'off', routine: false, detail: 'all', maxLine: 5 },
+const LEVEL_TEXT = [
+  { name: t`Débutant`, desc: t`Je découvre le jeu. Le coach m'avertit de chaque pièce attaquée et me rappelle quoi regarder avant de jouer.` },
+  { name: t`Novice`, desc: t`Je connais les règles et quelques principes. Le coach me fait chercher les pièces attaquées.` },
+  { name: t`Joueur de club`, desc: t`Je joue régulièrement. Le coach ne me questionne que sur les menaces graves.` },
+  { name: t`Fort joueur`, desc: t`Je veux un adversaire solide, sans aide sur les menaces.` },
+  { name: t`Maître`, desc: t`Très peu d'erreurs à exploiter. Le coach détaille même les petits écarts.` },
+  { name: t`Grand maître`, desc: t`Presque imbattable.` },
+  { name: t`Maximum`, desc: t`Le moteur à pleine puissance.` },
 ];
+// Les réglages d'aide de chaque niveau sont dans coach.js (LEVEL_HELP), où l'outil de test les relit.
+const LEVELS = LEVEL_HELP.map((help, i) => ({ ...help, ...LEVEL_TEXT[i] }));
 
 // Applique un niveau : la force de l'adversaire et les réglages d'aide qui vont avec.
 function applyLevel(l) {

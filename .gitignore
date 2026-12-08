@@ -3,6 +3,7 @@ node_modules/
 .DS_Store
 .claude/settings.local.json
 www/
+_site/
 ios/build/
 ios/build-tests/
 tests/resultats/
@@ -11,3 +12,5 @@ audio/
 online/audio/
 ios/
 appstore/
+# Notes personnelles : idées futures
+IDEES.md

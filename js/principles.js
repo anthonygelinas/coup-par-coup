@@ -35,34 +35,82 @@ export function isEndgame(chess) {
   return total <= 14;
 }
 
-// Pièces (hors pions et roi) attaquées et pas assez défendues.
-function hanging(chess, color) {
-  const opp = other(color);
-  return pieces(chess, color).filter((p) => {
-    if (p.type === 'p' || p.type === 'k') return false;
-    const att = chess.attackers(p.square, opp);
-    if (!att.length) return false;
-    if (!chess.attackers(p.square, color).length) return true;
-    return Math.min(...att.map((sq) => VALUE[chess.get(sq).type])) < VALUE[p.type];
+const STEP = (a, b) => Math.sign(b - a);
+const fileOf = (sq) => sq.charCodeAt(0) - 97;
+const rankOf = (sq) => +sq[1];
+const aligned = (a, b) => fileOf(a) === fileOf(b) || rankOf(a) === rankOf(b)
+  || Math.abs(fileOf(a) - fileOf(b)) === Math.abs(rankOf(a) - rankOf(b));
+
+// Direction dans laquelle la pièce en sq est clouée sur son propre roi (clouage absolu), ou null.
+function absolutePin(chess, sq) {
+  const p = chess.get(sq);
+  if (!p || p.type === 'k') return null;
+  const king = pieces(chess, p.color).find((x) => x.type === 'k');
+  if (!king || !aligned(king.square, sq)) return null;
+  const df = STEP(fileOf(king.square), fileOf(sq));
+  const dr = STEP(rankOf(king.square), rankOf(sq));
+  let f = fileOf(king.square) + df;
+  let r = rankOf(king.square) + dr;
+  let passed = false;
+  for (; f >= 0 && f < 8 && r >= 1 && r <= 8; f += df, r += dr) {
+    const s = String.fromCharCode(97 + f) + r;
+    if (s === sq) { passed = true; continue; }
+    const x = chess.get(s);
+    if (!x) continue;
+    if (!passed) return null;   // une autre pièce entre le roi et elle
+    const slider = x.color !== p.color && (x.type === 'q' || x.type === (df && dr ? 'b' : 'r'));
+    return slider ? [df, dr] : null;
+  }
+  return null;
+}
+
+// Pièces de `color` qui peuvent vraiment prendre en sq : une pièce clouée sur son roi n'attaque (et ne défend)
+// que le long de la ligne du clouage.
+export function attackersOf(chess, sq, color) {
+  return chess.attackers(sq, color).filter((a) => {
+    const pin = absolutePin(chess, a);
+    if (!pin) return true;
+    if (!aligned(a, sq)) return false;
+    const df = STEP(fileOf(a), fileOf(sq));
+    const dr = STEP(rankOf(a), rankOf(sq));
+    return (df === pin[0] && dr === pin[1]) || (df === -pin[0] && dr === -pin[1]);
   });
 }
 
 // Une pièce (pion compris) est-elle en prise : attaquée, et soit sans défense, soit attaquée par moins cher ?
 export function enPrise(chess, p) {
-  const att = chess.attackers(p.square, other(p.color));
+  const att = attackersOf(chess, p.square, other(p.color));
   if (!att.length) return false;
-  if (!chess.attackers(p.square, p.color).length) return true;
+  if (!attackersOf(chess, p.square, p.color).length) return true;
   return Math.min(...att.map((sq) => VALUE[chess.get(sq).type])) < VALUE[p.type];
 }
 
+// Pièces (hors pions et roi) attaquées et pas assez défendues.
+function hanging(chess, color) {
+  return pieces(chess, color).filter((p) => p.type !== 'p' && p.type !== 'k' && enPrise(chess, p));
+}
+
+// La pièce posée en sq peut-elle y rester ? Non si elle est en prise, ou si une pièce adverse qui ne vaut
+// pas plus qu'elle peut la prendre : un coup « tactique » dont la pièce est aussitôt reprise n'est qu'un
+// échange, ou un sacrifice.
+export function safeOn(chess, sq) {
+  const a = chess.get(sq);
+  if (!a) return false;
+  if (enPrise(chess, { ...a, square: sq })) return false;
+  return !attackersOf(chess, sq, other(a.color)).some((s) => chess.get(s).type !== 'k' && VALUE[chess.get(s).type] <= VALUE[a.type]);
+}
+
 // Double attaque : cibles de la pièce posée en sq (roi, pièce plus chère qu'elle, ou pièce en prise).
-// Renvoie les deux cibles les plus précieuses, ou une liste vide s'il n'y a pas de fourchette.
+// Renvoie les deux cibles les plus précieuses, ou une liste vide s'il n'y a pas de fourchette
+// (y compris quand la pièce qui attaque peut simplement être prise).
 export function forkTargets(chess, sq) {
   const a = chess.get(sq);
-  if (!a) return [];
+  if (!a || !safeOn(chess, sq)) return [];
   const targets = pieces(chess, other(a.color)).filter((p) => chess.attackers(p.square, a.color).includes(sq)
     && (p.type === 'k' || VALUE[p.type] > VALUE[a.type] || enPrise(chess, p)));
   if (targets.length < 2 || !targets.some((p) => p.type !== 'p')) return [];
+  // Un roi et un pion ne font pas une fourchette : le pion est rarement à prendre une fois l'échec paré.
+  if (!targets.some((p) => p.type !== 'p' && p.type !== 'k')) return [];
   return targets.sort((x, y) => VALUE[y.type] - VALUE[x.type]).slice(0, 2);
 }
 
@@ -124,19 +172,28 @@ function withTurn(chess, color) {
   try { return new Chess(p.join(' ')); } catch { return null; }
 }
 
-// Pièces de `color` enfermées : en prise, et sans aucune case où se réfugier.
+// Pièces de `color` enfermées : en prise, sans aucune case où se réfugier, et qu'aucun autre coup ne sauve
+// (prendre l'attaquant, s'interposer, défendre). Une pièce seulement clouée n'est pas « enfermée ».
 export function trapped(chess, color) {
   const c = withTurn(chess, color);
   if (!c || c.inCheck()) return [];
+  const all = c.moves({ verbose: true });
   return pieces(c, color).filter((p) => 'nbrq'.includes(p.type) && enPrise(c, p)
-    && c.moves({ square: p.square, verbose: true }).every((m) => {
+    && all.every((m) => {
+      const next = new Chess(m.after);
+      // Un autre coup ne la sauve que si la pièce qui le joue n'est pas perdue à sa place.
+      if (m.from !== p.square) {
+        if (enPrise(next, p)) return true;
+        const evenTake = m.captured && VALUE[m.captured] >= VALUE[m.piece];
+        return !evenTake && enPrise(next, { square: m.to, type: m.promotion || m.piece, color });
+      }
       if (m.captured && VALUE[m.captured] >= VALUE[p.type]) return false;
-      return enPrise(new Chess(m.after), { square: m.to, type: p.type, color });
+      return enPrise(next, { square: m.to, type: p.type, color });
     }));
 }
 
 // Le camp au trait a-t-il un mat en 1, ou un échec qui mène au mat quoi que réponde l'adversaire ?
-function quickMate(chess) {
+export function quickMate(chess) {
   const moves = chess.moves({ verbose: true });
   const m1 = moves.find((m) => m.san.includes('#'));
   if (m1) return { san: m1.san, to: m1.to, from: m1.from, n: 1 };
@@ -191,7 +248,7 @@ function kingKeepsGuard(chess, from, target) {
 // autre pièce adverse, juste derrière sur la même ligne, sera à prendre quand la première s'écartera.
 export function skewer(chess, sq) {
   const a = chess.get(sq);
-  if (!a || !DIRS[a.type]) return null;
+  if (!a || !DIRS[a.type] || !safeOn(chess, sq)) return null;
   const opp = other(a.color);
   for (const [df, dr] of DIRS[a.type]) {
     let f = sq.charCodeAt(0) - 97 + df;
@@ -204,6 +261,8 @@ export function skewer(chess, sq) {
       if (p.color !== opp) break;
       if (!front) {
         if (p.type !== 'k' && VALUE[p.type] <= VALUE[a.type]) break;
+        // Un échec qui se pare en interposant une pièce ou en prenant n'oblige pas le roi à s'écarter.
+        if (p.type === 'k' && chess.turn() === opp && chess.moves({ verbose: true }).some((m) => m.piece !== 'k')) break;
         front = { ...p, square: s };
         continue;
       }
@@ -228,6 +287,8 @@ export function discovery(before, after, m) {
     if (!was || was.type !== p.type || was.color !== opp || enPrise(before, p)) continue;
     const old = before.attackers(p.square, m.color);
     const by = after.attackers(p.square, m.color).find((s) => s !== m.to && DIRS[after.get(s).type] && !old.includes(s));
+    // (Une pièce qui peut prendre la pièce dégagée, plus chère qu'elle, n'est pas menacée : elle se sert.)
+    if (by && after.attackers(by, opp).includes(p.square) && VALUE[after.get(by).type] > VALUE[p.type]) continue;
     if (by) return { target: p, by, byType: after.get(by).type };
   }
   return null;
@@ -240,7 +301,34 @@ export function newPin(before, after, m) {
   return pins(after, victim).find((x) => x.by === m.to && x.type !== 'p' && !old.has(x.square + x.by)) || null;
 }
 
+const kingDist = (a, b) => Math.max(Math.abs(fileOf(a) - fileOf(b)), Math.abs(rankOf(a) - rankOf(b)));
+
+// Nombre de cases que le roi de `color` peut atteindre sans traverser une case contrôlée par l'adversaire.
+function kingRoom(chess, color) {
+  const king = pieces(chess, color).find((p) => p.type === 'k');
+  const seen = new Set([king.square]);
+  const todo = [king.square];
+  while (todo.length) {
+    const sq = todo.pop();
+    for (let df = -1; df <= 1; df++) {
+      for (let dr = -1; dr <= 1; dr++) {
+        const f = fileOf(sq) + df;
+        const r = rankOf(sq) + dr;
+        if (f < 0 || f > 7 || r < 1 || r > 8) continue;
+        const s = String.fromCharCode(97 + f) + r;
+        if (seen.has(s)) continue;
+        const x = chess.get(s);
+        if ((x && x.color === color) || chess.attackers(s, other(color)).length) continue;
+        seen.add(s);
+        todo.push(s);
+      }
+    }
+  }
+  return seen.size;
+}
+
 // Finale de pions : il ne reste que les rois et des pions.
+export const pawnOnly = (chess) => pawnEnding(chess);
 function pawnEnding(chess) {
   return chess.board().flat().every((p) => !p || p.type === 'p' || p.type === 'k');
 }
@@ -280,6 +368,18 @@ function quiet(moves) {
 
 // Structure de pions abîmée au bout de la suite jouée (pions doublés ou isolés), alors que la suite
 // du meilleur coup l'évitait.
+// Une pièce rejouée parce qu'elle était attaquée, ou pour donner échec ou attaquer quelque chose, a une raison.
+function replayForReason(fenBefore, move) {
+  const me = move.color;
+  const before = new Chess(fenBefore);
+  if (enPrise(before, { square: move.from, type: move.piece, color: me })) return true;
+  if (move.san.includes('+')) return true;
+  const after = new Chess(move.after);
+  return pieces(after, other(me)).some((p) => after.attackers(p.square, me).includes(move.to)
+    && (enPrise(after, p) || VALUE[p.type] > VALUE[move.piece]
+      || after.attackers(p.square, me).length > after.attackers(p.square, other(me)).length));
+}
+
 function structureDamage(fenBefore, move, line, best) {
   const me = move.color;
   const start = pawnFiles(new Chess(fenBefore), me);
@@ -293,10 +393,18 @@ function structureDamage(fenBefore, move, line, best) {
   for (const f of Object.keys(files)) {
     const n = files[f];
     if (n >= 2 && n > (start[f] || 0) && n > (bestFiles[f] || 0)) {
-      const by = played.find((m) => m.color === me && m.piece === 'p' && m.captured && m.to[0] === f);
-      const how = by ? t`En reprenant par <b>${frSan(by.san)}</b>, tu` : t`Dans cette suite, tu`;
+      const i = played.findIndex((m) => m.color === me && m.piece === 'p' && m.captured && m.to[0] === f);
+      const by = played[i];
+      const retake = i > 0 && played[i - 1].captured && played[i - 1].to === by.to;
+      // Une prise que tu choisirais plus loin dans la suite n'est pas une conséquence du coup joué.
+      if (by && i > 0 && !retake) continue;
+      // Pions voisins comptés au moment de la prise : ceux qui tombent plus loin dans la suite sont une autre histoire.
+      const then = new Chess(fenBefore);
+      for (const m of played.slice(0, i + 1)) then.move(m.san);
+      const filesThen = by ? pawnFiles(then, me) : files;
+      const how = !by ? t`Dans cette suite, tu` : retake ? t`En reprenant par <b>${frSan(by.san)}</b>, tu` : t`En prenant par <b>${frSan(by.san)}</b>, tu`;
       return t`${how} te retrouves avec des pions ${n >= 3 ? t`triplés` : t`doublés`} sur la colonne ${f}`
-        + (isolatedFile(files, f) ? t`, sans pion voisin pour les soutenir` : '')
+        + (isolatedFile(filesThen, f) ? t`, sans pion voisin pour les soutenir` : '')
         + t` : ils ne peuvent pas se défendre entre eux et deviennent des cibles.`;
     }
   }
@@ -340,12 +448,17 @@ const fem = (p) => p.e;
 const mine = (type) => { const p = pieceInfo(type); return t`${p.poss} ${p.name}`; };
 
 // Rappel général selon la phase de la partie. bestMove : coup recommandé, pour ne pas le contredire.
-export function phaseTip(fen, bestMove = null) {
+// plain : pour les joueurs confirmés, pas de rappel de principe (une phrase générale n'explique pas le coup).
+export function phaseTip(fen, bestMove = null, plain = false) {
+  if (plain) return '';
   const chess = new Chess(fen);
   if (isEndgame(chess)) {
-    return pieces(chess, chess.turn()).some((p) => p.type === 'p')
-      ? t`En finale, pense à activer ton roi et à pousser tes pions passés.`
-      : t`En finale, rapproche ton roi : tes pièces ont besoin de lui.`;
+    const me = chess.turn();
+    const mine = pieces(chess, me);
+    if (mine.some((p) => p.type === 'p' && isPassed(chess, p.square, me))) return t`En finale, pense à activer ton roi et à pousser tes pions passés.`;
+    // Roi adverse seul : c'est un mat élémentaire, où le roi doit venir aider.
+    if (pieces(chess, other(me)).length === 1 && !mine.some((p) => p.type === 'p')) return t`En finale, rapproche ton roi : tes pièces ont besoin de lui.`;
+    return t`En finale, ton roi doit participer.`;
   }
   if (chess.inCheck()) return t`Tu es en échec : il faut d'abord parer.`;
   const kingWalk = bestMove && bestMove.piece === 'k' && !bestMove.san.startsWith('O-O');
@@ -384,7 +497,9 @@ export function openedFile(move, reply) {
 //   severe : le coup coûte cher ; un simple défaut de structure ne suffit pas à l'expliquer.
 //   soft   : seulement les remarques de principe (pour nuancer un coup par ailleurs correct).
 //   toDraw : le coup transforme une position gagnante en nulle.
-export function critiques({ fenBefore, move, line = [], best = [], severe = false, soft = false, toDraw = false }) {
+//   dogma  : rappels de principe de l'ouverture (dame sortie tôt, pièce rejouée, pion du bord). Utiles à qui
+//            apprend ; pour un joueur confirmé, ils contredisent trop souvent la théorie.
+export function critiques({ fenBefore, move, line = [], best = [], severe = false, soft = false, toDraw = false, dogma = true }) {
   const before = new Chess(fenBefore);
   const after = new Chess(move.after);
   const me = move.color;
@@ -413,18 +528,20 @@ export function critiques({ fenBefore, move, line = [], best = [], severe = fals
     out.push(t`En bougeant ton roi, tu perds le droit de roquer : il restera exposé au centre.`);
   } else if (!soft && reply && reply.captured && reply.piece !== 'p' && !endgame && myNext && myNext.piece === 'k'
     && myNext.captured && myNext.to === reply.to) {
-    out.push(t`Après le sacrifice <b>${frSan(reply.san)}</b>, ton roi doit reprendre et se retrouve exposé au milieu de l'échiquier.`);
+    out.push('cdef'.includes(reply.to[0])
+      ? t`Après le sacrifice <b>${frSan(reply.san)}</b>, ton roi doit reprendre et se retrouve exposé au milieu de l'échiquier.`
+      : t`Après le sacrifice <b>${frSan(reply.san)}</b>, ton roi doit reprendre : son abri est démoli.`);
   } else if (!soft && reply && reply.san.includes('+') && myNext && myNext.piece === 'k'
     && !myNext.san.startsWith('O-O') && canCastle) {
     out.push(t`Après <b>${frSan(reply.san)}</b>, ton roi doit bouger et tu ne pourras plus roquer.`);
   }
   if (move.piece === 'p' && !move.captured && move.from[1] === homeRank && !endgame) {
     const kf = king.square[0];
-    if (move.from[0] === 'f' && kf === 'e' && opening) {
+    if (move.from[0] === 'f' && kf === 'e' && opening && dogma) {
       out.push(t`Avancer le pion f ouvre des lignes vers ton roi, qui n'a pas encore roqué.`);
-    } else if ('gh'.includes(kf) && 'gh'.includes(move.from[0])) {
+    } else if (dogma && 'gh'.includes(kf) && 'gh'.includes(move.from[0])) {
       out.push(t`Avancer les pions devant ton roi affaiblit son abri.`);
-    } else if ('abc'.includes(kf) && 'abc'.includes(move.from[0])) {
+    } else if (dogma && 'abc'.includes(kf) && 'abc'.includes(move.from[0])) {
       out.push(t`Avancer les pions devant ton roi affaiblit son abri.`);
     }
   }
@@ -434,10 +551,14 @@ export function critiques({ fenBefore, move, line = [], best = [], severe = fals
   if (opened) out.unshift(opened);
 
   // Développement
-  if (opening && move.piece === 'q' && move.from === (me === 'w' ? 'd1' : 'd8') && undev >= 2 && !move.captured) {
+  // (Si le coup recommandé sort lui aussi la dame, ou rejoue lui aussi une pièce, la règle ne vaut pas ici.)
+  const top = best[0];
+  if (dogma && opening && move.piece === 'q' && move.from === (me === 'w' ? 'd1' : 'd8') && undev >= 2 && !move.captured
+    && !(top && top.piece === 'q')) {
     out.push(t`Sortir la dame aussi tôt l'expose aux attaques. Développe d'abord tes cavaliers et tes fous.`);
   }
-  if (opening && 'nb'.includes(move.piece) && !isHome(move.from, move.piece, me) && undev >= 2 && !move.captured) {
+  if (dogma && opening && 'nb'.includes(move.piece) && !isHome(move.from, move.piece, me) && undev >= 2 && !move.captured
+    && !(top && 'nb'.includes(top.piece) && !isHome(top.from, top.piece, me)) && !replayForReason(fenBefore, move)) {
     out.push(t`Tu rejoues une pièce déjà sortie alors que d'autres attendent encore sur leur case de départ.`);
   }
 
@@ -478,9 +599,9 @@ export function critiques({ fenBefore, move, line = [], best = [], severe = fals
 
   // Coups sans rapport avec les priorités de l'ouverture (un pion b ou g d'un pas prépare un fianchetto)
   const fianchetto = move.piece === 'p' && 'bg'.includes(move.from[0]) && Math.abs(+move.to[1] - +move.from[1]) === 1;
-  if (opening && move.piece === 'p' && 'ah'.includes(move.from[0]) && !move.captured && undev >= 2) {
+  if (dogma && opening && move.piece === 'p' && 'ah'.includes(move.from[0]) && !move.captured && undev >= 2) {
     out.push(t`Ce coup de pion au bord de l'échiquier n'aide ni ton développement ni le contrôle du centre.`);
-  } else if (!out.length && opening && undev >= 3 && !castling && !fianchetto
+  } else if (dogma && !out.length && opening && undev >= 3 && !castling && !fianchetto
     && !('nb'.includes(move.piece) && isHome(move.from, move.piece, me))
     && !(move.piece === 'p' && 'cdef'.includes(move.from[0])) && !move.captured) {
     out.push(t`Tu as encore ${undev} pièces sur leur case de départ : dans l'ouverture, chaque coup devrait t'aider à les sortir.`);
@@ -532,8 +653,12 @@ export function merits({ fenBefore, bestMove, prev = null }) {
   }
 
   // Mats élémentaires : roi adverse seul contre une dame ou une tour
-  const boxed = pieces(before, opp).length === 1 && pieces(before, me).some((p) => 'qr'.includes(p.type))
+  const lone = pieces(before, opp).length === 1 && pieces(before, me).some((p) => 'qr'.includes(p.type))
     && !after.isCheckmate() && 'kqr'.includes(bestMove.piece);
+  const oppK = pieces(before, opp).find((p) => p.type === 'k');
+  const boxed = lone && (bestMove.piece === 'k'
+    ? kingDist(bestMove.to, oppK.square) < kingDist(bestMove.from, oppK.square)
+    : !enPrise(after, { square: bestMove.to, type: bestMove.piece, color: me }) && kingRoom(after, opp) < kingRoom(before, opp));
   if (boxed) {
     out.push(bestMove.piece === 'k'
       ? { kind: 'box', text: t`${san} rapprochait ton roi : tes pièces ont besoin de lui pour mater.`, hint: t`Approche ton roi : tes pièces ont besoin de lui pour mater.`, tip: t`Approche ton roi : tes pièces ont besoin de lui pour mater.`, why: t`pour rapprocher ton roi du roi adverse`, now: t`Ton roi se rapproche : il va aider à mater.` }
@@ -548,6 +673,30 @@ export function merits({ fenBefore, bestMove, prev = null }) {
     out.push({ kind: 'discovery', text: t`${san} était une attaque à la découverte : en bougeant, ${M.poss} ${M.name} dégageait ${B.poss} ${B.name}, qui attaquait ${aim}.`, hint: t`Tu avais une attaque à la découverte : une pièce qui bouge en libère une autre.`, tip: t`Cherche une attaque à la découverte : une de tes pièces en cache une autre.`, why: t`: c'est une attaque à la découverte sur ${aim}`, now: t`C'est une attaque à la découverte : ${B.poss} ${B.name} attaque maintenant ${aim}.` });
   }
 
+  // Échec à la découverte : l'échec vient d'une pièce que le coup a dégagée (échec double si les deux donnent échec).
+  const oppKing = pieces(after, opp).find((p) => p.type === 'k');
+  const checkers = after.inCheck() && oppKing ? after.attackers(oppKing.square, me) : [];
+  const unveiled = checkers.find((s) => s !== bestMove.to);
+  // Un roque qui donne échec par la tour, ou une prise en passant, ne sont pas présentés comme une découverte.
+  const discCheck = !!unveiled && !bestMove.san.startsWith('O-O') && !after.isCheckmate();
+  if (discCheck) {
+    const B = pieceInfo(after.get(unveiled).type);
+    const double = checkers.length > 1;
+    // Pendant que le roi pare l'échec, la pièce qui a bougé peut attaquer autre chose.
+    // (L'adversaire doit d'abord parer l'échec : la pièce qui a bougé ne risque rien si aucune parade ne la prend.)
+    const immune = double || !after.moves({ verbose: true }).some((m) => m.captured && m.to === bestMove.to);
+    const prey = immune ? pieces(after, opp)
+      .filter((p) => p.type !== 'k' && after.attackers(p.square, me).includes(bestMove.to)
+        && (VALUE[p.type] > VALUE[bestMove.piece] || enPrise(after, p)))
+      .sort((x, y) => VALUE[y.type] - VALUE[x.type])[0] : null;
+    const aim = prey ? nameTargets([prey], false) : '';
+    out.push(double
+      ? { kind: 'discovery', text: t`${san} était un échec double : ${M.poss} ${M.name} et ${B.poss} ${B.name} donnaient échec en même temps, et le roi était obligé de bouger.`, hint: t`Tu avais un échec à la découverte : une pièce qui bouge en libère une autre.`, tip: t`Cherche un échec à la découverte : une de tes pièces en cache une autre.`, why: t`: c'est un échec double, le roi est obligé de bouger`, now: t`C'est un échec double : ${M.poss} ${M.name} et ${B.poss} ${B.name} donnent échec en même temps, et le roi est obligé de bouger.` }
+      : prey
+        ? { kind: 'discovery', text: t`${san} était un échec à la découverte : ${M.poss} ${M.name} dégageait ${B.poss} ${B.name}, qui donnait échec, et attaquait en même temps ${aim}.`, hint: t`Tu avais un échec à la découverte : une pièce qui bouge en libère une autre.`, tip: t`Cherche un échec à la découverte : une de tes pièces en cache une autre.`, why: t`: c'est un échec à la découverte, et ${M.poss} ${M.name} attaque en même temps ${aim}`, now: t`C'est un échec à la découverte : ${B.poss} ${B.name} donne échec, et ${M.poss} ${M.name} attaque en même temps ${aim}.` }
+        : { kind: 'discovery', text: t`${san} était un échec à la découverte : en bougeant, ${M.poss} ${M.name} dégageait ${B.poss} ${B.name}, qui donnait échec.`, hint: t`Tu avais un échec à la découverte : une pièce qui bouge en libère une autre.`, tip: t`Cherche un échec à la découverte : une de tes pièces en cache une autre.`, why: t`: c'est un échec à la découverte`, now: t`C'est un échec à la découverte : en bougeant, ${M.poss} ${M.name} dégage ${B.poss} ${B.name}, qui donne échec.` });
+  }
+
   // Enfilade
   const sk = skewer(after, bestMove.to);
   if (sk) {
@@ -560,17 +709,21 @@ export function merits({ fenBefore, bestMove, prev = null }) {
   const fork = forkTargets(after, bestMove.to);
   if (fork.length) {
     const both = nameTargets(fork, false);
-    out.push({ kind: 'fork', text: t`${san} était une fourchette : ${M.poss} ${M.name} attaquait à la fois ${both}.`, hint: t`Tu avais un coup qui attaque deux pièces à la fois.`, tip: t`Tu peux attaquer deux pièces à la fois.`, why: t`: c'est une fourchette sur ${both}`, now: t`C'est une fourchette : tu attaques à la fois ${both}.` });
+    out.push({ kind: 'fork', stake: Math.max(...fork.filter((p) => p.type !== 'k').map((p) => VALUE[p.type])), text: t`${san} était une fourchette : ${M.poss} ${M.name} attaquait à la fois ${both}.`, hint: t`Tu avais un coup qui attaque deux pièces à la fois.`, tip: t`Tu peux attaquer deux pièces à la fois.`, why: t`: c'est une fourchette sur ${both}`, now: t`C'est une fourchette : tu attaques à la fois ${both}.` });
   }
 
   // Sauver une pièce attaquée
   const stillHanging = new Set(hanging(after, me).map((p) => p.square));
   const saved = hanging(before, me).find((p) => !stillHanging.has(p.square === bestMove.from ? bestMove.to : p.square));
-  if (saved) {
+  // (Si le coup ne défend pas la pièce mais cloue celle qui l'attaquait, c'est le clouage qu'il faut nommer.)
+  const pinSaves = saved && saved.square !== bestMove.from && !after.attackers(saved.square, me).includes(bestMove.to)
+    ? after.attackers(saved.square, opp).map((sq) => ({ ...after.get(sq), square: sq, behind: 'k' })).find((a) => absolutePin(after, a.square))
+    : null;
+  if (saved && !pinSaves) {
     const S = pieceInfo(saved.type);
     const moved = saved.square === bestMove.from;
     out.push({
-      kind: 'save',
+      kind: 'save', square: saved.square, moved,
       text: moved
         ? t`${san} mettait à l'abri ${S.poss} ${S.name}, qui était attaqué${fem(S)}.`
         : t`${san} protégeait ${S.poss} ${S.name} en ${saved.square}, qui était attaqué${fem(S)}.`,
@@ -584,16 +737,21 @@ export function merits({ fenBefore, bestMove, prev = null }) {
   // Prendre, ou reprendre
   if (bestMove.captured) {
     const C = pieceInfo(bestMove.captured);
-    const what = t`${C.art} ${C.name} en ${capturedSquare(bestMove)}`;
+    const what = bestMove.flags.includes('e')
+      ? t`${C.art} ${C.name} en ${capturedSquare(bestMove)}, en passant`
+      : t`${C.art} ${C.name} en ${capturedSquare(bestMove)}`;
     if (prev && prev.captured && prev.to === bestMove.to) {
       out.push({ kind: 'capture', text: t`${san} reprenait ${what}.`, hint: t`Tu pouvais reprendre la pièce qui venait de capturer.`, tip: t`Tu peux reprendre.`, why: t`pour reprendre ${what}`, now: t`Tu reprends ${C.art} ${C.name}.` });
+    } else if (bestMove.piece !== 'p' && VALUE[bestMove.captured] === VALUE[bestMove.piece] && attackersOf(after, bestMove.to, opp).length) {
+      // Même valeur, et la pièce qui prend sera reprise : c'est un échange, pas un gain.
+      out.push({ kind: 'capture', text: t`${san} échangeait ${M.poss} ${M.name} contre ${what}.`, hint: t`Tu avais un échange intéressant.`, tip: t`Tu peux faire un échange.`, why: t`pour échanger ${M.poss} ${M.name} contre ${what}`, now: t`Tu échanges ${M.poss} ${M.name} contre ${what}.` });
     } else {
       out.push({ kind: 'capture', text: t`${san} prenait ${what}.`, hint: t`Tu avais une prise intéressante.`, tip: t`Tu peux capturer quelque chose.`, why: t`pour capturer ${what}`, now: t`Tu prends ${what}.` });
     }
   }
 
   // Clouer une pièce adverse
-  const pinned = newPin(before, after, bestMove);
+  const pinned = newPin(before, after, bestMove) || pinSaves;
   if (pinned) {
     const X = pieceInfo(pinned.type);
     const behind = pinned.behind === 'k' ? t`son roi` : t`sa dame`;
@@ -603,12 +761,12 @@ export function merits({ fenBefore, bestMove, prev = null }) {
   // Créer une menace
   const oppAlready = new Set(hanging(before, opp).map((p) => p.square));
   const target = hanging(after, opp).find((p) => !oppAlready.has(p.square) && after.attackers(p.square, me).includes(bestMove.to));
-  if (target && !fork.length) {
+  if (target && !fork.length && !discCheck && !enPrise(after, { square: bestMove.to, type: bestMove.piece, color: me })) {
     const T = pieceInfo(target.type);
     out.push({ kind: 'threat', text: t`${san} attaquait ${T.art} ${T.name} adverse en ${target.square} et te donnait l'initiative.`, hint: t`Tu avais un coup qui crée une menace.`, tip: t`Tu peux créer une menace.`, why: t`pour attaquer ${T.art} ${T.name} adverse en ${target.square}`, now: t`Tu attaques ${T.art} ${T.name} adverse en ${target.square}.` });
   }
 
-  if (bestMove.san.includes('+') && !fork.length && !disc && !sk && !boxed) {
+  if (bestMove.san.includes('+') && !fork.length && !disc && !discCheck && !sk && !boxed && !endgame) {
     out.push({ kind: 'check', text: t`${san} donnait échec et te gardait l'initiative.`, hint: t`Tu avais un échec utile.`, tip: t`Tu as un échec utile.`, why: t`pour donner échec et garder l'initiative`, now: t`Tu donnes échec et tu gardes l'initiative.` });
   }
   // Empêcher le roque adverse
@@ -625,7 +783,7 @@ export function merits({ fenBefore, bestMove, prev = null }) {
   // Écarter une pièce attaquée par une pièce de même valeur (ou moins chère)
   if ('nbrq'.includes(bestMove.piece) && !bestMove.captured && !(saved && saved.square === bestMove.from)) {
     const chasers = before.attackers(bestMove.from, opp)
-      .filter((sq) => VALUE[before.get(sq).type] <= VALUE[bestMove.piece])
+      .filter((sq) => VALUE[before.get(sq).type] < VALUE[bestMove.piece])
       .sort((a, b) => VALUE[before.get(a).type] - VALUE[before.get(b).type]);
     if (chasers.length && !after.attackers(bestMove.to, opp).length) {
       const A = pieceInfo(before.get(chasers[0]).type);
@@ -640,26 +798,30 @@ export function merits({ fenBefore, bestMove, prev = null }) {
   if (bestMove.piece === 'p' && !bestMove.captured && CENTER.includes(bestMove.to) && !endgame) {
     out.push({ kind: 'center', text: t`${san} occupait le centre avec un pion et donnait de l'espace à tes pièces.`, hint: t`Regarde du côté du centre.`, tip: t`Tu peux prendre de l'espace au centre.`, why: t`pour occuper le centre`, now: t`Tu occupes le centre et tu donnes de l'espace à tes pièces.` });
   }
-  if (bestMove.piece === 'r' && bestMove.from[0] !== bestMove.to[0]
-    && ![...pieces(after, me), ...pieces(after, opp)].some((p) => p.type === 'p' && p.square[0] === bestMove.to[0])) {
+  const openFile = (f) => ![...pieces(after, me), ...pieces(after, opp)].some((p) => p.type === 'p' && p.square[0] === f);
+  if (bestMove.piece === 'r' && bestMove.from[0] !== bestMove.to[0] && openFile(bestMove.to[0]) && !openFile(bestMove.from[0])) {
     out.push({ kind: 'file', text: t`${san} plaçait ta tour sur une colonne ouverte, où elle est bien plus active.`, hint: t`Tes tours sont plus fortes sur les colonnes ouvertes.`, tip: t`Tes tours sont plus fortes sur les colonnes ouvertes.`, why: t`pour placer ta tour sur une colonne ouverte`, now: t`Ta tour prend une colonne ouverte.` });
   }
   if (endgame && bestMove.piece === 'p' && !bestMove.promotion && isPassed(after, bestMove.to, me)) {
     out.push({ kind: 'passed', text: t`${san} faisait avancer ton pion passé vers la promotion.`, hint: t`En finale, pousse tes pions passés.`, tip: t`En finale, pousse tes pions passés.`, why: t`pour faire avancer ton pion passé`, now: t`Ton pion passé se rapproche de la promotion.` });
   }
-  if (endgame && bestMove.piece === 'k' && !boxed) {
-    const oppKing = pieces(after, opp).find((p) => p.type === 'k');
+  const centre = (sq) => Math.min(fileOf(sq), 7 - fileOf(sq)) + Math.min(rankOf(sq) - 1, 8 - rankOf(sq));
+  const nearer = kingDist(bestMove.to, oppK.square) < kingDist(bestMove.from, oppK.square) || centre(bestMove.to) > centre(bestMove.from);
+  if (endgame && bestMove.piece === 'k' && !boxed && !lone) {
     const df = Math.abs(oppKing.square.charCodeAt(0) - bestMove.to.charCodeAt(0));
     const dr = Math.abs(+oppKing.square[1] - +bestMove.to[1]);
     const pawns = pawnEnding(after);
     const leads = pawns && pieces(after, me).some((p) => p.type === 'p'
+      && !after.get(p.square[0] + (+p.square[1] + (me === 'w' ? 1 : -1)))
       && Math.abs(p.square.charCodeAt(0) - bestMove.to.charCodeAt(0)) <= 1
       && (me === 'w' ? +p.square[1] < +bestMove.to[1] : +p.square[1] > +bestMove.to[1]));
-    if (pawns && ((df === 0 && dr === 2) || (dr === 0 && df === 2))) {
+    // (L'adversaire qui a plusieurs coups de pion en réserve peut passer son tour : l'opposition ne lui coûte rien.)
+    const spare = pieces(after, opp).filter((p) => p.type === 'p').reduce((n, p) => n + after.moves({ square: p.square }).length, 0) >= 2;
+    if (pawns && !spare && ((df === 0 && dr === 2) || (dr === 0 && df === 2))) {
       out.push({ kind: 'opposition', text: t`${san} prenait l'opposition : les deux rois se font face, et c'est à l'adversaire de céder le passage.`, hint: t`En finale de pions, pense à l'opposition : place ton roi en face du roi adverse.`, tip: t`En finale de pions, pense à l'opposition : place ton roi en face du roi adverse.`, why: t`pour prendre l'opposition`, now: t`Tu prends l'opposition : c'est à l'adversaire de céder le passage.` });
     } else if (leads) {
       out.push({ kind: 'lead', text: t`${san} plaçait ton roi devant ton pion : c'est lui qui doit ouvrir la route.`, hint: t`En finale de pions, ton roi doit marcher devant son pion.`, tip: t`En finale de pions, ton roi doit marcher devant son pion.`, why: t`pour placer ton roi devant ton pion`, now: t`Ton roi passe devant son pion pour lui ouvrir la route.` });
-    } else {
+    } else if (nearer) {
       out.push({ kind: 'king', text: t`${san} activait ton roi : en finale, le roi devient une pièce d'attaque.`, hint: t`En finale, ton roi doit participer.`, tip: t`En finale, ton roi doit participer.`, why: t`pour activer ton roi`, now: t`Ton roi entre en jeu : en finale, c'est une pièce d'attaque.` });
     }
   }

@@ -78,4 +78,7 @@ ou un appareil. L'app fonctionne entièrement hors ligne.
 - `pieces/` : images des pièces.
 - `server.mjs` : petit serveur local (fichiers, relais vers les services d'IA).
 - `tools/` : enregistrement de la voix, préparation de l'app, vérification des traductions, captures d'écran.
+  `npm run test:coach` rejoue les cas de référence du coach (`tools/coach-cases.mjs`) : pour chaque position, ce qu'il
+  doit dire et ne plus dire à un niveau donné. `node tools/test-coach.mjs --moves "e4 e5 Qh5"` montre ce qu'il dit
+  pour un coup, à chaque niveau.
 - `tests/` : suite de tests jouée dans l'app iOS.

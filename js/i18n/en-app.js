@@ -163,7 +163,10 @@ export default {
   "Je n'ai pas réussi à répondre. Réessaie.": "I couldn't answer. Try again.",
 
   // Discussion avec le coach : consignes envoyées à Claude
-  "Tu es un coach d'échecs bienveillant qui parle à un débutant, en français, en le tutoyant.": 'You are a kind chess coach talking to a beginner, in English, in a warm and informal tone, addressing them as "you".',
+  "Tu es un coach d'échecs bienveillant qui parle à son élève, en français, en le tutoyant.": "You are a kind chess coach talking to your student, in English, in a warm and informal tone, addressing them as \"you\".",
+  "Niveau de l'élève : {} (environ {} Elo). Adapte ton vocabulaire et la profondeur de tes explications à ce niveau : des principes simples pour un débutant, des raisons concrètes et positionnelles pour un joueur confirmé.": "Student's level: {0} (about {1} Elo). Adapt your vocabulary and the depth of your explanations to that level: simple principles for a beginner, concrete and positional reasons for an experienced player.",
+  "Coup jouable. {}": "A playable move. {0}",
+  "Coup jouable, mais il y avait nettement mieux : regarde le détail.": "A playable move, but there was something clearly better: look at the details.",
   'Règles :': 'Rules:',
   '- Réponds en 2 à 4 phrases courtes, en texte simple, sans mise en forme, sans liste et sans tiret long.': '- Answer in English, in 2 to 4 short sentences, in plain text, with no formatting, no lists and no em dashes.',
   '- Écris les coups en notation française (R roi, D dame, T tour, F fou, C cavalier), par exemple Cf3 ou Fxc6.': '- Write moves in standard English algebraic notation (K king, Q queen, R rook, B bishop, N knight), for example Nf3 or Bxc6.',

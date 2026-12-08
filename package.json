@@ -17,11 +17,14 @@
     "visuels": "node tools/store-art.mjs",
     "legendes": "node tools/caption-shots.mjs",
     "test:ios": "node tools/test-ios.mjs",
+    "test:coach": "node tools/test-coach.mjs --cases",
     "voix:es": "COACH_LANG=es node --env-file-if-exists=.env tools/record-voice.mjs",
     "voix:de": "COACH_LANG=de node --env-file-if-exists=.env tools/record-voice.mjs",
     "voix:zh": "COACH_LANG=zh node --env-file-if-exists=.env tools/record-voice.mjs",
     "voix:ja": "COACH_LANG=ja node --env-file-if-exists=.env tools/record-voice.mjs",
-    "test:ios:rapide": "node tools/test-ios.mjs --rapide"
+    "test:ios:rapide": "node tools/test-ios.mjs --rapide",
+    "site": "node tools/build-site.mjs",
+    "site:images": "node tools/site-images.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0"

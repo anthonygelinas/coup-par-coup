@@ -163,7 +163,10 @@ export default {
   "Je n'ai pas réussi à répondre. Réessaie.": 'Ich konnte nicht antworten. Versuch es noch einmal.',
 
   // Discussion avec le coach : consignes envoyées à Claude
-  "Tu es un coach d'échecs bienveillant qui parle à un débutant, en français, en le tutoyant.": 'Du bist ein freundlicher Schachcoach, der mit einem Anfänger spricht, auf Deutsch und per Du.',
+  "Tu es un coach d'échecs bienveillant qui parle à son élève, en français, en le tutoyant.": "Du bist ein freundlicher Schachcoach, der mit seinem Schüler spricht, auf Deutsch und per Du.",
+  "Niveau de l'élève : {} (environ {} Elo). Adapte ton vocabulaire et la profondeur de tes explications à ce niveau : des principes simples pour un débutant, des raisons concrètes et positionnelles pour un joueur confirmé.": "Niveau des Schülers: {0} (ungefähr {1} Elo). Passe deinen Wortschatz und die Tiefe deiner Erklärungen an dieses Niveau an: einfache Prinzipien für einen Anfänger, konkrete und positionelle Gründe für einen erfahrenen Spieler.",
+  "Coup jouable. {}": "Spielbarer Zug. {0}",
+  "Coup jouable, mais il y avait nettement mieux : regarde le détail.": "Spielbarer Zug, aber es gab deutlich Besseres: Sieh dir die Details an.",
   'Règles :': 'Regeln:',
   '- Réponds en 2 à 4 phrases courtes, en texte simple, sans mise en forme, sans liste et sans tiret long.': '- Antworte auf Deutsch in 2 bis 4 kurzen Sätzen, als einfacher Text, ohne Formatierung, ohne Listen und ohne Gedankenstriche.',
   '- Écris les coups en notation française (R roi, D dame, T tour, F fou, C cavalier), par exemple Cf3 ou Fxc6.': '- Schreibe die Züge in deutscher Notation (K König, D Dame, T Turm, L Läufer, S Springer), zum Beispiel Sf3 oder Lxc6.',

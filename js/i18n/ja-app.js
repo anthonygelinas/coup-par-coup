@@ -163,7 +163,10 @@ export default {
   "Je n'ai pas réussi à répondre. Réessaie.": 'うまく答えられませんでした。もう一度ためしてください。',
 
   // Discussion avec le coach : consignes envoyées à Claude
-  "Tu es un coach d'échecs bienveillant qui parle à un débutant, en français, en le tutoyant.": 'あなたは、初心者に日本語で話しかける、やさしいチェスのコーチです。親しみやすい「です・ます」調で、かたい敬語は使わず、子どもにもわかるやさしい言葉で話します。',
+  "Tu es un coach d'échecs bienveillant qui parle à son élève, en français, en le tutoyant.": "あなたは、生徒に日本語で話しかける、やさしいチェスのコーチです。親しみやすい「です・ます」調で、かたい敬語は使わず、わかりやすい言葉で話します。",
+  "Niveau de l'élève : {} (environ {} Elo). Adapte ton vocabulaire et la profondeur de tes explications à ce niveau : des principes simples pour un débutant, des raisons concrètes et positionnelles pour un joueur confirmé.": "生徒のレベル：{0}（およそ{1} Elo）。言葉づかいと説明の深さをこのレベルに合わせてください。初心者にはやさしい原則を、経験のあるプレイヤーには具体的でポジショナルな理由を伝えます。",
+  "Coup jouable. {}": "指せる手です。{0}",
+  "Coup jouable, mais il y avait nettement mieux : regarde le détail.": "指せる手ですが、はっきり良い手がありました。くわしく見てみましょう。",
   'Règles :': 'ルール：',
   '- Réponds en 2 à 4 phrases courtes, en texte simple, sans mise en forme, sans liste et sans tiret long.': '- 日本語で、短い文を2〜4つ、プレーンテキストで答えてください。書式、箇条書き、ダッシュ記号は使いません。',
   '- Écris les coups en notation française (R roi, D dame, T tour, F fou, C cavalier), par exemple Cf3 ou Fxc6.': '- 手は英語式の代数式記譜法（K キング、Q クイーン、R ルーク、B ビショップ、N ナイト）で書いてください。例：Nf3、Bxc6。駒の名前はカタカナ、マスの名前はe4のように書きます。',
