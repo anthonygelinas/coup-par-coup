@@ -26,7 +26,7 @@ export const currentProfile = () => data.list.find((p) => p.id === data.current)
 // Clé de stockage du profil actif pour une donnée (réglages, progression…).
 export const storeKey = (key) => (data.current ? `${key}@${data.current}` : key);
 
-const clean = (name) => name.trim().replace(/\s+/g, ' ').slice(0, 20);
+const clean = (name) => name.trim().replace(/\s+/g, ' ').slice(0, 30);
 
 // Crée un profil vierge et y passe. Au tout premier ajout, les données déjà présentes deviennent
 // le premier profil, pour ne rien perdre. Il n'a pas de nom (null) tant qu'on ne le renomme pas : la page

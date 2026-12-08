@@ -3460,7 +3460,7 @@ function renderProfiles(form = null) {
   if (form === 'add' || form === 'rename' || form === 'name') {
     const input = document.createElement('input');
     input.type = 'text';
-    input.maxLength = 20;
+    input.maxLength = 30;
     input.className = 'profile-name';
     input.autocomplete = 'off';   // ce n'est pas un formulaire d'identité : pas de remplissage automatique
     input.placeholder = t`Prénom`;

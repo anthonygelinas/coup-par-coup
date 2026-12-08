@@ -624,7 +624,7 @@ body.exercise .eval-card { display: none; }
 }
 .profile-panel[hidden] { display: none; }
 .profile-panel hr { width: 100%; border: 0; border-top: 1px solid var(--raise); margin: 4px 0; }
-.site-head .profile-panel .profile-item { text-align: left; padding: 8px 10px; border-radius: 8px; font-size: 14px; font-weight: 500; color: var(--text); background: transparent; }
+.site-head .profile-panel .profile-item { text-align: left; padding: 8px 10px; border-radius: 8px; font-size: 14px; font-weight: 500; color: var(--text); background: transparent; overflow-wrap: anywhere; }
 .site-head .profile-panel .profile-item:hover:not(:disabled) { background: var(--hover); color: var(--text); }
 .site-head .profile-panel .profile-item.current { font-weight: 700; }
 .site-head .profile-panel .profile-item.current::after { content: "✓"; float: right; color: var(--accent); }
