@@ -95,10 +95,12 @@ store.help = store.help || { clean: 0, rough: 0 };
 const MAX_GAMES = 40;
 
 // Enregistre une partie terminée : son résultat, le nombre de coups joués et le thème de chaque erreur.
-export function recordGame({ result, moves, themes }) {
+// habits : bons réflexes relevés par le coach dans la partie ({ save, parry, take }, voir js/coach2.js) ; null
+// quand le coach ne les comptait pas (niveau club et plus, aide coupée) : la partie ne compte pas dans la moyenne.
+export function recordGame({ result, moves, themes, habits = null }) {
   const errors = {};
   for (const th of themes) errors[th] = (errors[th] || 0) + 1;
-  store.games.push({ t: Date.now(), result, moves, errors });
+  store.games.push({ t: Date.now(), result, moves, errors, habits: habits ? { ...habits } : null });
   if (store.games.length > MAX_GAMES) store.games.splice(0, store.games.length - MAX_GAMES);
   saveStore();
 }
@@ -109,6 +111,14 @@ const average = (games, theme) => games.reduce((sum, g) => sum + (g.errors[theme
 export function previousAverage(theme) {
   const games = store.games.slice(-5);
   return games.length >= 3 ? average(games, theme) : null;
+}
+
+// Bons réflexes par partie (tous types confondus) dans les dernières parties où le coach les comptait
+// (null : pas encore assez de parties).
+export function previousHabits() {
+  const games = store.games.filter((g) => g.habits).slice(-5);
+  if (games.length < 3) return null;
+  return games.reduce((sum, g) => sum + Object.values(g.habits).reduce((a, n) => a + n, 0), 0) / games.length;
 }
 
 // Erreurs par partie, thème par thème : les k dernières parties comparées aux k précédentes.

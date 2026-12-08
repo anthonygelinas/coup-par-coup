@@ -465,4 +465,13 @@ export default {
   "Piège déjoué ! Refais-le une fois pour bien l'ancrer.": "陷阱识破了！再做一遍，把它记牢。",
   "Tu es mat. Ça arrive à tout le monde : on reprend.": "你被将死了。谁都会遇到：我们再来。",
   "Échec et mat. Chaque partie perdue apprend quelque chose : tu peux reculer pour chercher mieux, ou lancer une nouvelle partie.": "将死。每输一盘都能学到东西：你可以退回去找更好的走法，或者开始新的对局。",
+  // Bilan de partie : bons réflexes relevés par le coach
+  'pièce mise à l\'abri': '次把棋子移到安全的地方',
+  'pièces mises à l\'abri': '次把棋子移到安全的地方',
+  'menace parée': '次化解威胁',
+  'menaces parées': '次化解威胁',
+  'prise gratuite repérée': '次发现白吃的子',
+  'prises gratuites repérées': '次发现白吃的子',
+  'Bons réflexes dans cette partie : {}.': '这盘棋的好习惯：{0}。',
+  'C\'est plus que dans tes parties précédentes : tu progresses !': '比你之前几盘棋都多：你在进步！',
 };

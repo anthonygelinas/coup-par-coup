@@ -1,0 +1,1052 @@
+[
+ {
+  "id": "fort-contre-fort-6|23|fort",
+  "best": null,
+  "text": "flou",
+  "missing": "tactique",
+  "note": "Le fait est vague : la leçon concrète est que le pion e5 était à prendre (Cxe5) alors que Cg4 laisse filer f4."
+ },
+ {
+  "id": "moyen-contre-fort-5|48|club",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "fort-contre-maitre-2|79|maitre",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "reel-2000-plus-faible-2|7|fort",
+  "best": null,
+  "text": "bon",
+  "missing": "ouverture",
+  "note": "Le pion c4 n'est pas vraiment gagné (gambit qui se récupère) ; la vraie cause est que Ff5 permet Db3 sur b7."
+ },
+ {
+  "id": "club-contre-club-5|54|club",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "reel-1400-egal-1|28|club",
+  "best": 1,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "faible-contre-fort-2|29|club",
+  "best": 1,
+  "text": "bon",
+  "missing": null,
+  "note": "Plus utile de dire que le cavalier f7 était à prendre avec le roi (Rxf7) que de dire que la tour h8 tombe."
+ },
+ {
+  "id": "club-contre-fort-2|73|fort",
+  "best": null,
+  "text": "faux",
+  "missing": "tactique",
+  "note": "Le pion e4 était déjà isolé avant le coup ; la vraie leçon est la ressource tactique e3 manquée."
+ },
+ {
+  "id": "reel-1400-plus-fort-1|34|club",
+  "best": 1,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "fort-contre-maitre-3|52|maitre",
+  "best": null,
+  "text": "bon",
+  "missing": "tactique",
+  "note": "La menace Fxd6 n'est pas la leçon (elle existe aussi dans la meilleure suite) ; le texte vise juste avec le pion d4 gratuit."
+ },
+ {
+  "id": "reel-2000-egal-2|13|fort",
+  "best": null,
+  "text": "flou",
+  "missing": "menace",
+  "note": "Cc6 permet b4 qui chasse le fou c5 avec gain de temps : il faut le dire."
+ },
+ {
+  "id": "moyen-contre-moyen-2|89|novice",
+  "best": null,
+  "text": "flou",
+  "missing": "finale",
+  "note": "Finale : Ff4 garde le fou actif et surveille le pion a, le texte ne dit rien d'exploitable."
+ },
+ {
+  "id": "moyen-contre-moyen-4|85|novice",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "reel-800-plus-faible-1|14|novice",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "moyen-contre-moyen-3|20|novice",
+  "best": 0,
+  "text": "flou",
+  "missing": null,
+  "note": "Dire qu'il s'agit du pion b3 et qu'il devenait dangereux (b2) serait plus clair que « une pièce »."
+ },
+ {
+  "id": "moyen-contre-moyen-2|133|novice",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": "Le pion g5 laissé en prise se voit tout de suite, mieux que le gain par Ch3."
+ },
+ {
+  "id": "faible-contre-moyen-1|46|novice",
+  "best": 1,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "moyen-contre-moyen-4|79|novice",
+  "best": null,
+  "text": "flou",
+  "missing": "tactique",
+  "note": "Le pion f4 était gratuit (Txf4) ; la perte du cavalier au neuvième demi-coup est trop lointaine pour un novice."
+ },
+ {
+  "id": "reel-800-plus-fort-2|61|novice",
+  "best": null,
+  "text": "flou",
+  "missing": "menace",
+  "note": "Le danger n'est pas le roi mais le pion c6 qui va à dame après Td8+ et c7."
+ },
+ {
+  "id": "fort-contre-moyen-4|63|novice",
+  "best": 0,
+  "text": "flou",
+  "missing": null,
+  "note": "La reprise Txb5 est évidente : le texte devrait la nommer au lieu de « regarde le détail »."
+ },
+ {
+  "id": "reel-1100-egal-3|53|novice",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": "Le texte dit bien la fourchette signalée, le choix devrait pointer ce fait."
+ },
+ {
+  "id": "reel-800-plus-fort-2|17|novice",
+  "best": null,
+  "text": "flou",
+  "missing": "ouverture",
+  "note": "La menace Cxf6+ n'est qu'un échange ; leçon d'ouverture : développer Cbd7 d'abord."
+ },
+ {
+  "id": "reel-400-plus-fort-1|26|debutant",
+  "best": 0,
+  "text": "flou",
+  "missing": null,
+  "note": "La menace Cxb4 avait été signalée et n'a pas été parée : c'est la leçon pour un débutant."
+ },
+ {
+  "id": "reel-800-plus-faible-2|54|debutant",
+  "best": 0,
+  "text": "flou",
+  "missing": null,
+  "note": "Il faut dire simplement que le cavalier en e5 est pris par la dame c7."
+ },
+ {
+  "id": "reel-400-egal-1|65|debutant",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "reel-800-egal-1|15|debutant",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "reel-400-plus-fort-3|30|debutant",
+  "best": null,
+  "text": "flou",
+  "missing": "tactique",
+  "note": "f3 laisse le cavalier sauter en e3 puis c2 (fourchette roi et tour) ; le conseil « pièce sans protection » ne colle pas."
+ },
+ {
+  "id": "reel-400-plus-faible-2|80|debutant",
+  "best": 1,
+  "text": "flou",
+  "missing": null,
+  "note": "Le conseil « pièce sans protection » ne correspond pas à une enfilade (Fc8)."
+ },
+ {
+  "id": "reel-400-egal-1|19|debutant",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "reel-400-egal-1|9|debutant",
+  "best": null,
+  "text": "flou",
+  "missing": "menace",
+  "note": "La leçon est la case f7 attaquée deux fois (Fxf7+), menace déjà signalée, pas un vague « roi moins protégé »."
+ },
+ {
+  "id": "reel-400-plus-faible-3|18|debutant",
+  "best": 1,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "faible-contre-faible-2|51|debutant",
+  "best": null,
+  "text": "bon",
+  "missing": "tactique",
+  "note": null
+ },
+ {
+  "id": "club-contre-fort-3|38|fort",
+  "best": 0,
+  "text": "flou",
+  "missing": null,
+  "note": "Pour un joueur fort, dire que Fe5 lâche la défense du pion c3 (Dxc3) est plus précis que « compare les suites »."
+ },
+ {
+  "id": "reel-1700-plus-fort-2|48|club",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "reel-1400-plus-faible-3|39|club",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "club-contre-fort-6|99|fort",
+  "best": 1,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "fort-contre-maitre-5|8|maitre",
+  "best": null,
+  "text": "faux",
+  "missing": "ouverture",
+  "note": "Db3 ne gagne pas un fou (la suite donnée rapporte un pion) ; leçon d'ouverture : pression sur b7 et d5."
+ },
+ {
+  "id": "club-contre-club-5|158|club",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "club-contre-fort-5|26|fort",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "reel-1700-plus-fort-3|24|fort",
+  "best": null,
+  "text": "flou",
+  "missing": "menace",
+  "note": "b5 abandonne la case c5 : Cc5 puis Cd3+ menace une fourchette, cause précise absente des faits."
+ },
+ {
+  "id": "moyen-contre-fort-2|59|club",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "moyen-contre-fort-5|30|club",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": "La menace exd2 était signalée : le choix devrait être ce fait, que le texte reprend d'ailleurs."
+ },
+ {
+  "id": "reel-1700-plus-faible-1|4|club",
+  "best": null,
+  "text": "flou",
+  "missing": "ouverture",
+  "note": "Le fait « l'adversaire s'est trompé » ne dit pas comment punir 2...f6 ; texte trop vague."
+ },
+ {
+  "id": "moyen-contre-moyen-2|33|novice",
+  "best": null,
+  "text": "flou",
+  "missing": "menace",
+  "note": "Le coach avait signalé Dh3+ ; Fxb2+ sacrifie le fou au lieu de parer, à dire clairement."
+ },
+ {
+  "id": "reel-1100-plus-fort-2|46|novice",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "reel-800-plus-faible-1|24|novice",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "faible-contre-moyen-3|22|novice",
+  "best": null,
+  "text": "flou",
+  "missing": "menace",
+  "note": "dxe4 ne gagne rien (c'est un échange) : la leçon est que le pion d3 était attaqué par e4."
+ },
+ {
+  "id": "fort-contre-moyen-4|89|novice",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "fort-contre-moyen-1|56|novice",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "moyen-contre-moyen-4|19|novice",
+  "best": 1,
+  "text": "flou",
+  "missing": null,
+  "note": "Le texte ne dit pas ce qui se dégrade (pions doublés après Fxf6) alors que le fait est disponible."
+ },
+ {
+  "id": "moyen-contre-moyen-3|50|novice",
+  "best": 1,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "reel-1100-egal-3|55|novice",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": "Le texte décrit bien la fourchette Ce7+, c'est le fait 0 même si le coach l'a classé hors liste."
+ },
+ {
+  "id": "reel-400-egal-1|41|debutant",
+  "best": null,
+  "text": "flou",
+  "missing": "rien",
+  "note": "L'avantage reste énorme et le fait est trop vague pour un débutant ; le texte ne dit rien d'utile."
+ },
+ {
+  "id": "faible-contre-faible-4|103|debutant",
+  "best": null,
+  "text": "flou",
+  "missing": "menace",
+  "note": "Partie déjà perdue, le mat en 12 n'est pas une leçon ; le concret est le pion h6 qui reste en prise (Fxh6)."
+ },
+ {
+  "id": "reel-400-egal-1|31|debutant",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "faible-contre-faible-4|137|debutant",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "faible-contre-faible-2|43|debutant",
+  "best": 1,
+  "text": "flou",
+  "missing": null,
+  "note": "Dd5+ gagne par un échec, pas en prenant une pièce sans protection : le réflexe proposé ne correspond pas."
+ },
+ {
+  "id": "reel-400-egal-1|61|debutant",
+  "best": 0,
+  "text": "flou",
+  "missing": null,
+  "note": "Le texte tait la fourchette Cxe4+ (roi et dame), excellente leçon pour un débutant."
+ },
+ {
+  "id": "moyen-contre-faible-3|58|debutant",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "reel-400-plus-faible-2|24|debutant",
+  "best": null,
+  "text": "flou",
+  "missing": "tactique",
+  "note": "La leçon est la fourchette Cf6+ sur le roi et la dame en e8, absente des faits."
+ },
+ {
+  "id": "faible-contre-faible-5|44|debutant",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "reel-400-egal-1|17|debutant",
+  "best": null,
+  "text": "flou",
+  "missing": "menace",
+  "note": "Le cavalier f7 attaque toujours la tour h8 ; d5 ouvre le jeu avec gain de temps, le texte ne dit rien."
+ },
+ {
+  "id": "moyen-contre-fort-6|85|club",
+  "best": null,
+  "text": "flou",
+  "missing": "activite",
+  "note": "Tb5 pare en fait la menace Td7+ ; la différence vient de l'activité de la tour (Tb2 sur la 2e rangée)."
+ },
+ {
+  "id": "reel-1700-plus-faible-2|44|club",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "club-contre-fort-6|67|fort",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "reel-1700-plus-faible-3|12|fort",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "reel-1400-egal-3|12|club",
+  "best": 1,
+  "text": "flou",
+  "missing": null,
+  "note": "Pour un joueur de club il faut nommer c3 (gagne le cavalier e4) et la réfutation Fb4 du coup joué."
+ },
+ {
+  "id": "club-contre-fort-3|60|fort",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "faible-contre-fort-3|44|club",
+  "best": 1,
+  "text": "flou",
+  "missing": null,
+  "note": "La leçon est que la tour f2 se prenait gratuitement avec le roi ; le texte sur le fou f1 embrouille."
+ },
+ {
+  "id": "club-contre-fort-2|69|fort",
+  "best": null,
+  "text": "flou",
+  "missing": "activite",
+  "note": "Tg1+ puis Tg5 active la tour avec gain de temps et gagne le pion c5 ; le texte ne l'explique pas."
+ },
+ {
+  "id": "fort-contre-maitre-5|46|maitre",
+  "best": 0,
+  "text": "flou",
+  "missing": null,
+  "note": "La cause précise est la dame a4 attaquée par la tour e4 (Txa4) ; le texte ne mentionne pas la dame."
+ },
+ {
+  "id": "club-contre-club-2|37|club",
+  "best": 0,
+  "text": "flou",
+  "missing": null,
+  "note": "Le vrai problème est la menace Cxg7+ ignorée, pas un gain de matériel manqué."
+ },
+ {
+  "id": "reel-800-plus-faible-1|4|novice",
+  "best": null,
+  "text": "flou",
+  "missing": "ouverture",
+  "note": "Dh5+ g6 fait reculer la dame et perd du temps ; d4 occupe le centre, principe d'ouverture."
+ },
+ {
+  "id": "fort-contre-moyen-6|141|novice",
+  "best": null,
+  "text": "flou",
+  "missing": "rien",
+  "note": "Finale déjà perdue (-11) : parler de grand danger pour le roi est trompeur, il n'y a rien à apprendre ici."
+ },
+ {
+  "id": "reel-800-plus-faible-1|10|novice",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "faible-contre-moyen-4|17|novice",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "faible-contre-moyen-3|152|novice",
+  "best": 0,
+  "text": "flou",
+  "missing": null,
+  "note": "Le fou offert en g8 est l'erreur visible ; « gagner du matériel » avec e5 est vague."
+ },
+ {
+  "id": "moyen-contre-moyen-2|57|novice",
+  "best": 0,
+  "text": "flou",
+  "missing": null,
+  "note": "Le fou d4 restait en prise après la menace signalée : « coup jouable » ne convient pas."
+ },
+ {
+  "id": "moyen-contre-moyen-2|21|novice",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "fort-contre-moyen-1|8|novice",
+  "best": 0,
+  "text": "flou",
+  "missing": null,
+  "note": "Il suffisait de reprendre le pion c4 ; le texte générique ne le dit pas."
+ },
+ {
+  "id": "moyen-contre-faible-2|31|debutant",
+  "best": null,
+  "text": "bon",
+  "missing": "rien",
+  "note": null
+ },
+ {
+  "id": "reel-400-plus-faible-2|90|debutant",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "reel-400-egal-1|47|debutant",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "reel-800-egal-1|7|debutant",
+  "best": 0,
+  "text": "flou",
+  "missing": null,
+  "note": "Dxf6 abandonne la défense du pion d5 (exd5) ; le texte générique ne l'explique pas."
+ },
+ {
+  "id": "moyen-contre-faible-4|57|debutant",
+  "best": null,
+  "text": "bon",
+  "missing": "rien",
+  "note": "Avantage décisif conservé, le pion gagné par Cf6 n'est pas une priorité pour un débutant."
+ },
+ {
+  "id": "faible-contre-faible-2|37|debutant",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "faible-contre-faible-4|67|debutant",
+  "best": null,
+  "text": "bon",
+  "missing": "structure",
+  "note": "La leçon est la prise en passant axb3 qui crée un pion passé, absente des faits."
+ },
+ {
+  "id": "faible-contre-faible-3|58|debutant",
+  "best": 1,
+  "text": "flou",
+  "missing": null,
+  "note": "La tour f2 se reprenait gratuitement avec le roi ; le texte « écart faible » ne le dit pas."
+ },
+ {
+  "id": "moyen-contre-faible-3|10|debutant",
+  "best": null,
+  "text": "flou",
+  "missing": "ouverture",
+  "note": "Cb4 envoie le cavalier au bord ; Cc3 le développe vers le centre, principe d'ouverture."
+ },
+ {
+  "id": "reel-1700-plus-faible-3|26|fort",
+  "best": 0,
+  "text": "flou",
+  "missing": null,
+  "note": "La cause précise est l'échec Cf3+ qui chasse le roi et lui retire le roque."
+ },
+ {
+  "id": "reel-1700-egal-3|35|fort",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "reel-1700-plus-faible-1|24|club",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "fort-contre-maitre-3|14|maitre",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "reel-2000-egal-1|57|maitre",
+  "best": 1,
+  "text": "flou",
+  "missing": null,
+  "note": "Pour un maître il faut nommer Cb3+ ; de plus la suite gagne un cavalier, pas une tour."
+ },
+ {
+  "id": "reel-2300-plus-faible-1|83|maitre",
+  "best": 1,
+  "text": "faux",
+  "missing": null,
+  "note": "Te3+ ne coûte pas la tour : Txb3 est un échange volontaire juste avant c1=D."
+ },
+ {
+  "id": "fort-contre-fort-2|17|fort",
+  "best": null,
+  "text": "faux",
+  "missing": "rien",
+  "note": "Le pion d6 tombe aussi après a6 (Cxd6+ dans la meilleure suite), donc g4 n'est pas fautif pour cette raison."
+ },
+ {
+  "id": "reel-1700-plus-faible-3|40|fort",
+  "best": null,
+  "text": "faux",
+  "missing": "tactique",
+  "note": "Le texte dit qu'aucun matériel n'est perdu alors que Fxc3 puis Txe4 gagne le pion e4 (élimination du défenseur)."
+ },
+ {
+  "id": "moyen-contre-fort-5|44|club",
+  "best": 0,
+  "text": "flou",
+  "missing": null,
+  "note": "La tour f5 se reprenait (Cxf5) ; « coup jouable, écart faible » ne le dit pas."
+ },
+ {
+  "id": "faible-contre-fort-2|25|club",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": "Le texte correspond au fait 0 (dame a4 en prise), même si le coach l'a classé hors liste."
+ },
+ {
+  "id": "reel-1100-plus-fort-3|24|novice",
+  "best": null,
+  "text": "bon",
+  "missing": "rien",
+  "note": "Cf3 défend le fou e5, la menace n'est pas vraiment ignorée et l'écart est modeste."
+ },
+ {
+  "id": "reel-800-plus-fort-1|67|novice",
+  "best": null,
+  "text": "bon",
+  "missing": "rien",
+  "note": "Position déjà perdue à -22, le mat en 12 n'apprend rien au joueur."
+ },
+ {
+  "id": "reel-800-plus-faible-1|28|novice",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "moyen-contre-moyen-2|15|novice",
+  "best": 1,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "faible-contre-moyen-2|55|novice",
+  "best": null,
+  "text": "bon",
+  "missing": "rien",
+  "note": "Position déjà perdue (-10), la perte de fou arrive au 7e demi-coup et n'est pas visible."
+ },
+ {
+  "id": "moyen-contre-moyen-2|53|novice",
+  "best": 1,
+  "text": "faux",
+  "missing": null,
+  "note": "Txb3+ est un échange de tours, pas une tour en prise : la leçon est de prendre avec le pion axb3."
+ },
+ {
+  "id": "reel-800-plus-fort-1|5|novice",
+  "best": null,
+  "text": "flou",
+  "missing": "ouverture",
+  "note": "Au 3e coup, f5 affaiblit le roi au lieu de développer : leçon d'ouverture, pas de place des pièces."
+ },
+ {
+  "id": "moyen-contre-moyen-6|43|novice",
+  "best": 0,
+  "text": "flou",
+  "missing": null,
+  "note": "Le texte ne dit pas qu'on pouvait reprendre le fou f6 avec le roi."
+ },
+ {
+  "id": "moyen-contre-faible-6|113|debutant",
+  "best": null,
+  "text": "flou",
+  "missing": "rien",
+  "note": "Position perdue de toute façon, et le conseil sur les échecs adverses ne colle pas à f3+."
+ },
+ {
+  "id": "reel-400-egal-1|89|debutant",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "reel-800-plus-faible-2|8|debutant",
+  "best": 0,
+  "text": "flou",
+  "missing": null,
+  "note": "Le pion e5 est défendu par f6, le réflexe sur les pièces sans protection ne s'applique pas."
+ },
+ {
+  "id": "faible-contre-faible-2|29|debutant",
+  "best": 1,
+  "text": "flou",
+  "missing": null,
+  "note": "Cf6 est une attaque double sur la dame et le fou, pas une pièce sans protection."
+ },
+ {
+  "id": "reel-400-plus-faible-2|46|debutant",
+  "best": 0,
+  "text": "flou",
+  "missing": null,
+  "note": "Le texte ne dit rien du pion g2 attaqué deux fois et défendu une seule."
+ },
+ {
+  "id": "reel-400-plus-faible-1|3|debutant",
+  "best": null,
+  "text": "flou",
+  "missing": "ouverture",
+  "note": "Au 2e coup, f5 est une faute d'ouverture : il fallait développer le cavalier."
+ },
+ {
+  "id": "faible-contre-faible-4|69|debutant",
+  "best": 1,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "reel-1400-egal-1|30|club",
+  "best": null,
+  "text": "flou",
+  "missing": "tactique",
+  "note": "Pour un joueur de club, il faut la cause : dxe5 ouvre la colonne d et le pion d5 tombe."
+ },
+ {
+  "id": "moyen-contre-fort-4|73|club",
+  "best": 1,
+  "text": "bon",
+  "missing": null,
+  "note": "Le point clé est d'avoir ignoré la menace signalée, le texte le dit bien."
+ },
+ {
+  "id": "expert-contre-fort-5|126|fort",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "moyen-contre-fort-4|27|club",
+  "best": 0,
+  "text": "flou",
+  "missing": null,
+  "note": "Il fallait dire que hxg5 élimine le pion qui attaque le cavalier f6."
+ },
+ {
+  "id": "reel-2300-plus-fort-1|32|maitre",
+  "best": 0,
+  "text": "flou",
+  "missing": null,
+  "note": "Pour ce niveau, préciser que Fb5 chasse la dame puis Fd6 gagne la qualité."
+ },
+ {
+  "id": "moyen-contre-fort-6|57|club",
+  "best": 1,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "club-contre-club-5|94|club",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "club-contre-club-5|102|club",
+  "best": null,
+  "text": "bon",
+  "missing": "finale",
+  "note": "La vraie leçon de finale : Tf2 abandonne le pion g3 au roi adverse, Rc3 rapprochait le roi."
+ },
+ {
+  "id": "club-contre-fort-4|13|fort",
+  "best": 1,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "moyen-contre-moyen-2|59|novice",
+  "best": null,
+  "text": "flou",
+  "missing": "finale",
+  "note": "Le pion b3 passé et Cc6 pour le soutenir : leçon de finale absente des faits."
+ },
+ {
+  "id": "faible-contre-moyen-5|46|novice",
+  "best": null,
+  "text": "bon",
+  "missing": "tactique",
+  "note": "Il fallait d'abord reprendre la tour gratuite en d4, le mat vient ensuite."
+ },
+ {
+  "id": "faible-contre-moyen-3|120|novice",
+  "best": 1,
+  "text": "bon",
+  "missing": null,
+  "note": "Pour un novice, donner sa dame au roi (De6+ Rxe6) est la leçon la plus visible."
+ },
+ {
+  "id": "fort-contre-moyen-2|53|novice",
+  "best": 0,
+  "text": "flou",
+  "missing": null,
+  "note": "Dire que l'écart est faible alors qu'un cavalier était gratuit en c3 brouille la leçon."
+ },
+ {
+  "id": "moyen-contre-moyen-2|39|novice",
+  "best": 0,
+  "text": "trop long",
+  "missing": null,
+  "note": "La menace Cxa8 était signalée, c'est la leçon à donner avant le gain de dame par Tb8."
+ },
+ {
+  "id": "moyen-contre-moyen-1|20|novice",
+  "best": 0,
+  "text": "flou",
+  "missing": null,
+  "note": "Le texte cache que la menace signalée sur b3 n'a pas été parée."
+ },
+ {
+  "id": "reel-1100-plus-fort-2|42|novice",
+  "best": null,
+  "text": "flou",
+  "missing": "tactique",
+  "note": "Il fallait contre-attaquer avec e6 plutôt que fuir avec la tour, qui laisse entrer Td2+."
+ },
+ {
+  "id": "fort-contre-moyen-4|71|novice",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "moyen-contre-faible-3|54|debutant",
+  "best": null,
+  "text": "bon",
+  "missing": "rien",
+  "note": "Position perdue à -23, rien à apprendre de ce coup."
+ },
+ {
+  "id": "reel-400-egal-1|27|debutant",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "reel-400-plus-faible-3|20|debutant",
+  "best": 1,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "fort-contre-faible-6|13|debutant",
+  "best": 0,
+  "text": "flou",
+  "missing": null,
+  "note": "La dame est perdue par un clouage sur la colonne e, pas parce qu'elle est sans protection."
+ },
+ {
+  "id": "reel-400-plus-faible-2|74|debutant",
+  "best": 0,
+  "text": "flou",
+  "missing": null,
+  "note": "Le texte devrait dire que la tour c6 est clouée par la dame d7 sur le roi b5."
+ },
+ {
+  "id": "reel-400-egal-1|35|debutant",
+  "best": null,
+  "text": "faux",
+  "missing": "menace",
+  "note": "Le problème est Dxg6+ et l'échec perpétuel sur le pion g6 signalé, pas le manque de place des pièces."
+ },
+ {
+  "id": "reel-1700-plus-faible-2|32|club",
+  "best": null,
+  "text": "flou",
+  "missing": "plan",
+  "note": null
+ },
+ {
+  "id": "reel-1700-egal-3|31|fort",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "club-contre-club-5|74|club",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "moyen-contre-fort-4|37|club",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "reel-1700-plus-fort-2|12|club",
+  "best": 0,
+  "text": "flou",
+  "missing": null,
+  "note": "Pour un joueur de club, nommer l'échec double Db5+ qui gagne la tour a8."
+ },
+ {
+  "id": "faible-contre-fort-6|27|club",
+  "best": 1,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "fort-contre-fort-3|160|fort",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "reel-1700-plus-fort-3|16|fort",
+  "best": null,
+  "text": "flou",
+  "missing": "activite",
+  "note": "Fxc3 reprend en gagnant un temps sur la dame a5, le texte reste vague."
+ },
+ {
+  "id": "reel-1100-plus-fort-2|40|novice",
+  "best": null,
+  "text": "flou",
+  "missing": "activite",
+  "note": "Tcd1 occupait la colonne d, le texte ne dit rien d'utile."
+ },
+ {
+  "id": "fort-contre-moyen-6|133|novice",
+  "best": null,
+  "text": "bon",
+  "missing": "rien",
+  "note": "Position perdue à -76, rien à apprendre de ce coup."
+ },
+ {
+  "id": "fort-contre-moyen-1|88|novice",
+  "best": 0,
+  "text": "bon",
+  "missing": null,
+  "note": null
+ },
+ {
+  "id": "moyen-contre-moyen-3|16|novice",
+  "best": 0,
+  "text": "flou",
+  "missing": null,
+  "note": "Le texte ne dit pas que dxc5 prenait un pion en forçant l'échange des dames."
+ },
+ {
+  "id": "faible-contre-moyen-6|7|novice",
+  "best": 0,
+  "text": "faux",
+  "missing": null,
+  "note": "e6 ne gagne rien : la leçon est que Fxc2 laisse le fou en prise de la dame."
+ }
+]

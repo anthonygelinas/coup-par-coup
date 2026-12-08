@@ -102,7 +102,7 @@ const sumValues = (types) => types.reduce((sum, x) => sum + PIECES[x].value, 0);
 // Variation de matériel (pour le joueur) au bout d'une suite de coups. Si la suite s'arrête sur une
 // prise et que la pièce qui vient de prendre peut être reprise, on compte cette reprise : la suite
 // du moteur est simplement coupée au milieu d'un échange.
-function quietDelta(fen, moves, player) {
+export function quietDelta(fen, moves, player) {
   const opp = player === 'w' ? 'b' : 'w';
   const chess = new Chess(fen);
   const before = material(chess, player) - material(chess, opp);
@@ -687,9 +687,11 @@ function drawText(reasonKey) {
 //   graves, 'off') ; routine : rappel avant chaque coup ; encourage : félicitations qui nomment le principe ;
 //   detail : ce que le coach détaille ; maxLine : longueur des suites montrées ; stats : bilan de partie chiffré
 //   (précision, compte des coups par qualité) au lieu du bilan court et encourageant des débutants.
+//   explain : jusqu'où vont les explications (js/coach2.js) : 'simple' (la réponse immédiate de l'adversaire,
+//   une idée, une phrase courte et le bon réflexe), 'medium' (deux ou trois demi-coups), sinon toute la suite.
 export const LEVEL_HELP = [
-  { elo: 800, help: 'warn', routine: true, encourage: true, detail: 'mistakes', maxLine: 2 },
-  { elo: 1200, help: 'ask', routine: false, encourage: true, detail: 'mistakes', maxLine: 3 },
+  { elo: 800, help: 'warn', routine: true, encourage: true, detail: 'mistakes', maxLine: 2, explain: 'simple' },
+  { elo: 1200, help: 'ask', routine: false, encourage: true, detail: 'mistakes', maxLine: 3, explain: 'medium' },
   { elo: 1600, help: 'serious', routine: false, detail: 'mistakes', maxLine: 3, stats: true },
   { elo: 2000, help: 'off', routine: false, detail: 'all', maxLine: 4, stats: true },
   { elo: 2300, help: 'off', routine: false, detail: 'all', maxLine: 5, stats: true },
@@ -1136,7 +1138,7 @@ export function findThreat(nullFen, res) {
     }
     const n = res.score.mate;
     return {
-      uci, from: first.from, to: first.to, targets: [king, first.to],
+      kind: 'mate', n, uci, from: first.from, to: first.to, targets: [king, first.to],
       text: n === 1 ? t`Il menace <b>${san}</b>, et ce serait échec et mat !`
         : n === 2 ? t`Il menace <b>${san}</b>, avec un mat au coup suivant !` : t`Il menace <b>${san}</b>, avec un mat en ${n} coups !`,
     };
@@ -1153,13 +1155,13 @@ export function findThreat(nullFen, res) {
   const direct = () => {
     const c = PIECES[first.captured];
     const at = capturedSquare(first);
-    return { uci, from: first.from, to: first.to, targets: [at], text: t`Il menace <b>${san}</b> : il prendrait ${c.poss} ${c.name} en ${at}.` };
+    return { kind: 'take', uci, from: first.from, to: first.to, targets: [at], text: t`Il menace <b>${san}</b> : il prendrait ${c.poss} ${c.name} en ${at}.` };
   };
   const fork = forkTargets(after, first.to);
   // Une prise qui rapporte déjà autant que ce qu'elle menace est une prise, pas une fourchette.
   if (fork.length && took < Math.max(...fork.filter((p) => p.type !== 'k').map((p) => PIECES[p.type].value))) {
     return {
-      uci, from: first.from, to: first.to, targets: fork.map((p) => p.square),
+      kind: 'fork', uci, from: first.from, to: first.to, targets: fork.map((p) => p.square),
       text: t`Il menace <b>${san}</b>, une fourchette sur ${nameTargets(fork, true)}.`,
     };
   }
@@ -1168,12 +1170,12 @@ export function findThreat(nullFen, res) {
   // Un pion qui va à dame.
   const queening = line.moves.find((m) => m.color === first.color && m.promotion);
   if (queening && (first === queening || first.piece === 'p')) {
-    return { uci, from: first.from, to: first.to, targets: [first.to], text: t`Il menace <b>${san}</b> : son pion va faire dame.` };
+    return { kind: 'promote', uci, from: first.from, to: first.to, targets: [first.to], text: t`Il menace <b>${san}</b> : son pion va faire dame.` };
   }
   const sk = skewer(after, first.to);
   if (sk) {
     return {
-      uci, from: first.from, to: first.to, targets: [sk.front.square, sk.back.square],
+      kind: 'skewer', uci, from: first.from, to: first.to, targets: [sk.front.square, sk.back.square],
       text: t`Il menace <b>${san}</b>, une enfilade : ${nameTargets([sk.front], true)} devrait s'écarter, et ${nameTargets([sk.back], true)} serait à prendre.`,
     };
   }
@@ -1182,7 +1184,7 @@ export function findThreat(nullFen, res) {
     const X = PIECES[pinned.type];
     const behind = pinned.behind === 'k' ? t`ton roi` : t`ta dame`;
     return {
-      uci, from: first.from, to: first.to, targets: [pinned.square],
+      kind: 'pin', uci, from: first.from, to: first.to, targets: [pinned.square],
       text: t`Il menace <b>${san}</b>, un clouage : ${X.poss} ${X.name} en ${pinned.square} ne pourrait plus bouger sans exposer ${behind}.`,
     };
   }
@@ -1199,7 +1201,7 @@ export function findThreat(nullFen, res) {
     if (victim && victim.color === me && victim.type === top.captured && after.attackers(sq, first.color).includes(first.to)) {
       const v = PIECES[victim.type];
       return {
-        uci, from: first.from, to: first.to, targets: [sq],
+        kind: 'trapped', uci, from: first.from, to: first.to, targets: [sq],
         text: t`Il menace <b>${san}</b> : ${v.poss} ${v.name} en ${sq} serait attaqué${E(v)} et ne pourrait pas se sauver.`,
       };
     }
@@ -1213,7 +1215,7 @@ export function findThreat(nullFen, res) {
   const now = before.get(at);
   const stays = now && now.type === top.captured && now.color === me;
   return {
-    uci, from: first.from, to: first.to, targets: stays ? [at, first.to] : [first.to],
+    kind: 'line', uci, from: first.from, to: first.to, targets: stays ? [at, first.to] : [first.to],
     text: stays ? t`Il menace <b>${san}</b> : dans la suite, il gagnerait ${c.poss} ${c.name} en ${at}.`
       : t`Il menace <b>${san}</b> : dans la suite, il gagnerait ${c.un} ${c.name}.`,
   };

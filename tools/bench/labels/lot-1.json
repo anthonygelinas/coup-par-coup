@@ -1,0 +1,3406 @@
+{
+ "date": "2026-12-08T05:27",
+ "missing": [
+  "menace",
+  "plan",
+  "roi",
+  "structure",
+  "activite",
+  "finale",
+  "ouverture",
+  "tactique",
+  "rien"
+ ],
+ "items": [
+  {
+   "id": "fort-contre-fort-6|23|fort",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "r1b2rk1/pppnqpb1/5npp/4P3/P4p2/2N2N2/1PP1B1PP/R1B1QR1K b - - 0 12",
+   "joue": "Cg4",
+   "meilleur": "Cxe5",
+   "eval": "+1,0 avant, -0,1 après le coup joué",
+   "classe": "mistake",
+   "suite_meilleure": "12... Cxe5 13. Fxf4 Cc6 14. Dd2 Rh7 15. Fd3 Fe6 16. Tae1",
+   "suite_jouee": "Cg4 13. Fxf4 Cdxe5 14. Cd5 Dd8 15. Td1 c6 16. Cxe5 Cxe5",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "opportunity_missed",
+     "description": "l'adversaire venait de se tromper (occasion signalée par le coach)"
+    }
+   ],
+   "choix_du_coach": -1,
+   "texte_du_coach": "Il y avait mieux dans cette position : cherche un coup plus actif.\nAprès ton coup, attends-toi à : 13. Fxf4 Cdxe5 14. Cd5 Dd8"
+  },
+  {
+   "id": "moyen-contre-fort-5|48|club",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "4r1k1/1bq3pp/p3p3/1p1p1r2/1P1Nn2P/P5b1/1BPp1P2/3R1RK1 w - - 1 25",
+   "joue": "fxg3",
+   "meilleur": "Cxf5",
+   "eval": "-25,7 avant, mat en 3 contre toi après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "25. Cxf5 exf5 26. Fd4 Df4 27. Ta1 Cc3 28. Fb6",
+   "suite_jouee": "fxg3 25... Dxg3+ 26. Rh1 Tf2 27. Ta1 Dh2#",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "mate_allowed",
+     "description": "le coup permet un mat en 3 (premier coup adverse : Dxg3+)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Attention aux cadeaux : en prenant le fou, tu permets un mat en 3, qui commence par Dxg3+.\nAprès ton coup, attends-toi à : 25... Dxg3+ 26. Rh1 Tf2"
+  },
+  {
+   "id": "fort-contre-maitre-2|79|maitre",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "3r2k1/1p3qb1/8/5ppP/8/pPp1B2Q/2K5/r5R1 b - - 7 40",
+   "joue": "Ta2+",
+   "meilleur": "Dd5",
+   "eval": "mat en 4 pour toi avant, 0,0 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "40... Dd5 41. Fd4 Dxd4 42. b4 Dxb4 43. Txa1 Db2#",
+   "suite_jouee": "Ta2+ 41. Rc1",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "mate_missed",
+     "description": "le joueur avait un mat en 4 (Dd5)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Tu avais un mat en 4. Reprends ton coup et cherche-le !\nAprès ton coup, attends-toi à : 41. Rc1"
+  },
+  {
+   "id": "reel-2000-plus-faible-2|7|fort",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "rnbqkb1r/pp2pppp/2p2n2/3p4/2PP1B2/5N2/PP2PPPP/RN1QKB1R b KQkq - 3 4",
+   "joue": "Ff5",
+   "meilleur": "dxc4",
+   "eval": "+0,2 avant, -0,5 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "4... dxc4 5. g3 e6 6. Fg2 b5 7. O-O Cd5 8. Fd2",
+   "suite_jouee": "Ff5 5. Db3 Dc8 6. cxd5 Cxd5 7. Fg3 a5 8. Cbd2 Cf6",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "missed_capture",
+     "description": "le joueur pouvait prendre le pion adverse en c4 (non défendu) avec dxc4"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Le pion en c4 n'était pas défendu : tu pouvais le prendre avec dxc4.\nMeilleure suite : 4... dxc4 5. g3 e6 6. Fg2\nAprès ton coup, attends-toi à : 5. Db3 Dc8 6. cxd5 Cxd5"
+  },
+  {
+   "id": "club-contre-club-5|54|club",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "r1b3q1/1p1k2p1/p2p2p1/6N1/8/2N5/PP1Q1PP1/2K1R3 w - - 0 28",
+   "joue": "Td1",
+   "meilleur": "Cd5",
+   "eval": "+15,5 avant, +13,8 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "28. Cd5 Dxd5 29. Dxd5 a5 30. Ce4 Ta6 31. Cc5+ Rc7",
+   "suite_jouee": "Td1 28... Df8 29. Cd5 Dd8 30. Te1 Tb8 31. Df4 b5 32. Cf7",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "missed_gain",
+     "description": "Cd5 gagnait du matériel (un dame)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Coup jouable. Il y avait un peu mieux, mais l'écart est faible."
+  },
+  {
+   "id": "reel-1400-egal-1|28|club",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "r4rk1/1p2q1pp/p1npp3/3p2pn/3P1P2/P3P1PB/1PP1N2P/R2Q1RK1 w - - 0 15",
+   "joue": "f5",
+   "meilleur": "Cc3",
+   "eval": "+1,7 avant, -1,5 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "15. Cc3 g6 16. Dg4 Cg7 17. Dxg5 Dxg5 18. fxg5 Cf5",
+   "suite_jouee": "f5 15... exf5 16. Dd2 g6 17. Cc3 Cf6 18. g4 fxg4 19. Fg2",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "piece_lost",
+     "description": "le joueur perd son pion (exf5, demi-coup 1 de la suite jouée) ; cause : defended_lost"
+    },
+    {
+     "k": 1,
+     "type": "missed_motif",
+     "description": "le meilleur coup Cc3 était un motif (discovery) qui gagnait du matériel"
+    }
+   ],
+   "choix_du_coach": 1,
+   "texte_du_coach": "Tu avais une attaque à la découverte : une pièce qui bouge en libère une autre. En plus, ton coup te coûte ton pion (exf5).\nAprès ton coup, attends-toi à : 15... exf5 16. Dd2 g6"
+  },
+  {
+   "id": "faible-contre-fort-2|29|club",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "r1b1kb1r/1p3Npp/p7/8/R1p5/8/1PPPQPPP/2B2RK1 b kq - 0 15",
+   "joue": "Fe7",
+   "meilleur": "Rxf7",
+   "eval": "-13,7 avant, -25,4 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "15... Rxf7 16. Txc4 h6 17. Tc7+ Rg6 18. De8+ Rh7 19. De4+",
+   "suite_jouee": "Fe7 16. Cxh8 b5 17. Te1 Ta7 18. Dh5+ Rd7 19. Df5+ Rc7",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "piece_lost",
+     "description": "le joueur perd son tour (Cxh8, demi-coup 1 de la suite jouée) ; cause : left_hanging"
+    },
+    {
+     "k": 1,
+     "type": "missed_capture",
+     "description": "le joueur pouvait prendre le cavalier adverse en f7 (non défendu) avec Rxf7"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Ta tour en h8 était déjà attaquée, et ton coup ne règle pas le problème : l'adversaire peut jouer Cxh8.\nAprès ton coup, attends-toi à : 16. Cxh8 b5 17. Te1"
+  },
+  {
+   "id": "club-contre-fort-2|73|fort",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "1k6/2pr4/1p5p/p1P4n/P3p3/5b2/1BP4R/R3KNr1 b Q - 2 37",
+   "joue": "Ra8",
+   "meilleur": "e3",
+   "eval": "+6,7 avant, +3,3 après le coup joué",
+   "classe": "mistake",
+   "suite_meilleure": "37... e3 38. Tf2 exf2+ 39. Rxf2 Tg5 40. Rxf3 Rc8 41. Re3",
+   "suite_jouee": "Ra8 38. Rf2 Tg6 39. cxb6 cxb6 40. Re3 Tf7 41. Fd4 Cf4",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "position_worse",
+     "description": "pas de perte de matériel mais la position se dégrade (isolated)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Ta position se dégrade : dans la suite, ton pion en e4 se retrouve isolé, sans pion voisin pour le protéger.\nAprès ton coup, attends-toi à : 38. Rf2 Tg6 39. cxb6 cxb6"
+  },
+  {
+   "id": "reel-1400-plus-fort-1|34|club",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "2krr3/pppq1p2/2nb3p/4p1pb/6n1/P1NP1N1P/1PP1BP1B/R2QR1K1 w - - 0 18",
+   "joue": "Cd5",
+   "meilleur": "hxg4",
+   "eval": "-0,1 avant, -5,9 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "18. hxg4 Dxg4+ 19. Fg3 Dd7 20. Ce4 g4 21. Ch2 f5",
+   "suite_jouee": "Cd5 18... Cxh2 19. Cxh2 Fxe2 20. Dxe2 Dxh3 21. Dg4+ Dxg4+ 22. Cxg4",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "piece_lost",
+     "description": "le joueur perd son pion (Dxh3, demi-coup 5 de la suite jouée) ; cause : line"
+    },
+    {
+     "k": 1,
+     "type": "recapture_missed",
+     "description": "le joueur pouvait reprendre le cavalier en g4 (hxg4)"
+    }
+   ],
+   "choix_du_coach": 1,
+   "texte_du_coach": "L'adversaire vient de te prendre un cavalier : tu pouvais le reprendre. En plus, ton coup te coûte ton pion (Dxh3).\nAprès ton coup, attends-toi à : 18... Cxh2 19. Cxh2 Fxe2 20. Dxe2 Dxh3"
+  },
+  {
+   "id": "fort-contre-maitre-3|52|maitre",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "3rrbk1/5ppp/p2N4/1pP5/3p4/5N1P/Pn3PP1/R2R1K2 w - - 0 27",
+   "joue": "Td2",
+   "meilleur": "Txd4",
+   "eval": "-0,1 avant, -1,1 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "27. Txd4 Fxd6 28. cxd6 h6 29. Tc1 Cc4 30. a4 Cxd6",
+   "suite_jouee": "Td2 27... Fxd6 28. cxd6 Cc4 29. Txd4 Txd6 30. a4 Txd4 31. Cxd4",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "threat_ignored",
+     "description": "la menace adverse Fxd6 existait avant le coup"
+    }
+   ],
+   "choix_du_coach": -1,
+   "texte_du_coach": "Le pion en d4 n'était pas défendu : tu pouvais le prendre avec Txd4.\nMeilleure suite : 27. Txd4 Fxd6 28. cxd6 h6 29. Tc1\nAprès ton coup, attends-toi à : 27... Fxd6 28. cxd6 Cc4 29. Txd4 Txd6"
+  },
+  {
+   "id": "reel-2000-egal-2|13|fort",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "rnbq1rk1/pppp2pp/5n2/2b1pp2/2P5/P3P1P1/1P1PNPBP/RNBQ1RK1 b - - 4 7",
+   "joue": "Cc6",
+   "meilleur": "Fe7",
+   "eval": "-0,4 avant, -1,2 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "7... Fe7 8. Cbc3 c6 9. d4 d6 10. d5 a5 11. e4",
+   "suite_jouee": "Cc6 8. b4 Fe7 9. d4 e4 10. Cbc3 d6 11. Fb2 De8",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "opportunity_missed",
+     "description": "l'adversaire venait de se tromper (occasion signalée par le coach)"
+    }
+   ],
+   "choix_du_coach": -1,
+   "texte_du_coach": "Fe7 était plus utile.\nMeilleure suite : 7... Fe7 8. Cbc3 c6 9. d4\nAprès ton coup, attends-toi à : 8. b4 Fe7 9. d4 e4"
+  },
+  {
+   "id": "moyen-contre-moyen-2|89|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "8/4nk2/5pp1/PK6/6P1/8/7b/7R b - - 4 45",
+   "joue": "Fc7",
+   "meilleur": "Ff4",
+   "eval": "-0,0 avant, -0,7 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "45... Ff4 46. Th3 Re6 47. a6 Fb8 48. Te3+ Rd7 49. Td3+",
+   "suite_jouee": "Fc7 46. a6 Fb8 47. Rb6 Cd5+ 48. Rc5 Ce7 49. Tb1 Fg3",
+   "menace_signalee": "Il menace Txh2 : il prendrait ton fou en h2.",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "opportunity_missed",
+     "description": "l'adversaire venait de se tromper (occasion signalée par le coach)"
+    }
+   ],
+   "choix_du_coach": -1,
+   "texte_du_coach": "Coup jouable, mais il y avait nettement mieux : regarde le détail."
+  },
+  {
+   "id": "moyen-contre-moyen-4|85|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "3k4/3n3p/4Q3/2pP2P1/5K2/7P/r1P5/1R6 b - - 2 43",
+   "joue": "c4",
+   "meilleur": "Ta4+",
+   "eval": "-17,3 avant, mat en 3 contre toi après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "43... Ta4+ 44. Rg3 Tb4 45. Txb4 cxb4 46. d6 Rc8 47. De8+",
+   "suite_jouee": "c4 44. Tb7 Cf6 45. gxf6 Ta3 46. Dd7#",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "mate_allowed",
+     "description": "le coup permet un mat en 3 (premier coup adverse : Tb7)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Attention : après ton coup, ton roi est en grand danger. L'adversaire peut forcer le mat.\nAprès ton coup, attends-toi à : 44. Tb7 Cf6 45. gxf6"
+  },
+  {
+   "id": "reel-800-plus-faible-1|14|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "rnbq1b1r/pppp1Qpp/3k1p1n/4p3/2BPP3/8/PPP2PPP/RNB1K1NR w KQ - 5 8",
+   "joue": "Dh5",
+   "meilleur": "dxe5+",
+   "eval": "mat en 3 pour toi avant, +3,3 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "8. dxe5+ fxe5 9. Dd5+ Re7 10. Dxe5#",
+   "suite_jouee": "Dh5 8... c6 9. Cf3 Rc7 10. dxe5 fxe5 11. Dxe5+ d6 12. Da5+",
+   "menace_signalee": "Il menace Cxf7 : il prendrait ta dame en f7.",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "mate_missed",
+     "description": "le joueur avait un mat en 3 (dxe5+)"
+    },
+    {
+     "k": 1,
+     "type": "opportunity_missed",
+     "description": "l'adversaire venait de se tromper (occasion signalée par le coach)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Tu avais une attaque gagnante contre le roi adverse. Cherche le bon coup ! L'adversaire t'avait laissé une occasion : avec un peu d'entraînement, tu la verras la prochaine fois !\nAprès ton coup, attends-toi à : 8... c6 9. Cf3 Rc7 10. dxe5 fxe5 11. Dxe5+ d6"
+  },
+  {
+   "id": "moyen-contre-moyen-3|20|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "r1bqk2r/pp2bpp1/2n1p2p/2p5/3P2n1/1pN1BNP1/P3PPBP/2RQ1RK1 w kq - 2 11",
+   "joue": "Ff4",
+   "meilleur": "Dxb3",
+   "eval": "-1,4 avant, -4,1 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "11. Dxb3 Cxe3 12. fxe3 O-O 13. Tfd1 cxd4 14. exd4 Ca5",
+   "suite_jouee": "Ff4 11... b2 12. Tc2 cxd4 13. Ca4 O-O 14. Cxb2 e5 15. Txc6",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "missed_capture",
+     "description": "le joueur pouvait prendre le pion adverse en b3 (non défendu) avec Dxb3"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Une pièce adverse n'était pas défendue : tu pouvais la prendre.\nAprès ton coup, attends-toi à : 11... b2 12. Tc2 cxd4"
+  },
+  {
+   "id": "moyen-contre-moyen-2|133|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "5k2/8/5K2/6p1/5n2/6p1/8/8 b - - 5 67",
+   "joue": "Re8",
+   "meilleur": "Ch3",
+   "eval": "mat en 11 pour toi avant, +7,1 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "67... Ch3 68. Re5 g2 69. Rd4 g1=D+ 70. Rc3 Cf4 71. Rb2",
+   "suite_jouee": "Re8 68. Rxg5 Ch3+ 69. Rg4 g2 70. Rf3 g1=D 71. Re4 Dc5",
+   "menace_signalee": "Le roi en f6 attaque ton pion en g5.",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "piece_lost",
+     "description": "le joueur perd son pion (Rxg5, demi-coup 1 de la suite jouée) ; cause : left_hanging"
+    },
+    {
+     "k": 1,
+     "type": "missed_gain",
+     "description": "Ch3 gagnait du matériel"
+    }
+   ],
+   "choix_du_coach": 1,
+   "texte_du_coach": "Ch3 permettait de gagner du matériel. En plus, ton coup te coûte ton pion (Rxg5).\nMeilleure suite : 67... Ch3 68. Re5 g2\nAprès ton coup, attends-toi à : 68. Rxg5 Ch3+ 69. Rg4"
+  },
+  {
+   "id": "faible-contre-moyen-1|46|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "5rk1/p1pq1ppp/b1N2b2/4P3/4P3/P4P2/1R1B2nP/1NK4R w - - 1 24",
+   "joue": "Ca5",
+   "meilleur": "Cb8",
+   "eval": "-6,0 avant, -9,8 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "24. Cb8 Dh3 25. exf6 Dxf3 26. Cc3 Cf4 27. Tg1 g6",
+   "suite_jouee": "Ca5 24... Fxe5 25. Cc3 Cf4 26. Tb3 f5 27. Fxf4 Fxf4+ 28. Rb1",
+   "menace_signalee": "La dame en d7 attaque ton cavalier en c6.",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "piece_lost",
+     "description": "le joueur perd son pion (Fxe5, demi-coup 1 de la suite jouée) ; cause : exposed"
+    },
+    {
+     "k": 1,
+     "type": "missed_motif",
+     "description": "le meilleur coup Cb8 était un motif (fork) qui gagnait du matériel"
+    }
+   ],
+   "choix_du_coach": 1,
+   "texte_du_coach": "Tu avais un coup qui attaque deux pièces à la fois. En plus, ton coup te coûte ton pion (Fxe5).\nAprès ton coup, attends-toi à : 24... Fxe5 25. Cc3 Cf4"
+  },
+  {
+   "id": "moyen-contre-moyen-4|79|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "3k4/3n3p/4Q3/r1pP2P1/5P2/5r1P/2PK4/3R4 b - - 3 40",
+   "joue": "Tf2+",
+   "meilleur": "Txf4",
+   "eval": "-6,9 avant, -9,2 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "40... Txf4 41. d6 Tf2+ 42. Rc3 Tf8 43. De4 Ta6 44. Dxh7",
+   "suite_jouee": "Tf2+ 41. Re3 Txc2 42. d6 Ta3+ 43. Td3 Tca2 44. Dg8+ Cf8",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "piece_lost",
+     "description": "le joueur perd son cavalier (Dxf8+, demi-coup 9 de la suite jouée) ; cause : line ; il récupère un pion"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Coup jouable. Il y avait un peu mieux, mais l'écart est faible."
+  },
+  {
+   "id": "reel-800-plus-fort-2|61|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "r5k1/6pp/2PR1n2/5p2/8/5P2/5PKP/8 b - - 0 31",
+   "joue": "Ta6",
+   "meilleur": "Tc8",
+   "eval": "+5,3 avant, -1,4 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "31... Tc8 32. Rg3 Ce8 33. Td5 g6 34. h4 Txc6 35. Td8",
+   "suite_jouee": "Ta6 32. Td8+ Rf7 33. c7 Tc6 34. c8=D Txc8 35. Txc8 Ch5",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "position_worse",
+     "description": "pas de perte de matériel mais la position se dégrade (king)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Après ce coup, ton roi est moins bien protégé.\nAprès ton coup, attends-toi à : 32. Td8+ Rf7 33. c7"
+  },
+  {
+   "id": "fort-contre-moyen-4|63|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "5rk1/4bpp1/2n4p/rNpp1q2/p6P/3P2P1/PP2QP2/2R1R1K1 b - - 0 32",
+   "joue": "Ta6",
+   "meilleur": "Txb5",
+   "eval": "+9,2 avant, +5,9 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "32... Txb5 33. d4 Tfb8 34. b3 Ff6 35. dxc5 axb3 36. axb3",
+   "suite_jouee": "Ta6 33. d4 c4 34. b3 axb3 35. axb3 cxb3 36. Tc3 Ta2",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "recapture_missed",
+     "description": "le joueur pouvait reprendre le cavalier en b5 (Txb5)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Coup jouable, mais il y avait nettement mieux : regarde le détail."
+  },
+  {
+   "id": "reel-1100-egal-3|53|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "rb4k1/2p2pp1/1pNp1n1B/1P1P1q2/8/N4P1P/3Q2P1/4R1K1 b - - 0 27",
+   "joue": "Txa3",
+   "meilleur": "Rh8",
+   "eval": "-6,4 avant, -13,7 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "27... Rh8 28. Cb1 Cxd5 29. Db2 f6 30. Fd2 Fa7 31. Rh1",
+   "suite_jouee": "Txa3 28. Ce7+ Rh7 29. Cxf5 g6 30. Fg7 Cg8 31. Fd4 Ta4",
+   "menace_signalee": "Il menace Ce7+, une fourchette sur ton roi et ta dame en f5.",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "threat_ignored",
+     "description": "la menace adverse Ce7+ existait avant le coup et le coach l'avait signalée"
+    }
+   ],
+   "choix_du_coach": -1,
+   "texte_du_coach": "Ton coup permet Ce7+, une fourchette : le cavalier attaque à la fois ton roi et ta dame en f5.\nAprès ton coup, attends-toi à : 28. Ce7+ Rh7 29. Cxf5"
+  },
+  {
+   "id": "reel-800-plus-fort-2|17|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "rnbq1rk1/2p1bppp/pp2pn2/8/3PN3/2PB1N2/PP2QPPP/R1B1K2R b KQ - 0 9",
+   "joue": "Fb7",
+   "meilleur": "Cbd7",
+   "eval": "-0,4 avant, -1,0 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "9... Cbd7 10. Ff4 Fb7 11. Cxf6+ Cxf6 12. Fe5 Cd7 13. O-O-O",
+   "suite_jouee": "Fb7 10. Cxf6+ Fxf6 11. Ff4 Cd7 12. O-O-O Fe7 13. Fc2 Fd6",
+   "menace_signalee": "Il menace Cxf6+ : il prendrait ton cavalier en f6.",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "threat_ignored",
+     "description": "la menace adverse Cxf6+ existait avant le coup et le coach l'avait signalée"
+    }
+   ],
+   "choix_du_coach": -1,
+   "texte_du_coach": "Coup jouable, mais il y avait nettement mieux : regarde le détail."
+  },
+  {
+   "id": "reel-400-plus-fort-1|26|debutant",
+   "niveau": "débutant (environ 800 Elo, souvent un enfant)",
+   "fen": "r3k2r/1ppbqpp1/1Pn1pn1p/1p6/1P1P4/5N2/P2B1PPP/R2QK1NR w KQkq - 0 14",
+   "joue": "Ch3",
+   "meilleur": "a3",
+   "eval": "-2,0 avant, -2,9 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "14. a3 cxb6 15. Ce2 Cd5 16. Cc3 Cxc3 17. Fxc3 O-O",
+   "suite_jouee": "Ch3 14... Cxb4 15. bxc7 O-O 16. O-O Tfc8 17. Tc1 Fe8 18. Db3",
+   "menace_signalee": "Il menace Cxb4 : il prendrait ton pion en b4.",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "threat_ignored",
+     "description": "la menace adverse Cxb4 existait avant le coup et le coach l'avait signalée"
+    }
+   ],
+   "choix_du_coach": -1,
+   "texte_du_coach": "Coup jouable, mais il y avait nettement mieux : regarde le détail."
+  },
+  {
+   "id": "reel-800-plus-faible-2|54|debutant",
+   "niveau": "débutant (environ 800 Elo, souvent un enfant)",
+   "fen": "r5k1/p1q5/B4rN1/2Pp2pp/nP3p2/P5P1/2K2P1P/7R w - - 7 28",
+   "joue": "Ce5",
+   "meilleur": "Fb5",
+   "eval": "-13,6 avant, mat en 6 contre toi après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "28. Fb5 Cxc5 29. Rb1 Ce4 30. Tc1 Dg7 31. Cxf4 gxf4",
+   "suite_jouee": "Ce5 28... Dxe5 29. Te1 Dxe1 30. Fd3 Dc3+ 31. Rd1 Cb2+ 32. Re2",
+   "menace_signalee": "La tour en f6 attaque ton fou en a6.",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "mate_allowed",
+     "description": "le coup permet un mat en 6 (premier coup adverse : Dxe5)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Ton roi est encore en danger : l'adversaire peut forcer le mat. Regarde ses échecs avant chaque coup.\nAprès ton coup, attends-toi à : touche ici pour voir les coups sur l'échiquier."
+  },
+  {
+   "id": "reel-400-egal-1|65|debutant",
+   "niveau": "débutant (environ 800 Elo, souvent un enfant)",
+   "fen": "3rn3/ppp2QP1/8/2k1p3/4P1b1/8/P2P1K1P/q7 b - - 0 33",
+   "joue": "Dd4+",
+   "meilleur": "Txd2+",
+   "eval": "mat en 4 pour toi avant, +13,1 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "33... Txd2+ 34. Rg3 Dg1+ 35. Rh4 Txh2+ 36. Rg5 Fe6#",
+   "suite_jouee": "Dd4+ 34. Rg3 Dg1+ 35. Rh4 Fe6 36. d4+ Dxd4 37. Dxe6 Df2+",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "mate_missed",
+     "description": "le joueur avait un mat en 4 (Txd2+)"
+    },
+    {
+     "k": 1,
+     "type": "piece_lost",
+     "description": "le joueur perd son fou (Dxe6, demi-coup 7 de la suite jouée) ; cause : line ; il récupère un pion"
+    },
+    {
+     "k": 2,
+     "type": "missed_capture",
+     "description": "le joueur pouvait prendre le pion adverse en d2 (non défendu) avec Txd2+"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Tu avais une attaque gagnante contre le roi adverse. Cherche le bon coup ! Le bon réflexe : regarde toujours tes échecs, l'un d'eux peut faire mat.\nAprès ton coup, attends-toi à : touche ici pour voir les coups sur l'échiquier."
+  },
+  {
+   "id": "reel-800-egal-1|15|debutant",
+   "niveau": "débutant (environ 800 Elo, souvent un enfant)",
+   "fen": "rnb1k2r/ppp2ppp/1q6/2b1p3/4P3/1P3P1N/P1P3PP/RN1QKB1R b KQkq - 2 8",
+   "joue": "Fb4+",
+   "meilleur": "Fxh3",
+   "eval": "+6,9 avant, +4,1 après le coup joué",
+   "classe": "mistake",
+   "suite_meilleure": "8... Fxh3 9. Fc4 Ff2+ 10. Rf1 Fh4 11. De2 Fc8 12. Cc3",
+   "suite_jouee": "Fb4+ 9. c3 De3+ 10. Fe2 Fxc3+ 11. Cxc3 Dxc3+ 12. Rf1 Fxh3",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "missed_capture",
+     "description": "le joueur pouvait prendre le cavalier adverse en h3 avec Fxh3"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Tu pouvais prendre le cavalier adverse et gagner du matériel. Cherche le bon coup ! Le bon réflexe : à chaque coup, regarde si une pièce adverse est sans protection.\nAprès ton coup, attends-toi à : touche ici pour voir les coups sur l'échiquier."
+  },
+  {
+   "id": "reel-400-plus-fort-3|30|debutant",
+   "niveau": "débutant (environ 800 Elo, souvent un enfant)",
+   "fen": "r2q1r2/pQ4bk/2p3pp/2p1p3/4P1n1/2NP4/PPP2PPP/R3K1NR w KQ - 1 16",
+   "joue": "f3",
+   "meilleur": "Cf3",
+   "eval": "+1,8 avant, -3,4 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "16. Cf3 Tb8 17. Dxc6 Txb2 18. Da4 Cxf2 19. O-O Txf3",
+   "suite_jouee": "f3 16... Ce3 17. Rf2 Cxc2 18. Td1 Tb8 19. Dxc6 Cd4 20. Dxc5",
+   "menace_signalee": "Il menace Cxf2 : dans la suite, il gagnerait ta tour en h1.",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "missed_gain",
+     "description": "Cf3 gagnait du matériel (un tour)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Tu pouvais gagner du matériel. Cherche le bon coup ! Le bon réflexe : à chaque coup, regarde si une pièce adverse est sans protection.\nAprès ton coup, attends-toi à : touche ici pour voir les coups sur l'échiquier."
+  },
+  {
+   "id": "reel-400-plus-faible-2|80|debutant",
+   "niveau": "débutant (environ 800 Elo, souvent un enfant)",
+   "fen": "8/3q2p1/BKR1np2/8/1P4kp/P3B3/2P5/8 w - - 0 41",
+   "joue": "Fe2+",
+   "meilleur": "Fc8",
+   "eval": "+1,5 avant, -2,9 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "41. Fc8 Dd8+ 42. Rb7 f5 43. Fxe6 h3 44. Fg1 g5",
+   "suite_jouee": "Fe2+ 41... Rg3 42. Tc3 g5 43. Fb5 Dd8+ 44. Ra7 Rg4 45. Fb6",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "opportunity_missed",
+     "description": "l'adversaire venait de se tromper (occasion signalée par le coach)"
+    },
+    {
+     "k": 1,
+     "type": "missed_motif",
+     "description": "le meilleur coup Fc8 était un motif (skewer) qui gagnait du matériel"
+    }
+   ],
+   "choix_du_coach": 1,
+   "texte_du_coach": "Tu pouvais gagner du matériel. Cherche le bon coup ! Le bon réflexe : à chaque coup, regarde si une pièce adverse est sans protection.\nAprès ton coup, attends-toi à : touche ici pour voir les coups sur l'échiquier."
+  },
+  {
+   "id": "reel-400-egal-1|19|debutant",
+   "niveau": "débutant (environ 800 Elo, souvent un enfant)",
+   "fen": "r1b1k2r/pppp1Npp/5q2/4p3/2BnP3/4K3/PPPP2PP/RNBQ4 b kq - 4 10",
+   "joue": "Dh6+",
+   "meilleur": "b5",
+   "eval": "+6,0 avant, -8,0 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "10... b5 11. Fd5 c6 12. Dh5 Df4+ 13. Rd3 Df1+ 14. Rc3",
+   "suite_jouee": "Dh6+ 11. Cxh6 gxh6 12. c3 Cc6 13. Dh5+ Rd8 14. Dxh6 Ce7",
+   "menace_signalee": "Il menace Cxh8 : il prendrait ta tour en h8.",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "piece_lost",
+     "description": "le joueur perd son dame (Cxh6, demi-coup 1 de la suite jouée) ; cause : hanging_moved ; il récupère un cavalier"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Ta dame n'est pas protégée sur sa nouvelle case : l'adversaire peut la prendre (flèche rouge). Le bon réflexe : avant de jouer, demande-toi si ta pièce sera protégée.\nAprès ton coup, attends-toi à : touche ici pour voir les coups sur l'échiquier."
+  },
+  {
+   "id": "reel-400-egal-1|9|debutant",
+   "niveau": "débutant (environ 800 Elo, souvent un enfant)",
+   "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p1N1/2B1P3/8/PPPP1PPP/RNBQ1RK1 b kq - 7 5",
+   "joue": "Cg4",
+   "meilleur": "O-O",
+   "eval": "+0,4 avant, -4,8 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "5... O-O 6. Cc3 Cd4 7. d3 h6 8. Cf3 c6 9. Cxd4",
+   "suite_jouee": "Cg4 6. Fxf7+ Rf8 7. Dxg4 h6 8. d4 Cxd4 9. Dh5 Df6",
+   "menace_signalee": "Il menace Cxf7, une fourchette sur ta dame en d8 et ta tour en h8.",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "position_worse",
+     "description": "pas de perte de matériel mais la position se dégrade (king)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Après ce coup, ton roi est moins bien protégé. Cherche le bon coup !\nAprès ton coup, attends-toi à : touche ici pour voir les coups sur l'échiquier."
+  },
+  {
+   "id": "reel-400-plus-faible-3|18|debutant",
+   "niveau": "débutant (environ 800 Elo, souvent un enfant)",
+   "fen": "r1b1kbnr/pp3ppp/8/2p1q3/3P4/8/PPP2PPP/RNBQ1RK1 w kq - 0 10",
+   "joue": "d5",
+   "meilleur": "dxe5",
+   "eval": "+7,0 avant, -2,1 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "10. dxe5 Fd7 11. Cc3 O-O-O 12. De1 Ce7 13. f3 Cc6",
+   "suite_jouee": "d5 10... Rd8 11. Te1 Df5 12. Ca3 Cf6 13. Cc4 Ce4 14. d6",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "opportunity_missed",
+     "description": "l'adversaire venait de se tromper (occasion signalée par le coach)"
+    },
+    {
+     "k": 1,
+     "type": "recapture_missed",
+     "description": "le joueur pouvait reprendre le dame en e5 (dxe5)"
+    }
+   ],
+   "choix_du_coach": 1,
+   "texte_du_coach": "L'adversaire venait de prendre : tu pouvais reprendre la dame. Cherche le bon coup ! Le bon réflexe : quand l'adversaire prend, regarde d'abord si tu peux reprendre.\nAprès ton coup, attends-toi à : touche ici pour voir les coups sur l'échiquier."
+  },
+  {
+   "id": "faible-contre-faible-2|51|debutant",
+   "niveau": "débutant (environ 800 Elo, souvent un enfant)",
+   "fen": "8/2R5/p3k3/2Qn3p/8/6P1/P1p1qPKP/2b5 b - - 3 26",
+   "joue": "Cxc7",
+   "meilleur": "Ce3+",
+   "eval": "+13,0 avant, +6,9 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "26... Ce3+ 27. Dxe3+ Fxe3 28. Tc6+ Rd7 29. Txc2 Dxc2 30. Rf3",
+   "suite_jouee": "Cxc7 27. Dc6+ Rf5 28. Dxc7 De4+ 29. Rh3 Rf6 30. Dd8+ Re6",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "opportunity_missed",
+     "description": "l'adversaire venait de se tromper (occasion signalée par le coach)"
+    }
+   ],
+   "choix_du_coach": -1,
+   "texte_du_coach": "Après ton coup, l'adversaire peut attaquer deux pièces à la fois (flèche rouge) : c'est une fourchette. Le bon réflexe : avant de jouer, regarde si l'adversaire peut attaquer deux pièces à la fois.\nAprès ton coup, attends-toi à : touche ici pour voir les coups sur l'échiquier."
+  },
+  {
+   "id": "club-contre-fort-3|38|fort",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "2r2rk1/3bbppp/p3pn2/qn1p4/P2N1B1P/2PP1NP1/3Q1PB1/R3K2R w KQ - 3 20",
+   "joue": "Fe5",
+   "meilleur": "O-O",
+   "eval": "-1,2 avant, -2,2 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "20. O-O Cxc3 21. Fh3 Db4 22. Fe5 Fd6 23. Cc2 Dc5",
+   "suite_jouee": "Fe5 20... Dxc3 21. Cxb5 Dxd2+ 22. Cxd2 axb5 23. axb5 Fxb5 24. Re2",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "threat_ignored",
+     "description": "la menace adverse Dxc3 existait avant le coup"
+    }
+   ],
+   "choix_du_coach": -1,
+   "texte_du_coach": "O-O était plus précis : compare les deux suites.\nMeilleure suite : 20. O-O Cxc3 21. Fh3 Db4\nAprès ton coup, attends-toi à : 20... Dxc3 21. Cxb5 Dxd2+ 22. Cxd2 axb5 23. axb5 Fxb5"
+  },
+  {
+   "id": "reel-1700-plus-fort-2|48|club",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "6k1/p4p1p/R4np1/3p1p2/2pP1P2/2P5/6PP/1r2rNK1 w - - 0 25",
+   "joue": "Rf2",
+   "meilleur": "g3",
+   "eval": "-18,6 avant, mat en 3 contre toi après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "25. g3 Txf1+ 26. Rg2 Ce4 27. Ta2 Cxc3 28. Ta3 Ce4",
+   "suite_jouee": "Rf2 25... Ce4+ 26. Rf3 Txf1+ 27. Re2 Tbe1#",
+   "menace_signalee": "Il menace Txf1#, et ce serait échec et mat !",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "mate_allowed",
+     "description": "le coup permet un mat en 3 (premier coup adverse : Ce4+)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Ton coup permet un mat en 3, qui commence par Ce4+.\nAprès ton coup, attends-toi à : 25... Ce4+ 26. Rf3 Txf1+ 27. Re2"
+  },
+  {
+   "id": "reel-1400-plus-faible-3|39|club",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "r5k1/pp3ppp/2np4/8/4r3/3K4/1PP2q1P/R3R3 b - - 3 20",
+   "joue": "Txe1",
+   "meilleur": "Dd4#",
+   "eval": "mat en 1 pour toi avant, +36,6 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "20... Dd4#",
+   "suite_jouee": "Txe1 21. Txe1 Dd4+ 22. Re2 Te8+ 23. Rf1 Dc4+ 24. Rg2 Txe1",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "mate_missed",
+     "description": "le joueur avait un mat en 1 (Dd4#)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Tu avais un mat en 1 en commençant par Dd4#.\nMeilleure suite : 20... Dd4#\nAprès ton coup, attends-toi à : 21. Txe1 Dd4+ 22. Re2"
+  },
+  {
+   "id": "club-contre-fort-6|99|fort",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "3R4/r2b4/p3k1p1/2p2P2/6p1/1P2B3/2K5/b4r2 b - - 0 50",
+   "joue": "Rf6",
+   "meilleur": "Txf5",
+   "eval": "+12,3 avant, +10,3 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "50... Txf5 51. Tb8 g3 52. Tb6+ Rf7 53. Td6 Fb5 54. Fg1",
+   "suite_jouee": "Rf6 51. fxg6 Ff5+ 52. Rd2 Td7+ 53. Txd7 Fxd7 54. g7 Rxg7",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "piece_lost",
+     "description": "le joueur perd son pion (fxg6, demi-coup 1 de la suite jouée) ; cause : left_hanging"
+    },
+    {
+     "k": 1,
+     "type": "missed_capture",
+     "description": "le joueur pouvait prendre le pion adverse en f5 (non défendu) avec Txf5"
+    }
+   ],
+   "choix_du_coach": 1,
+   "texte_du_coach": "Le pion en f5 n'était pas défendu : tu pouvais le prendre avec Txf5. En plus, ton coup te coûte ton pion (fxg6).\nMeilleure suite : 50... Txf5 51. Tb8 g3 52. Tb6+ Rf7\nAprès ton coup, attends-toi à : 51. fxg6 Ff5+ 52. Rd2 Td7+ 53. Txd7 Fxd7"
+  },
+  {
+   "id": "fort-contre-maitre-5|8|maitre",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "r2qkbnr/ppp2ppp/2n5/3pp3/2PP2b1/4PN2/PP3PPP/RNBQKB1R w KQkq - 2 5",
+   "joue": "dxe5",
+   "meilleur": "Db3",
+   "eval": "+0,9 avant, +0,1 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "5. Db3 Fxf3 6. gxf3 dxc4 7. Fxc4 Dd7 8. dxe5 Ca5",
+   "suite_jouee": "dxe5 5... dxc4 6. Da4 Fxf3 7. gxf3 Dd5 8. Fxc4 Dxf3 9. Tf1",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "missed_gain",
+     "description": "Db3 gagnait du matériel (un fou)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Db3 permettait de gagner un fou dans la suite.\nMeilleure suite : 5. Db3 Fxf3 6. gxf3 dxc4 7. Fxc4\nAprès ton coup, attends-toi à : 5... dxc4 6. Da4 Fxf3 7. gxf3 Dd5 8. Fxc4 Dxf3"
+  },
+  {
+   "id": "club-contre-club-5|158|club",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "8/4R3/8/2N5/PK3k2/8/5r2/8 w - - 11 80",
+   "joue": "Rb5",
+   "meilleur": "Cd3+",
+   "eval": "+12,2 avant, +6,0 après le coup joué",
+   "classe": "mistake",
+   "suite_meilleure": "80. Cd3+ Rf3 81. Cxf2 Rxf2 82. a5 Rf3 83. a6 Rf4",
+   "suite_jouee": "Rb5 80... Tb2+ 81. Ra5 Tc2 82. Ca6 Rf5 83. Tc7 Tb2 84. Tc6",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "missed_motif",
+     "description": "le meilleur coup Cd3+ était un motif (fork) qui gagnait du matériel"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Tu avais un coup qui attaque deux pièces à la fois.\nAprès ton coup, attends-toi à : 80... Tb2+ 81. Ra5 Tc2"
+  },
+  {
+   "id": "club-contre-fort-5|26|fort",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "r1b1k2r/p2nbppp/1qN1p3/1pp5/2pP1P2/P1N5/1P1BP1PP/2R1KB1R w Kkq - 3 14",
+   "joue": "a4",
+   "meilleur": "Cxe7",
+   "eval": "-6,7 avant, -7,7 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "14. Cxe7 cxd4 15. Ca4 Db7 16. f5 Rxe7 17. Fb4+ Re8",
+   "suite_jouee": "a4 14... Dxc6 15. axb5 Db7 16. d5 exd5 17. e4 Cb6 18. Cxd5",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "piece_lost",
+     "description": "le joueur perd son cavalier (Dxc6, demi-coup 1 de la suite jouée) ; cause : left_hanging ; il récupère un pion"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Ton cavalier en c6 était déjà attaqué, et ton coup ne règle pas le problème : l'adversaire peut jouer Dxc6. Tu récupères un pion en échange, mais le bilan reste en ta défaveur.\nMeilleure suite : 14. Cxe7 cxd4 15. Ca4 Db7\nAprès ton coup, attends-toi à : 14... Dxc6 15. axb5 Db7 16. d5 exd5"
+  },
+  {
+   "id": "reel-1700-plus-fort-3|24|fort",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "3rk2r/ppq2ppp/n1p2n2/5b2/1PP1p3/P1N1P3/3B1PPP/2RQKB1R w Kk - 3 13",
+   "joue": "b5",
+   "meilleur": "Cb5",
+   "eval": "+0,2 avant, -2,3 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "13. Cb5 De7 14. Cd4 Fg6 15. b5 Cb8 16. bxc6 Cxc6",
+   "suite_jouee": "b5 13... Cc5 14. Fe2 O-O 15. O-O Tfe8 16. bxc6 bxc6 17. Dc2",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "position_worse",
+     "description": "pas de perte de matériel mais la position se dégrade (activity)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Ta position se dégrade : dans la suite, tes pièces ont beaucoup moins de place. Cherche un coup qui les garde actives !\nAprès ton coup, attends-toi à : 13... Cc5 14. Fe2 O-O 15. O-O"
+  },
+  {
+   "id": "moyen-contre-fort-2|59|club",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "r4rk1/6p1/4P2P/pp1p1p1P/1PpP1Q2/q4N2/3N1PK1/7R b - - 0 30",
+   "joue": "c3",
+   "meilleur": "gxh6",
+   "eval": "-9,0 avant, -17,9 après le coup joué",
+   "classe": "mistake",
+   "suite_meilleure": "30... gxh6 31. Dxh6 Ta7 32. Rh2 Tg7 33. Tg1 Txg1 34. e7",
+   "suite_jouee": "c3 31. hxg7 cxd2 32. gxf8=D+ Txf8 33. Dg5+ Rh7 34. Dg6+ Rh8",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "recapture_missed",
+     "description": "le joueur pouvait reprendre le pion en h6 (gxh6)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "L'adversaire vient de te prendre un pion : tu pouvais le reprendre.\nAprès ton coup, attends-toi à : 31. hxg7 cxd2 32. gxf8=D+ Txf8"
+  },
+  {
+   "id": "moyen-contre-fort-5|30|club",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "r4rk1/1bqn1ppp/p2bpn2/1p1p4/N6P/PP2pN2/1BPQBPP1/R4RK1 w - - 0 16",
+   "joue": "Cb6",
+   "meilleur": "fxe3",
+   "eval": "-6,7 avant, -10,7 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "16. fxe3 Ce4 17. Dd1 f5 18. Fd3 Cdf6 19. Fxe4 Cxe4",
+   "suite_jouee": "Cb6 16... exd2 17. Cxd7 Cxd7 18. a4 Fb4 19. Tfd1 Dxc2 20. Fd4",
+   "menace_signalee": "Il menace exd2 : il prendrait ta dame en d2.",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "threat_ignored",
+     "description": "la menace adverse exd2 existait avant le coup et le coach l'avait signalée"
+    }
+   ],
+   "choix_du_coach": -1,
+   "texte_du_coach": "Ton coup laisse ta dame en d2 en prise : l'adversaire peut jouer exd2.\nAprès ton coup, attends-toi à : 16... exd2 17. Cxd7 Cxd7"
+  },
+  {
+   "id": "reel-1700-plus-faible-1|4|club",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "rnbqkbnr/pppp2pp/5p2/4p3/4PP2/8/PPPP2PP/RNBQKBNR w KQkq - 0 3",
+   "joue": "Cf3",
+   "meilleur": "Cc3",
+   "eval": "+1,5 avant, +0,9 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "3. Cc3 Cc6 4. Fc4 d6 5. Cge2 Ca5 6. Fxg8 Txg8",
+   "suite_jouee": "Cf3 3... Fc5 4. d4 exd4 5. Cxd4 d5 6. Cc3 Ce7 7. Fe3",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "opportunity_missed",
+     "description": "l'adversaire venait de se tromper (occasion signalée par le coach)"
+    }
+   ],
+   "choix_du_coach": -1,
+   "texte_du_coach": "Coup jouable, mais il y avait nettement mieux : regarde le détail."
+  },
+  {
+   "id": "moyen-contre-moyen-2|33|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "r2q2nr/3k3p/1p1n1pp1/p2Nb3/4P3/4Q3/PPP2PPP/2KR3R b - - 3 17",
+   "joue": "Fxb2+",
+   "meilleur": "Re8",
+   "eval": "+2,8 avant, +1,9 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "17... Re8 18. De2 Ce7 19. Cxf6+ Fxf6 20. e5 Cef5 21. The1",
+   "suite_jouee": "Fxb2+ 18. Rb1 Rc6 19. Db3 Ce7 20. Dxb2 Rb7 21. Cxb6 Dxb6",
+   "menace_signalee": "Il menace Dh3+ : dans la suite, il gagnerait un fou.",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "opportunity_missed",
+     "description": "l'adversaire venait de se tromper (occasion signalée par le coach)"
+    }
+   ],
+   "choix_du_coach": -1,
+   "texte_du_coach": "Coup jouable, mais il y avait nettement mieux : regarde le détail."
+  },
+  {
+   "id": "reel-1100-plus-fort-2|46|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "1k6/1pp1nppp/8/1N2P1N1/1nR1P1P1/3r1K2/3r1P1P/7R w - - 6 24",
+   "joue": "Rf4",
+   "meilleur": "Rg2",
+   "eval": "-5,0 avant, mat en 4 contre toi après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "24. Rg2 Cg6 25. Tf1 Cc2 26. Rg1 c6 27. Cd6 Cxe5",
+   "suite_jouee": "Rf4 24... Txf2+ 25. Cf3 Tfxf3+ 26. Rg5 h6+ 27. Rh5 Th3#",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "mate_allowed",
+     "description": "le coup permet un mat en 4 (premier coup adverse : Txf2+)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Attention : après ton coup, ton roi est en grand danger. L'adversaire peut forcer le mat.\nAprès ton coup, attends-toi à : 24... Txf2+ 25. Cf3 Tfxf3+ 26. Rg5"
+  },
+  {
+   "id": "reel-800-plus-faible-1|24|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "rnbq1b1r/p1pp1Q1p/1pk2p1n/8/2B1PB2/8/PPP2PPP/RN2K1NR w KQ - 4 13",
+   "joue": "Fd5+",
+   "meilleur": "Dd5#",
+   "eval": "mat en 1 pour toi avant, +10,1 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "13. Dd5#",
+   "suite_jouee": "Fd5+ 13... Rc5 14. Dh5 b5 15. Fxa8+ Rb6 16. Fe3+ c5 17. Cc3",
+   "menace_signalee": "Il menace Cxf7 : il prendrait ta dame en f7.",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "mate_missed",
+     "description": "le joueur avait un mat en 1 (Dd5#)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Tu avais un mat en 1 en commençant par Dd5#.\nMeilleure suite : 13. Dd5#\nAprès ton coup, attends-toi à : 13... Rc5 14. Dh5 b5 15. Fxa8+ Rb6"
+  },
+  {
+   "id": "faible-contre-moyen-3|22|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "r1b2knr/pp3ppp/6n1/3p4/P1P1p3/1P1P4/3N1PPP/RN2KB1R w KQ - 0 12",
+   "joue": "a5",
+   "meilleur": "dxe4",
+   "eval": "+2,2 avant, +0,1 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "12. dxe4 dxc4 13. Fxc4 Cf6 14. Cc3 Re7 15. g3 Ce5",
+   "suite_jouee": "a5 12... exd3 13. cxd5 Cf6 14. Cc3 Cf4 15. Cc4 C6xd5 16. Cxd5",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "missed_capture",
+     "description": "le joueur pouvait prendre le pion adverse en e4 avec dxe4"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Tu pouvais gagner du matériel dans cette position.\nAprès ton coup, attends-toi à : 12... exd3 13. cxd5 Cf6"
+  },
+  {
+   "id": "fort-contre-moyen-4|89|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "2r3k1/1r3pp1/1q5p/3pR2P/1p6/p2P2P1/P4PK1/7R b - - 3 45",
+   "joue": "Ta7",
+   "meilleur": "Tc2",
+   "eval": "+13,9 avant, +12,2 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "45... Tc2 46. d4 Dxd4 47. Tf5 Txa2 48. Te1 Rh7 49. Te8",
+   "suite_jouee": "Ta7 46. d4 b3 47. axb3 a2 48. Ta1 Dxb3 49. Te2 Taa8",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "missed_gain",
+     "description": "Tc2 gagnait du matériel (un pion)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Coup jouable. Il y avait un peu mieux, mais l'écart est faible."
+  },
+  {
+   "id": "fort-contre-moyen-1|56|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "3r4/k1p2pp1/p4r2/n1p5/2P3Bp/PQ1PP2P/5P2/1R4RK w - - 2 29",
+   "joue": "Db6+",
+   "meilleur": "Db2",
+   "eval": "+11,8 avant, -1,1 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "29. Db2 Te8 30. Fh5 Tc8 31. De5 Cb7 32. Txb7+ Rxb7",
+   "suite_jouee": "Db6+ 29... cxb6 30. Fe2 Txf2 31. Tg2 Txg2 32. Rxg2 Td6 33. Tf1",
+   "menace_signalee": "Il menace Cxb3 : il prendrait ta dame en b3.",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "piece_lost",
+     "description": "le joueur perd son dame (cxb6, demi-coup 1 de la suite jouée) ; cause : hanging_moved"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "La pièce que tu viens de jouer n'est pas en sécurité : l'adversaire peut prendre ta dame avec cxb6. Et ce n'est pas tout : la suite te coûte encore davantage.\nAprès ton coup, attends-toi à : 29... cxb6 30. Fe2 Txf2"
+  },
+  {
+   "id": "moyen-contre-moyen-4|19|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "rn2kb1r/3bpppp/p2p1n2/qppP4/P3PP2/1P1B3P/2PN2P1/RNBQK2R b KQkq - 0 10",
+   "joue": "e6",
+   "meilleur": "c4",
+   "eval": "-1,2 avant, -4,0 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "10... c4 11. bxc4 bxc4 12. Fe2 Cxe4 13. O-O Cf6 14. Cxc4",
+   "suite_jouee": "e6 11. Fb2 bxa4 12. O-O Dc7 13. dxe6 Fxe6 14. Fxf6 gxf6",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "opportunity_missed",
+     "description": "l'adversaire venait de se tromper (occasion signalée par le coach)"
+    },
+    {
+     "k": 1,
+     "type": "position_worse",
+     "description": "pas de perte de matériel mais la position se dégrade (doubled)"
+    }
+   ],
+   "choix_du_coach": 1,
+   "texte_du_coach": "Il y avait un coup plus solide. L'adversaire t'avait laissé une occasion : avec un peu d'entraînement, tu la verras la prochaine fois !\nAprès ton coup, attends-toi à : 11. Fb2 bxa4 12. O-O"
+  },
+  {
+   "id": "moyen-contre-moyen-3|50|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "2bq1k2/1BB2p2/4p1pp/8/1p6/6P1/r3PP1K/8 w - - 0 26",
+   "joue": "Fc6",
+   "meilleur": "Fxd8",
+   "eval": "-10,8 avant, -26,3 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "26. Fxd8 Fxb7 27. Rh3 b3 28. Ff6 Txe2 29. f4 Re8",
+   "suite_jouee": "Fc6 26... Dxc7 27. Ff3 Dc4 28. g4 b3 29. g5 Dh4+ 30. Rg2",
+   "menace_signalee": "Il menace Dxc7 : il prendrait ton fou en c7.",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "piece_lost",
+     "description": "le joueur perd son fou (Dxc7, demi-coup 1 de la suite jouée) ; cause : left_hanging"
+    },
+    {
+     "k": 1,
+     "type": "recapture_missed",
+     "description": "le joueur pouvait reprendre le dame en d8 (Fxd8)"
+    }
+   ],
+   "choix_du_coach": 1,
+   "texte_du_coach": "L'adversaire vient de te prendre une dame : tu pouvais la reprendre. En plus, ton coup te coûte ton fou (Dxc7).\nAprès ton coup, attends-toi à : 26... Dxc7 27. Ff3 Dc4"
+  },
+  {
+   "id": "reel-1100-egal-3|55|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "1b4k1/2p2pp1/1pNp1n2/1P1P1qB1/8/r4P1P/3Q2P1/4R1K1 b - - 1 28",
+   "joue": "Td3",
+   "meilleur": "Cxd5",
+   "eval": "-5,0 avant, -7,8 après le coup joué",
+   "classe": "mistake",
+   "suite_meilleure": "28... Cxd5 29. Dxd5 Dxd5 30. Ce7+ Rh7 31. Cxd5 Tb3 32. Fd8",
+   "suite_jouee": "Td3 29. Ce7+ Rh7 30. Cxf5 Txd2 31. Fxd2 Cxd5 32. Rh1 c5",
+   "menace_signalee": "Il menace Ce7+, une fourchette sur ton roi et ta dame en f5.",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "threat_ignored",
+     "description": "la menace adverse Ce7+ existait avant le coup et le coach l'avait signalée"
+    }
+   ],
+   "choix_du_coach": -1,
+   "texte_du_coach": "Ton coup permet Ce7+, une fourchette : le cavalier attaque à la fois ton roi et ta dame en f5.\nAprès ton coup, attends-toi à : 29. Ce7+ Rh7 30. Cxf5 Txd2 31. Fxd2 Cxd5"
+  },
+  {
+   "id": "reel-400-egal-1|41|debutant",
+   "niveau": "débutant (environ 800 Elo, souvent un enfant)",
+   "fen": "r1b5/ppp3Q1/4k3/4p3/3nP1P1/4K3/PP1P3P/RNq5 b - - 0 21",
+   "joue": "De1+",
+   "meilleur": "Df1",
+   "eval": "+9,9 avant, +6,0 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "21... Df1 22. Dg6+ Re7 23. Dg5+ Rd7 24. Df5+ Cxf5+ 25. exf5",
+   "suite_jouee": "De1+ 22. Rd3 Df1+ 23. Rc3 Rd6 24. Ca3 Df3+ 25. d3 Fe6",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "opportunity_missed",
+     "description": "l'adversaire venait de se tromper (occasion signalée par le coach)"
+    }
+   ],
+   "choix_du_coach": -1,
+   "texte_du_coach": "Il y avait un coup plus solide. Cherche le bon coup !\nAprès ton coup, attends-toi à : touche ici pour voir les coups sur l'échiquier."
+  },
+  {
+   "id": "faible-contre-faible-4|103|debutant",
+   "niveau": "débutant (environ 800 Elo, souvent un enfant)",
+   "fen": "8/8/k6p/P2p4/3P2pP/2PK4/3B4/4R3 b - - 5 52",
+   "joue": "Ra7",
+   "meilleur": "h5",
+   "eval": "-14,4 avant, mat en 12 contre toi après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "52... h5 53. Te6+ Ra7 54. Tf6 Rb7 55. Tg6 Rb8 56. Rc2",
+   "suite_jouee": "Ra7 53. Fxh6 Rb7 54. h5 Rc6 55. Tg1 Rd6 56. Txg4 Re6",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "mate_allowed",
+     "description": "le coup permet un mat en 12 (premier coup adverse : Fxh6)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Ton roi est encore en danger : l'adversaire peut forcer le mat. Regarde ses échecs avant chaque coup.\nAprès ton coup, attends-toi à : touche ici pour voir les coups sur l'échiquier."
+  },
+  {
+   "id": "reel-400-egal-1|31|debutant",
+   "niveau": "débutant (environ 800 Elo, souvent un enfant)",
+   "fen": "r1b1k3/ppp4Q/5qp1/4p3/2KnP3/8/PPPP2PP/RNB5 b q - 0 16",
+   "joue": "Dc6+",
+   "meilleur": "b5+",
+   "eval": "mat en 5 pour toi avant, +4,0 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "16... b5+ 17. Rb4 Dd6+ 18. Ra5 Da6+ 19. Rb4 Da4+ 20. Rc5",
+   "suite_jouee": "Dc6+ 17. Rd3 Df6 18. b3 Df1+ 19. Rc3 Ce2+ 20. Rd3 Cxc1+",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "mate_missed",
+     "description": "le joueur avait un mat en 5 (b5+)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Tu avais une attaque gagnante contre le roi adverse. Cherche le bon coup ! Le bon réflexe : regarde toujours tes échecs, l'un d'eux peut faire mat.\nAprès ton coup, attends-toi à : touche ici pour voir les coups sur l'échiquier."
+  },
+  {
+   "id": "faible-contre-faible-4|137|debutant",
+   "niveau": "débutant (environ 800 Elo, souvent un enfant)",
+   "fen": "8/k7/R7/3p3p/2PP3P/5K2/3B2p1/8 b - - 1 69",
+   "joue": "Rb8",
+   "meilleur": "Rxa6",
+   "eval": "-8,1 avant, -91,7 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "69... Rxa6 70. Rxg2 Rb6 71. Rf3 Rc6 72. Re3 Rd7 73. cxd5",
+   "suite_jouee": "Rb8 70. Rxg2 dxc4 71. Fc3 Rc8 72. Th6 Rd7 73. Rh2 Re8",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "missed_capture",
+     "description": "le joueur pouvait prendre le tour adverse en a6 (non défendu) avec Rxa6"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "La tour adverse n'était pas protégée : tu pouvais la prendre gratuitement. Cherche le bon coup ! Le bon réflexe : à chaque coup, regarde si une pièce adverse est sans protection.\nAprès ton coup, attends-toi à : touche ici pour voir les coups sur l'échiquier."
+  },
+  {
+   "id": "faible-contre-faible-2|43|debutant",
+   "niveau": "débutant (environ 800 Elo, souvent un enfant)",
+   "fen": "7R/2p1k3/p4n2/7p/7Q/2p3P1/P3PPKP/2bq4 b - - 2 22",
+   "joue": "Dxe2",
+   "meilleur": "Dd5+",
+   "eval": "+3,7 avant, 0,0 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "22... Dd5+ 23. Rg1 c2 24. Th7+ Re6 25. Txc7 Fa3 26. Da4",
+   "suite_jouee": "Dxe2 23. Db4+ Rd7 24. Dd4+ Re6 25. Dxc3 Fb2 26. Dc6+ Rf5",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "piece_lost",
+     "description": "le joueur perd son pion (Dxc3, demi-coup 5 de la suite jouée) ; cause : line"
+    },
+    {
+     "k": 1,
+     "type": "missed_gain",
+     "description": "Dd5+ gagnait du matériel"
+    }
+   ],
+   "choix_du_coach": 1,
+   "texte_du_coach": "Tu pouvais gagner du matériel. Cherche le bon coup ! Le bon réflexe : à chaque coup, regarde si une pièce adverse est sans protection.\nAprès ton coup, attends-toi à : touche ici pour voir les coups sur l'échiquier."
+  },
+  {
+   "id": "reel-400-egal-1|61|debutant",
+   "niveau": "débutant (environ 800 Elo, souvent un enfant)",
+   "fen": "r7/ppp5/3n1QP1/2k1p3/4P1b1/8/P2P1K1P/q7 b - - 0 31",
+   "joue": "Ce8",
+   "meilleur": "Cxe4+",
+   "eval": "+34,4 avant, +11,0 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "31... Cxe4+ 32. Rg2 Cxf6 33. h3 Fe6 34. a4 De1 35. d4+",
+   "suite_jouee": "Ce8 32. Df7 Dd4+ 33. Rg3 Fd7 34. Df1 Cf6 35. Dc1+ Rb6",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "missed_motif",
+     "description": "le meilleur coup Cxe4+ était un motif (fork) qui gagnait du matériel"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Coup jouable. Il y avait un peu mieux, mais l'écart est faible."
+  },
+  {
+   "id": "moyen-contre-faible-3|58|debutant",
+   "niveau": "débutant (environ 800 Elo, souvent un enfant)",
+   "fen": "4r2k/pp3p2/5p1p/3rn2q/8/PPBbQ1RP/8/3RK3 w - - 0 30",
+   "joue": "Fa1",
+   "meilleur": "Rf2",
+   "eval": "-8,2 avant, -16,6 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "30. Rf2 Rh7 31. Te1 Fg6 32. Rg2 Td3 33. Df2 Tg8",
+   "suite_jouee": "Fa1 30... Dh4 31. Rf2 Cg4+ 32. hxg4 Txe3 33. Fxf6+ Dxf6+ 34. Rxe3",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "piece_lost",
+     "description": "le joueur perd son dame (Txe3, demi-coup 5 de la suite jouée) ; cause : discovery, coup clé Cg4+ ; il récupère un tour"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Ce coup te fait perdre ta dame un peu plus loin. Cherche un coup plus sûr !\nAprès ton coup, attends-toi à : touche ici pour voir les coups sur l'échiquier."
+  },
+  {
+   "id": "reel-400-plus-faible-2|24|debutant",
+   "niveau": "débutant (environ 800 Elo, souvent un enfant)",
+   "fen": "r1b1qrk1/pppp1ppp/2n5/3Np1B1/1P2P3/P2P1N2/2PQBnPP/R5K1 w - - 0 13",
+   "joue": "Rxf2",
+   "meilleur": "Cf6+",
+   "eval": "+7,5 avant, +4,2 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "13. Cf6+ Rh8 14. Cxe8 Txe8 15. Tf1 Ch3+ 16. gxh3 f6",
+   "suite_jouee": "Rxf2 13... f6 14. Fe3 Dd8 15. Rg1 d6 16. a4 Fe6 17. c4",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "position_worse",
+     "description": "pas de perte de matériel mais la position se dégrade"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Il y avait un coup plus solide. Cherche le bon coup !\nAprès ton coup, attends-toi à : touche ici pour voir les coups sur l'échiquier."
+  },
+  {
+   "id": "faible-contre-faible-5|44|debutant",
+   "niveau": "débutant (environ 800 Elo, souvent un enfant)",
+   "fen": "2r1k1n1/3b3r/3P2p1/1P3p2/1bB4P/qP2P3/3P1PP1/2BK3R w - - 0 23",
+   "joue": "Tf1",
+   "meilleur": "Fxa3",
+   "eval": "-6,6 avant, -16,8 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "23. Fxa3 Fxa3 24. Re2 Rf8 25. Ta1 Fc5 26. d4 Fb6",
+   "suite_jouee": "Tf1 23... Da2 24. Th1 Txc4 25. bxc4 Db3+ 26. Re1 Dxc4 27. Fb2",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "recapture_missed",
+     "description": "le joueur pouvait reprendre le dame en a3 (Fxa3)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "L'adversaire venait de prendre : tu pouvais reprendre la dame. Cherche le bon coup ! Le bon réflexe : quand l'adversaire prend, regarde d'abord si tu peux reprendre.\nAprès ton coup, attends-toi à : touche ici pour voir les coups sur l'échiquier."
+  },
+  {
+   "id": "reel-400-egal-1|17|debutant",
+   "niveau": "débutant (environ 800 Elo, souvent un enfant)",
+   "fen": "r1b1k2r/pppp1Npp/2n2q2/4p3/2B1P3/8/PPPPK1PP/RNBQ4 b kq - 2 9",
+   "joue": "Cd4+",
+   "meilleur": "d5",
+   "eval": "+6,0 avant, +4,2 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "9... d5 10. Re1 Dh4+ 11. Rf1 Tf8 12. Fxd5 Dxh2 13. De1",
+   "suite_jouee": "Cd4+ 10. Rd3 b5 11. Fd5 c6 12. Cxh8 cxd5 13. c4 dxc4+",
+   "menace_signalee": "Il menace Cxh8 : il prendrait ta tour en h8.",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "opportunity_missed",
+     "description": "l'adversaire venait de se tromper (occasion signalée par le coach)"
+    }
+   ],
+   "choix_du_coach": -1,
+   "texte_du_coach": "Coup jouable, mais il y avait nettement mieux : regarde le détail."
+  },
+  {
+   "id": "moyen-contre-fort-6|85|club",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "1r1k4/2R5/r3pN2/5p2/5B2/7P/5PPK/8 b - - 3 43",
+   "joue": "Tb5",
+   "meilleur": "Tb2",
+   "eval": "-4,7 avant, -6,0 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "43... Tb2 44. Td7+ Rc8 45. Td2 Txd2 46. Fxd2 Ta2 47. Fg5",
+   "suite_jouee": "Tb5 44. Td7+ Rc8 45. Td2 e5 46. Fg5 Tb1 47. Tc2+ Rb7",
+   "menace_signalee": "Il menace Td7+ : dans la suite, il gagnerait ta tour en b8.",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "threat_ignored",
+     "description": "la menace adverse Td7+ existait avant le coup et le coach l'avait signalée"
+    }
+   ],
+   "choix_du_coach": -1,
+   "texte_du_coach": "Coup jouable, mais il y avait nettement mieux : regarde le détail."
+  },
+  {
+   "id": "reel-1700-plus-faible-2|44|club",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "4rb1r/1k4n1/p3q3/4Q1pp/PPP2p2/3P4/5PPP/R3R1K1 w - - 0 23",
+   "joue": "Dxg5",
+   "meilleur": "Dc3",
+   "eval": "-1,7 avant, mat en 2 contre toi après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "23. Dc3 Dc8 24. Txe8 Dxe8 25. b5 Th6 26. d4 Ce6",
+   "suite_jouee": "Dxg5 23... Dxe1+ 24. Txe1 Txe1#",
+   "menace_signalee": "Il menace Dxe5 : il prendrait ta dame en e5.",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "mate_allowed",
+     "description": "le coup permet un mat en 2 (premier coup adverse : Dxe1+)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Ton coup permet un mat en 2, qui commence par Dxe1+. C'est le mat du couloir : ton roi est enfermé derrière ses propres pions. Pense à lui donner une case de fuite.\nAprès ton coup, attends-toi à : 23... Dxe1+ 24. Txe1 Txe1#"
+  },
+  {
+   "id": "club-contre-fort-6|67|fort",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "r5k1/Q3R2p/p2p2p1/2Pb4/P2b1p1r/N4Pq1/1P1B1P2/3R1K2 b - - 5 34",
+   "joue": "Txa7",
+   "meilleur": "Dxf2#",
+   "eval": "mat en 1 pour toi avant, +7,5 après le coup joué",
+   "classe": "mistake",
+   "suite_meilleure": "34... Dxf2#",
+   "suite_jouee": "Txa7 35. Te8+ Rf7 36. fxg3 Th1+ 37. Re2 Txd1 38. Fxf4 Rxe8",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "mate_missed",
+     "description": "le joueur avait un mat en 1 (Dxf2#)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Tu avais un mat en 1. Reprends ton coup et cherche-le !\nAprès ton coup, attends-toi à : 35. Te8+ Rf7 36. fxg3 Th1+ 37. Re2 Txd1 38. Fxf4 Rxe8 39. Rxd1 dxc5"
+  },
+  {
+   "id": "reel-1700-plus-faible-3|12|fort",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "r1bqk1nr/ppp1bppp/3p4/3P4/3QP3/8/PPP2PPP/RNB1KB1R w KQkq - 1 7",
+   "joue": "Cc3",
+   "meilleur": "Dxg7",
+   "eval": "+4,0 avant, +2,0 après le coup joué",
+   "classe": "mistake",
+   "suite_meilleure": "7. Dxg7 Ff6 8. Dg3 Ce7 9. Cc3 c6 10. Fd2 Tg8",
+   "suite_jouee": "Cc3 7... Ff6 8. Dd3 Ce7 9. Fe3 O-O 10. O-O-O Cg6 11. Dd2",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "missed_capture",
+     "description": "le joueur pouvait prendre le pion adverse en g7 (non défendu) avec Dxg7"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Une pièce adverse n'était pas défendue : tu pouvais la prendre.\nAprès ton coup, attends-toi à : 7... Ff6 8. Dd3 Ce7 9. Fe3"
+  },
+  {
+   "id": "reel-1400-egal-3|12|club",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "r1b1kb1r/ppp2ppp/2p5/8/3qn3/8/PPP1QPPP/RNB1KB1R w KQkq - 0 7",
+   "joue": "Cc3",
+   "meilleur": "c3",
+   "eval": "+3,2 avant, -3,0 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "7. c3 Dd5 8. f3 Dh5 9. Cd2 Fe6 10. Cxe4 O-O-O",
+   "suite_jouee": "Cc3 7... Fb4 8. Fd2 Dxd2+ 9. Dxd2 Cxd2 10. Rxd2 Fe6 11. Te1",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "opportunity_missed",
+     "description": "l'adversaire venait de se tromper (occasion signalée par le coach)"
+    },
+    {
+     "k": 1,
+     "type": "missed_gain",
+     "description": "c3 gagnait du matériel (un cavalier)"
+    }
+   ],
+   "choix_du_coach": 1,
+   "texte_du_coach": "Tu pouvais gagner du matériel dans cette position. L'adversaire venait de se tromper : c'était le moment d'en profiter.\nAprès ton coup, attends-toi à : 7... Fb4 8. Fd2 Dxd2+ 9. Dxd2 Cxd2 10. Rxd2"
+  },
+  {
+   "id": "club-contre-fort-3|60|fort",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "2r2rk1/3n1pp1/Rb2p3/3p3p/1p3B1P/2nP1NPB/5P1K/5R2 w - - 0 31",
+   "joue": "d4",
+   "meilleur": "Fd6",
+   "eval": "-2,6 avant, -5,0 après le coup joué",
+   "classe": "mistake",
+   "suite_meilleure": "31. Fd6 Ta8 32. Txa8 Txa8 33. Fxb4 Ce2 34. Fd6 Cd4",
+   "suite_jouee": "d4 31... Ta8 32. Tfa1 Txa6 33. Txa6 b3 34. Fc1 Ce4 35. Fa3",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "missed_motif",
+     "description": "le meilleur coup Fd6 était un motif (fork) qui gagnait du matériel"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Tu avais un coup qui attaque deux pièces à la fois.\nAprès ton coup, attends-toi à : 31... Ta8 32. Tfa1 Txa6 33. Txa6"
+  },
+  {
+   "id": "faible-contre-fort-3|44|club",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "r5k1/pp1qp2p/6p1/2p1P3/P1P3b1/2B1P3/3N1r2/R3KB2 w - - 0 23",
+   "joue": "e6",
+   "meilleur": "Rxf2",
+   "eval": "-12,2 avant, -21,3 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "23. Rxf2 Df5+ 24. Re1 Tf8 25. Fe2 Df2+ 26. Rd1 Dxe2+",
+   "suite_jouee": "e6 23... Dd6 24. Ce4 Txf1+ 25. Rxf1 Dd3+ 26. Rg1 Dxe4 27. Fd4",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "piece_lost",
+     "description": "le joueur perd son fou (Txf1+, demi-coup 3 de la suite jouée) ; cause : line ; il récupère un tour"
+    },
+    {
+     "k": 1,
+     "type": "recapture_missed",
+     "description": "le joueur pouvait reprendre le tour en f2 (Rxf2)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Dans la suite, l'adversaire gagne ton fou en f1 avec Txf1+. Tu récupères une tour en échange, mais le bilan reste en ta défaveur.\nAprès ton coup, attends-toi à : 23... Dd6 24. Ce4 Txf1+ 25. Rxf1 Dd3+ 26. Rg1 Dxe4"
+  },
+  {
+   "id": "club-contre-fort-2|69|fort",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "2k3r1/2pr4/1p5p/p1P4n/4p3/P3Nb2/1BP4R/R3K3 b Q - 0 35",
+   "joue": "Rb8",
+   "meilleur": "Tg1+",
+   "eval": "+5,7 avant, +2,6 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "35... Tg1+ 36. Rf2 Tg5 37. Re1 Txc5 38. Tc1 Rb7 39. Th4",
+   "suite_jouee": "Rb8 36. cxb6 cxb6 37. Rf2 Rb7 38. Tg1 Td2+ 39. Rf1 Txg1+",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "position_worse",
+     "description": "pas de perte de matériel mais la position se dégrade"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Tu ne perds pas de matériel au bout du compte, mais ta position se dégrade nettement : il y avait beaucoup mieux. Cherche-le !\nAprès ton coup, attends-toi à : 36. cxb6 cxb6 37. Rf2 Rb7"
+  },
+  {
+   "id": "fort-contre-maitre-5|46|maitre",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "3kr3/p1p2ppp/2nq3n/7b/Q3r3/2B1P1N1/PP3PPP/R3R1K1 w - - 0 24",
+   "joue": "f3",
+   "meilleur": "Cxe4",
+   "eval": "+8,7 avant, -6,4 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "24. Cxe4 Txe4 25. Dxe4 Dg6 26. Dxg6 fxg6 27. f3 Cf7",
+   "suite_jouee": "f3 24... Txa4 25. Ted1 Fg6 26. Txd6+ cxd6 27. e4 f6 28. Fd2",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "threat_ignored",
+     "description": "la menace adverse Txa4 existait avant le coup"
+    },
+    {
+     "k": 1,
+     "type": "piece_lost",
+     "description": "le joueur perd son tour (cxd6, demi-coup 5 de la suite jouée) ; cause : line"
+    },
+    {
+     "k": 2,
+     "type": "recapture_missed",
+     "description": "le joueur pouvait reprendre le tour en e4 (Cxe4)"
+    }
+   ],
+   "choix_du_coach": 2,
+   "texte_du_coach": "L'adversaire vient de te prendre une tour : tu pouvais la reprendre. En plus, ton coup te coûte ta tour (cxd6).\nAprès ton coup, attends-toi à : 24... Txa4 25. Ted1 Fg6 26. Txd6+ cxd6"
+  },
+  {
+   "id": "club-contre-club-2|37|club",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "r1bqk2r/1p2p1b1/3p1pp1/P1n2N2/P1P1P3/2Nn4/2QBB1PP/R4K1R b kq - 1 19",
+   "joue": "Cb4",
+   "meilleur": "gxf5",
+   "eval": "+1,1 avant, -0,1 après le coup joué",
+   "classe": "mistake",
+   "suite_meilleure": "19... gxf5 20. Fxd3 Txa5 21. h4 fxe4 22. Cxe4 Cxd3 23. Dxd3",
+   "suite_jouee": "Cb4 20. Cxg7+ Rf8 21. Db1 Cc6 22. Cd5 Rxg7 23. h4 Fe6",
+   "menace_signalee": "Il menace Cxg7+ : il prendrait ton fou en g7.",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "threat_ignored",
+     "description": "la menace adverse Cxg7+ existait avant le coup et le coach l'avait signalée"
+    }
+   ],
+   "choix_du_coach": -1,
+   "texte_du_coach": "Tu pouvais gagner du matériel dans cette position.\nAprès ton coup, attends-toi à : 20. Cxg7+ Rf8 21. Db1"
+  },
+  {
+   "id": "reel-800-plus-faible-1|4|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "rnbqkbnr/pppp2pp/5p2/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR w KQkq - 0 3",
+   "joue": "Dh5+",
+   "meilleur": "d4",
+   "eval": "+1,9 avant, +0,7 après le coup joué",
+   "classe": "mistake",
+   "suite_meilleure": "3. d4 exd4 4. Ce2 Fb4+ 5. c3 dxc3 6. Cbxc3 Cc6",
+   "suite_jouee": "Dh5+ 3... g6 4. Dd1 Cc6 5. Cf3 d6 6. O-O Fh6 7. h3",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "opportunity_missed",
+     "description": "l'adversaire venait de se tromper (occasion signalée par le coach)"
+    }
+   ],
+   "choix_du_coach": -1,
+   "texte_du_coach": "Il y avait mieux dans cette position : cherche un coup plus actif.\nAprès ton coup, attends-toi à : 3... g6 4. Dd1 Cc6"
+  },
+  {
+   "id": "fort-contre-moyen-6|141|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "8/8/8/2k5/8/p5P1/3R2K1/8 b - - 5 71",
+   "joue": "Rb4",
+   "meilleur": "Rc4",
+   "eval": "-11,4 avant, mat en 17 contre toi après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "71... Rc4 72. Rf3 Rb3 73. Td1 Rb2 74. g4 a2 75. g5",
+   "suite_jouee": "Rb4 72. Td1 Rc3 73. g4 Rc2 74. Th1 Rc3 75. Rf3 Rd4",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "mate_allowed",
+     "description": "le coup permet un mat en 17 (premier coup adverse : Td1)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Attention : après ton coup, ton roi est en grand danger. L'adversaire peut forcer le mat.\nMeilleure suite : 71... Rc4 72. Rf3 Rb3\nAprès ton coup, attends-toi à : 72. Td1 Rc3 73. g4"
+  },
+  {
+   "id": "reel-800-plus-faible-1|10|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "rnbq1b1r/pppp1Qpp/3k1p1n/4p3/2BPP3/8/PPP2PPP/RNB1K1NR w KQ - 1 6",
+   "joue": "Dd5+",
+   "meilleur": "dxe5+",
+   "eval": "mat en 3 pour toi avant, +7,0 après le coup joué",
+   "classe": "mistake",
+   "suite_meilleure": "6. dxe5+ Rc5 7. Dd5+ Rb4 8. Db5#",
+   "suite_jouee": "Dd5+ 6... Re7 7. Fxh6 De8 8. Fe3 c6 9. Da5 exd4 10. Dc5+",
+   "menace_signalee": "Il menace Cxf7 : il prendrait ta dame en f7.",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "mate_missed",
+     "description": "le joueur avait un mat en 3 (dxe5+)"
+    },
+    {
+     "k": 1,
+     "type": "opportunity_missed",
+     "description": "l'adversaire venait de se tromper (occasion signalée par le coach)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Tu avais une attaque gagnante contre le roi adverse. Cherche le bon coup ! L'adversaire t'avait laissé une occasion : avec un peu d'entraînement, tu la verras la prochaine fois !\nAprès ton coup, attends-toi à : 6... Re7 7. Fxh6 De8 8. Fe3 c6 9. Da5 exd4"
+  },
+  {
+   "id": "faible-contre-moyen-4|17|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "r3kbnr/pp1b1p1p/2n1p1p1/2pp4/2P1P3/2N4R/PP1P1PP1/R1BQKBN1 b Qkq - 5 9",
+   "joue": "Cf6",
+   "meilleur": "dxe4",
+   "eval": "-6,4 avant, -7,2 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "9... dxe4 10. d3 O-O-O 11. Fg5 f6 12. Fd2 e5 13. Cd5",
+   "suite_jouee": "Cf6 10. exd5 Cd4 11. d3 Fg7 12. Fg5 O-O 13. d6 e5",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "missed_capture",
+     "description": "le joueur pouvait prendre le pion adverse en e4 avec dxe4"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Coup jouable. Il y avait un peu mieux, mais l'écart est faible."
+  },
+  {
+   "id": "faible-contre-moyen-3|152|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "8/3N3k/8/K5P1/2B1P3/6P1/8/8 w - - 17 77",
+   "joue": "Fg8+",
+   "meilleur": "e5",
+   "eval": "mat en 9 pour toi avant, +15,7 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "77. e5 Rg6 78. e6 Rxg5 79. e7 Rg4 80. e8=D Rh3",
+   "suite_jouee": "Fg8+ 77... Rxg8 78. e5 Rf7 79. Cc5 Rg6 80. e6 Rg7 81. Rb6",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "piece_lost",
+     "description": "le joueur perd son fou (Rxg8, demi-coup 1 de la suite jouée) ; cause : hanging_moved"
+    },
+    {
+     "k": 1,
+     "type": "missed_gain",
+     "description": "e5 gagnait du matériel"
+    }
+   ],
+   "choix_du_coach": 1,
+   "texte_du_coach": "Tu pouvais gagner du matériel dans cette position. En plus, ton coup te coûte ton fou (Rxg8).\nAprès ton coup, attends-toi à : 77... Rxg8 78. e5 Rf7"
+  },
+  {
+   "id": "moyen-contre-moyen-2|57|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "8/4n1kp/5pp1/8/p2b1PP1/1P6/P6P/1K1R4 b - - 2 29",
+   "joue": "axb3",
+   "meilleur": "Fc3",
+   "eval": "-1,9 avant, -3,0 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "29... Fc3 30. bxa4 Rf7 31. Rc2 Fa5 32. Td6 h5 33. gxh5",
+   "suite_jouee": "axb3 30. Txd4 bxa2+ 31. Rxa2 h6 32. Rb3 g5 33. f5 Cg8",
+   "menace_signalee": "Il menace Txd4 : il prendrait ton fou en d4.",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "threat_ignored",
+     "description": "la menace adverse Txd4 existait avant le coup et le coach l'avait signalée"
+    },
+    {
+     "k": 1,
+     "type": "piece_lost",
+     "description": "le joueur perd son fou (Txd4, demi-coup 1 de la suite jouée) ; cause : left_hanging"
+    }
+   ],
+   "choix_du_coach": 1,
+   "texte_du_coach": "Coup jouable, mais il y avait nettement mieux : regarde le détail."
+  },
+  {
+   "id": "moyen-contre-moyen-2|21|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "r2qk1nr/1bp2pbp/1p1p2p1/pNnB4/3NPB2/5Q2/PPP2PPP/R3K2R b KQkq - 0 11",
+   "joue": "Fxd4",
+   "meilleur": "Fxd5",
+   "eval": "-1,1 avant, -3,7 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "11... Fxd5 12. exd5 Ce7 13. O-O-O O-O 14. The1 Dd7 15. Rb1",
+   "suite_jouee": "Fxd4 12. Fxb7 Cxb7 13. Cxd4 g5 14. Fd2 h5 15. O-O-O Df6",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "position_worse",
+     "description": "pas de perte de matériel mais la position se dégrade (activity)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Après ce coup, tes pièces ont moins de place pour bouger.\nAprès ton coup, attends-toi à : 12. Fxb7 Cxb7 13. Cxd4"
+  },
+  {
+   "id": "fort-contre-moyen-1|8|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "r1bqkbnr/ppp2ppp/2n5/4p3/2p5/PP1P4/4PPPP/RNBQKBNR w KQkq - 0 5",
+   "joue": "e3",
+   "meilleur": "bxc4",
+   "eval": "-0,6 avant, -1,6 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "5. bxc4 Fc5 6. e3 Ff5 7. Cf3 Cf6 8. Fe2 e4",
+   "suite_jouee": "e3 5... cxd3 6. Fxd3 Dd5 7. e4 Dd6 8. Ta2 Fe6 9. Cf3",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "recapture_missed",
+     "description": "le joueur pouvait reprendre le pion en c4 (bxc4)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Coup jouable, mais il y avait nettement mieux : regarde le détail."
+  },
+  {
+   "id": "moyen-contre-faible-2|31|debutant",
+   "niveau": "débutant (environ 800 Elo, souvent un enfant)",
+   "fen": "r1b2knr/1pqnpp2/3p1bp1/p2P2Np/B1P1P3/4B2P/PP1Q1PP1/1RR3K1 b - - 4 16",
+   "joue": "h4",
+   "meilleur": "Cc5",
+   "eval": "+2,3 avant, +1,3 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "16... Cc5 17. Fc2 e5 18. f4 exf4 19. Fxf4 Rg7 20. Cf3",
+   "suite_jouee": "h4 17. Fxd7 Fxg5 18. Fxg5 Fxd7 19. f3 Th5 20. Ff4 Dc8",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "opportunity_missed",
+     "description": "l'adversaire venait de se tromper (occasion signalée par le coach)"
+    }
+   ],
+   "choix_du_coach": -1,
+   "texte_du_coach": "Coup jouable, mais il y avait nettement mieux : regarde le détail."
+  },
+  {
+   "id": "reel-400-plus-faible-2|90|debutant",
+   "niveau": "débutant (environ 800 Elo, souvent un enfant)",
+   "fen": "8/3q4/1K2np2/2B1k1pR/1P5p/P2B4/2P5/8 w - - 2 46",
+   "joue": "b5",
+   "meilleur": "Th7",
+   "eval": "-3,9 avant, mat en 2 contre toi après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "46. Th7 Dd8+ 47. Rb7 Dd5+ 48. Rb6 h3 49. Fb5 Da8",
+   "suite_jouee": "b5 46... Dc7+ 47. Ra6 Cxc5#",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "mate_allowed",
+     "description": "le coup permet un mat en 2 (premier coup adverse : Dc7+)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Attention : après ton coup, ton roi est en grand danger. L'adversaire peut forcer le mat. Le bon réflexe : avant de jouer, regarde tous les échecs que l'adversaire peut faire.\nAprès ton coup, attends-toi à : touche ici pour voir les coups sur l'échiquier."
+  },
+  {
+   "id": "reel-400-egal-1|47|debutant",
+   "niveau": "débutant (environ 800 Elo, souvent un enfant)",
+   "fen": "r1b5/ppp3Q1/3k4/4p1P1/3nP3/2NK4/PP1P3P/q7 b - - 0 24",
+   "joue": "Dxb2",
+   "meilleur": "Df1+",
+   "eval": "mat en 4 pour toi avant, +6,9 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "24... Df1+ 25. Ce2 Df3+ 26. Rc4 b5+ 27. Rb4 a5#",
+   "suite_jouee": "Dxb2 25. Dg8 Ce6 26. Re3 Db4 27. Ce2 Dc5+ 28. Rf3 Dc4",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "mate_missed",
+     "description": "le joueur avait un mat en 4 (Df1+)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Tu avais une attaque gagnante contre le roi adverse. La flèche verte te montre le bon coup. Le bon réflexe : regarde toujours tes échecs, l'un d'eux peut faire mat.\nAprès ton coup, attends-toi à : touche ici pour voir les coups sur l'échiquier."
+  },
+  {
+   "id": "reel-800-egal-1|7|debutant",
+   "niveau": "débutant (environ 800 Elo, souvent un enfant)",
+   "fen": "rnbqkb1r/ppp2ppp/5B2/3pp3/4P3/3P4/PPP2PPP/RN1QKBNR b KQkq - 0 4",
+   "joue": "Dxf6",
+   "meilleur": "gxf6",
+   "eval": "+0,9 avant, +0,3 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "4... gxf6 5. Cd2 Cc6 6. g3 Fe6 7. Fg2 dxe4 8. dxe4",
+   "suite_jouee": "Dxf6 5. exd5 c6 6. c4 cxd5 7. cxd5 Fb4+ 8. Cc3 O-O",
+   "menace_signalee": "Il menace Fxd8 : il prendrait ta dame en d8.",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "piece_lost",
+     "description": "le joueur perd son pion (exd5, demi-coup 1 de la suite jouée) ; cause : exposed"
+    },
+    {
+     "k": 1,
+     "type": "missed_capture",
+     "description": "le joueur pouvait prendre le fou adverse en f6 (non défendu) avec gxf6"
+    }
+   ],
+   "choix_du_coach": 1,
+   "texte_du_coach": "Coup jouable, mais il y avait nettement mieux : regarde le détail."
+  },
+  {
+   "id": "moyen-contre-faible-4|57|debutant",
+   "niveau": "débutant (environ 800 Elo, souvent un enfant)",
+   "fen": "r2q3r/5pk1/3pp1p1/p2n3p/P1B1P3/1P4P1/5P1P/2R3K1 b - - 0 29",
+   "joue": "Ce7",
+   "meilleur": "Cf6",
+   "eval": "+20,5 avant, +19,2 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "29... Cf6 30. Fe2 Db6 31. Tc4 Dxb3 32. Tc7 Dxa4 33. h3",
+   "suite_jouee": "Ce7 30. Fb5 Db6 31. Tc4 Thc8 32. h4 Tab8 33. Rh1 Txc4",
+   "menace_signalee": "Il menace exd5 : il prendrait ton cavalier en d5.",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "missed_gain",
+     "description": "Cf6 gagnait du matériel (un pion)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Coup jouable. Il y avait un peu mieux, mais l'écart est faible."
+  },
+  {
+   "id": "faible-contre-faible-2|37|debutant",
+   "niveau": "débutant (environ 800 Elo, souvent un enfant)",
+   "fen": "1R4nr/2pqk2p/p7/8/2Q5/2p3P1/P3PP1P/2b3K1 b - - 0 19",
+   "joue": "h5",
+   "meilleur": "Cf6",
+   "eval": "+7,0 avant, 0,0 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "19... Cf6 20. Tb1 Fd2 21. e4 Dd6 22. Tb7 Tc8 23. Rf1",
+   "suite_jouee": "h5 20. Dxc3 Th7 21. Dxc1 Cf6 22. Tb3 Dd6 23. Td3 Db6",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "piece_lost",
+     "description": "le joueur perd son fou (Dxc1, demi-coup 3 de la suite jouée) ; cause : fork, coup clé Dxc3"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Après ton coup, l'adversaire peut attaquer deux pièces à la fois (flèche rouge) : c'est une fourchette. Le bon réflexe : avant de jouer, regarde si l'adversaire peut attaquer deux pièces à la fois.\nAprès ton coup, attends-toi à : touche ici pour voir les coups sur l'échiquier."
+  },
+  {
+   "id": "faible-contre-faible-4|67|debutant",
+   "niveau": "débutant (environ 800 Elo, souvent un enfant)",
+   "fen": "r7/1r6/3k3p/3p1pp1/pPnP3P/2P3P1/3BR3/1NNK1B2 b - b3 0 34",
+   "joue": "a3",
+   "meilleur": "axb3",
+   "eval": "-2,7 avant, -6,5 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "34... axb3 35. hxg5 hxg5 36. Fxg5 Ta1 37. Ff4+ Rc6 38. Te6+",
+   "suite_jouee": "a3 35. hxg5 Rc6 36. Cxa3 Txa3 37. gxh6 Tba7 38. Re1 Cxd2",
+   "menace_signalee": "Il menace hxg5 : il prendrait ton pion en g5.",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "threat_ignored",
+     "description": "la menace adverse hxg5 existait avant le coup et le coach l'avait signalée"
+    },
+    {
+     "k": 1,
+     "type": "opportunity_missed",
+     "description": "l'adversaire venait de se tromper (occasion signalée par le coach)"
+    },
+    {
+     "k": 2,
+     "type": "position_worse",
+     "description": "pas de perte de matériel mais la position se dégrade (passed)"
+    }
+   ],
+   "choix_du_coach": 2,
+   "texte_du_coach": "Après ce coup, un pion adverse peut filer vers la dame. Cherche le bon coup !\nAprès ton coup, attends-toi à : touche ici pour voir les coups sur l'échiquier."
+  },
+  {
+   "id": "faible-contre-faible-3|58|debutant",
+   "niveau": "débutant (environ 800 Elo, souvent un enfant)",
+   "fen": "6k1/p3p1bp/1n4p1/2N5/3P4/4n2P/5rP1/6K1 w - - 0 30",
+   "joue": "Ce6",
+   "meilleur": "Rxf2",
+   "eval": "-9,3 avant, -16,4 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "30. Rxf2 Cf5 31. Re2 Cxd4+ 32. Rd3 a5 33. Re3 a4",
+   "suite_jouee": "Ce6 30... Txg2+ 31. Rh1 Ff6 32. Cd8 Tc2 33. Rg1 Fxd4 34. h4",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "piece_lost",
+     "description": "le joueur perd son pion (Txg2+, demi-coup 1 de la suite jouée) ; cause : defended_lost"
+    },
+    {
+     "k": 1,
+     "type": "recapture_missed",
+     "description": "le joueur pouvait reprendre le tour en f2 (Rxf2)"
+    }
+   ],
+   "choix_du_coach": 1,
+   "texte_du_coach": "Coup jouable. Il y avait un peu mieux, mais l'écart est faible."
+  },
+  {
+   "id": "moyen-contre-faible-3|10|debutant",
+   "niveau": "débutant (environ 800 Elo, souvent un enfant)",
+   "fen": "rn1qkb1r/ppp2ppp/4b3/3Np3/8/P7/1P1PPPPP/R1BQKBNR w KQkq - 1 6",
+   "joue": "Cb4",
+   "meilleur": "Cc3",
+   "eval": "+5,0 avant, +3,5 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "6. Cc3 Cc6 7. e3 Df6 8. Fd3 O-O-O 9. Fe4 Fe7",
+   "suite_jouee": "Cb4 6... Cd7 7. d4 exd4 8. Cd3 c5 9. Cf4 Ff5 10. h4",
+   "menace_signalee": "Il menace Dxd5 : il prendrait ton cavalier en d5.",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "opportunity_missed",
+     "description": "l'adversaire venait de se tromper (occasion signalée par le coach)"
+    }
+   ],
+   "choix_du_coach": -1,
+   "texte_du_coach": "Coup jouable, mais il y avait nettement mieux : regarde le détail."
+  },
+  {
+   "id": "reel-1700-plus-faible-3|26|fort",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "r2qk2r/p4ppp/2pp1b2/4n3/4P1b1/1QN1B1P1/PPP2P1P/R3KB1R w KQkq - 2 14",
+   "joue": "Fe2",
+   "meilleur": "f4",
+   "eval": "+0,5 avant, -0,6 après le coup joué",
+   "classe": "mistake",
+   "suite_meilleure": "14. f4 Cd7 15. Fg2 Tb8 16. Da3 O-O 17. O-O Cb6",
+   "suite_jouee": "Fe2 14... Cf3+ 15. Rd1 O-O 16. Rc1 Ce5 17. f4 Tb8 18. Da4",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "threat_ignored",
+     "description": "la menace adverse Cf3+ existait avant le coup"
+    }
+   ],
+   "choix_du_coach": -1,
+   "texte_du_coach": "Il y avait mieux dans cette position : cherche un coup plus actif.\nAprès ton coup, attends-toi à : 14... Cf3+ 15. Rd1 O-O 16. Rc1"
+  },
+  {
+   "id": "reel-1700-egal-3|35|fort",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "r1b2k2/pp4p1/1bn1p2p/3pN1q1/1P1P4/P1NBP3/2Q3PP/5RK1 b - - 1 18",
+   "joue": "Rg8",
+   "meilleur": "Re7",
+   "eval": "-6,7 avant, mat en 2 contre toi après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "18... Re7 19. Cg6+ Rd8 20. Tf8+ Rc7 21. Rf2 Rb8 22. h4",
+   "suite_jouee": "Rg8 19. Fh7+ Rh8 20. Tf8#",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "mate_allowed",
+     "description": "le coup permet un mat en 2 (premier coup adverse : Fh7+)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Ton coup permet un mat en 2, qui commence par Fh7+.\nAprès ton coup, attends-toi à : 19. Fh7+ Rh8 20. Tf8#"
+  },
+  {
+   "id": "reel-1700-plus-faible-1|24|club",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "r1b1kbQ1/pppp3p/6p1/8/4q3/8/PPPPB1PP/RNB1KR2 w Q - 1 13",
+   "joue": "Df7+",
+   "meilleur": "Dxf8#",
+   "eval": "mat en 1 pour toi avant, +17,5 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "13. Dxf8#",
+   "suite_jouee": "Df7+ 13... Rd8 14. Dxf8+ De8 15. d4 Dxf8 16. Txf8+ Re7 17. Tf1",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "mate_missed",
+     "description": "le joueur avait un mat en 1 (Dxf8#)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Tu avais un mat en 1 en commençant par Dxf8#.\nMeilleure suite : 13. Dxf8#\nAprès ton coup, attends-toi à : 13... Rd8 14. Dxf8+ De8"
+  },
+  {
+   "id": "fort-contre-maitre-3|14|maitre",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "r2qkbnr/1p3ppp/p3b3/2ppn3/8/1QP1P2P/PP2BPP1/RNB1K1NR w KQkq - 0 8",
+   "joue": "Da4+",
+   "meilleur": "Dxb7",
+   "eval": "-0,2 avant, -1,4 après le coup joué",
+   "classe": "mistake",
+   "suite_meilleure": "8. Dxb7 Fd6 9. Cf3 Ce7 10. Cbd2 O-O 11. O-O Cxf3+",
+   "suite_jouee": "Da4+ 8... Fd7 9. Db3 c4 10. Dd1 Dg5 11. Rf1 Df5 12. Cd2",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "missed_capture",
+     "description": "le joueur pouvait prendre le pion adverse en b7 (non défendu) avec Dxb7"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Une pièce adverse n'était pas défendue : tu pouvais la prendre.\nAprès ton coup, attends-toi à : 8... Fd7 9. Db3 c4 10. Dd1 Dg5"
+  },
+  {
+   "id": "reel-2000-egal-1|57|maitre",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "r5k1/6b1/p2p2P1/2pPp3/PpP2N2/8/1P1n4/2K3RR b - - 0 29",
+   "joue": "Cf3",
+   "meilleur": "Cb3+",
+   "eval": "+4,7 avant, -2,9 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "29... Cb3+ 30. Rd1 exf4 31. Tg4 Tf8 32. Thh4 f3 33. Tf4",
+   "suite_jouee": "Cf3 30. Ce6 Cxg1 31. Txg1 b3 32. Tf1 Tb8 33. Tf7 Fh6+",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "opportunity_missed",
+     "description": "l'adversaire venait de se tromper (occasion signalée par le coach)"
+    },
+    {
+     "k": 1,
+     "type": "missed_gain",
+     "description": "Cb3+ gagnait du matériel (un tour)"
+    }
+   ],
+   "choix_du_coach": 1,
+   "texte_du_coach": "Tu pouvais gagner du matériel dans cette position. L'adversaire venait de se tromper : c'était le moment d'en profiter.\nAprès ton coup, attends-toi à : 30. Ce6 Cxg1 31. Txg1 b3 32. Tf1"
+  },
+  {
+   "id": "reel-2300-plus-faible-1|83|maitre",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "6k1/6pp/8/1BN5/4bPP1/2p3K1/1p5P/4r3 b - - 0 42",
+   "joue": "Te3+",
+   "meilleur": "b1=D",
+   "eval": "+17,8 avant, +14,3 après le coup joué",
+   "classe": "mistake",
+   "suite_meilleure": "42... b1=D 43. Fc4+ Rh8 44. Rh4 Te3 45. f5 De1+ 46. Rg5",
+   "suite_jouee": "Te3+ 43. Rf2 c2 44. Fc4+ Rf8 45. Cb3 Txb3 46. Fxb3 c1=D",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "piece_lost",
+     "description": "le joueur perd son tour (Fxb3, demi-coup 7 de la suite jouée) ; cause : line ; il récupère un cavalier"
+    },
+    {
+     "k": 1,
+     "type": "missed_motif",
+     "description": "le meilleur coup b1=D était un motif (promote) qui gagnait du matériel"
+    }
+   ],
+   "choix_du_coach": 1,
+   "texte_du_coach": "Tu pouvais promouvoir ton pion. En plus, ton coup te coûte ta tour (Fxb3).\nAprès ton coup, attends-toi à : 43. Rf2 c2 44. Fc4+ Rf8 45. Cb3 Txb3 46. Fxb3"
+  },
+  {
+   "id": "fort-contre-fort-2|17|fort",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "rn1qk2r/pp1bnpb1/3pp2p/1Bp1P1p1/2P1N3/3P1N2/PP2QPPP/R1B1K2R b KQkq - 2 9",
+   "joue": "g4",
+   "meilleur": "a6",
+   "eval": "-0,2 avant, -0,8 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "9... a6 10. Cxd6+ Rf8 11. Fxd7 Cxd7 12. Fe3 Dc7 13. Ce4",
+   "suite_jouee": "g4 10. Cxd6+ Rf8 11. Cd2 Fxb5 12. cxb5 Cd7 13. Cxb7 Dc7",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "threat_ignored",
+     "description": "la menace adverse Cxd6+ existait avant le coup"
+    },
+    {
+     "k": 1,
+     "type": "piece_lost",
+     "description": "le joueur perd son pion (Cxd6+, demi-coup 1 de la suite jouée) ; cause : left_hanging"
+    }
+   ],
+   "choix_du_coach": 1,
+   "texte_du_coach": "Ton pion en d6 était déjà attaqué, et ton coup ne règle pas le problème : l'adversaire peut jouer Cxd6+. Avant de jouer, demande-toi toujours ce que menace le dernier coup adverse.\nMeilleure suite : 9... a6 10. Cxd6+ Rf8 11. Fxd7 Cxd7\nAprès ton coup, attends-toi à : 10. Cxd6+ Rf8 11. Cd2 Fxb5 12. cxb5"
+  },
+  {
+   "id": "reel-1700-plus-faible-3|40|fort",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "r5k1/p3qppp/2pprb2/8/4PP2/1QN2KPP/PPP5/3R3R w - - 5 21",
+   "joue": "h4",
+   "meilleur": "Rf2",
+   "eval": "0,0 avant, -2,6 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "21. Rf2 Te8 22. The1 g5 23. e5 gxf4 24. exf6 Dxf6",
+   "suite_jouee": "h4 21... Fxc3 22. Dxc3 Txe4 23. Td2 c5 24. Tf1 Te8 25. Rg2",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "position_worse",
+     "description": "pas de perte de matériel mais la position se dégrade"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Tu ne perds pas de matériel au bout du compte, mais ta position se dégrade nettement : il y avait beaucoup mieux. Cherche-le !\nAprès ton coup, attends-toi à : 21... Fxc3 22. Dxc3 Txe4 23. Td2"
+  },
+  {
+   "id": "moyen-contre-fort-5|44|club",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "4r1k1/1bq3pp/p3p3/1pnp1r2/3N1b1P/PP6/1BPp1PP1/3R1RK1 w - - 0 23",
+   "joue": "g3",
+   "meilleur": "Cxf5",
+   "eval": "-17,2 avant, -18,4 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "23. Cxf5 exf5 24. Fd4 Ce4 25. a4 b4 26. g3 Fh6",
+   "suite_jouee": "g3 23... Fxg3 24. Cxf5 exf5 25. Txd2 Fxh4 26. Fd4 Ce6 27. Te1",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "recapture_missed",
+     "description": "le joueur pouvait reprendre le tour en f5 (Cxf5)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Coup jouable. Il y avait un peu mieux, mais l'écart est faible."
+  },
+  {
+   "id": "faible-contre-fort-2|25|club",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "r1b1kb1r/1p3Npp/p7/8/q1pp4/8/1PPPNPPP/R1BQ1RK1 b kq - 0 13",
+   "joue": "d3",
+   "meilleur": "Dxa1",
+   "eval": "-6,5 avant, -10,4 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "13... Dxa1 14. Cxh8 Fg4 15. h3 Fh5 16. g4 O-O-O 17. gxh5",
+   "suite_jouee": "d3 14. Txa4 Rxf7 15. Cf4 Fe7 16. Txc4 Tf8 17. Te1 Ff6",
+   "menace_signalee": "Il menace Txa4 : il prendrait ta dame en a4.",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "threat_ignored",
+     "description": "la menace adverse Txa4 existait avant le coup et le coach l'avait signalée"
+    }
+   ],
+   "choix_du_coach": -1,
+   "texte_du_coach": "Ton coup laisse ta dame en a4 en prise : l'adversaire peut jouer Txa4.\nAprès ton coup, attends-toi à : 14. Txa4 Rxf7 15. Cf4"
+  },
+  {
+   "id": "reel-1100-plus-fort-3|24|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "r1b2rk1/pp1p1ppp/2n5/4B3/8/6P1/PPP1Q2P/R3KBNq w Q - 1 13",
+   "joue": "Cf3",
+   "meilleur": "Fd6",
+   "eval": "-4,0 avant, -5,6 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "13. Fd6 Dxg1 14. O-O-O Db6 15. De4 Dd8 16. Te1 b6",
+   "suite_jouee": "Cf3 13... Cxe5 14. Cxe5 d6 15. Cc4 Dc6 16. O-O-O d5 17. Ce3",
+   "menace_signalee": "Il menace Cxe5 : il prendrait ton fou en e5.",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "threat_ignored",
+     "description": "la menace adverse Cxe5 existait avant le coup et le coach l'avait signalée"
+    }
+   ],
+   "choix_du_coach": -1,
+   "texte_du_coach": "Coup jouable, mais il y avait nettement mieux : regarde le détail."
+  },
+  {
+   "id": "reel-800-plus-fort-1|67|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "7r/5RRP/8/8/2p5/P1N3P1/P1P2Pk1/2K5 b - - 4 34",
+   "joue": "Rf1",
+   "meilleur": "Rg1",
+   "eval": "-22,4 avant, mat en 12 contre toi après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "34... Rg1 35. Tg8 Txh7 36. Txh7 Rxf2 37. Te7 Rf3 38. a4",
+   "suite_jouee": "Rf1 35. Tg8 Txh7 36. Txh7 Rxf2 37. Rd2 Rf3 38. a4 Rf2",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "mate_allowed",
+     "description": "le coup permet un mat en 12 (premier coup adverse : Tg8)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Attention : après ton coup, ton roi est en grand danger. L'adversaire peut forcer le mat.\nMeilleure suite : 34... Rg1 35. Tg8 Txh7 36. Txh7 Rxf2\nAprès ton coup, attends-toi à : 35. Tg8 Txh7 36. Txh7 Rxf2"
+  },
+  {
+   "id": "reel-800-plus-faible-1|28|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "rnb2b1r/p1ppq2p/1p3p1n/1k1B3Q/4PB2/8/PPP2PPP/RN2K1NR w KQ - 8 15",
+   "joue": "Fxa8+",
+   "meilleur": "Fc6+",
+   "eval": "mat en 3 pour toi avant, +17,3 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "15. Fc6+ Rc4 16. Cd2+ Rb4 17. Db5#",
+   "suite_jouee": "Fxa8+ 15... Ra6 16. De2+ b5 17. a4 Db4+ 18. c3 Dc4 19. axb5+",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "mate_missed",
+     "description": "le joueur avait un mat en 3 (Fc6+)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Tu avais une attaque gagnante contre le roi adverse. La flèche verte te montre le bon coup.\nMeilleure suite : 15. Fc6+ Rc4 16. Cd2+ Rb4\nAprès ton coup, attends-toi à : 15... Ra6 16. De2+ b5"
+  },
+  {
+   "id": "moyen-contre-moyen-2|15|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "r1bqk1nr/2p1ppbp/1p1p2p1/pNnP4/3NPB2/8/PPP2PPP/R2QKB1R b KQkq - 3 8",
+   "joue": "e6",
+   "meilleur": "Cxe4",
+   "eval": "+0,1 avant, -1,7 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "8... Cxe4 9. Fc4 Cgf6 10. De2 O-O 11. O-O-O Te8 12. h4",
+   "suite_jouee": "e6 9. e5 Ce7 10. exd6 Cxd5 11. Cxc7+ Rf8 12. Cxd5 exd5",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "piece_lost",
+     "description": "le joueur perd son pion (Cxc7+, demi-coup 5 de la suite jouée) ; cause : line"
+    },
+    {
+     "k": 1,
+     "type": "missed_capture",
+     "description": "le joueur pouvait prendre le pion adverse en e4 (non défendu) avec Cxe4"
+    }
+   ],
+   "choix_du_coach": 1,
+   "texte_du_coach": "Une pièce adverse n'était pas défendue : tu pouvais la prendre. En plus, ton coup te coûte ton pion (Cxc7+).\nAprès ton coup, attends-toi à : 9. e5 Ce7 10. exd6 Cxd5 11. Cxc7+ Rf8 12. Cxd5 exd5"
+  },
+  {
+   "id": "faible-contre-moyen-2|55|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "r1bk3r/p7/np4pp/2pR1p2/2B5/QP2P3/P2B1Kp1/R7 b - - 1 28",
+   "joue": "Re7",
+   "meilleur": "Rc7",
+   "eval": "-10,4 avant, -27,1 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "28... Rc7 29. Db2 Te8 30. Dg7+ Rb8 31. e4 g5 32. Ff4+",
+   "suite_jouee": "Re7 29. Db2 Th7 30. De5+ Fe6 31. Td6 Cc7 32. Txe6+ Cxe6",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "piece_lost",
+     "description": "le joueur perd son fou (Txe6+, demi-coup 7 de la suite jouée) ; cause : line ; il récupère un tour"
+    },
+    {
+     "k": 1,
+     "type": "missed_gain",
+     "description": "Rc7 gagnait du matériel (un fou)"
+    }
+   ],
+   "choix_du_coach": 1,
+   "texte_du_coach": "Coup jouable. Il y avait un peu mieux, mais l'écart est faible."
+  },
+  {
+   "id": "moyen-contre-moyen-2|53|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "1r6/4n1kp/5pp1/4b3/p4PP1/1R6/P1P4P/1K5R b - - 1 27",
+   "joue": "Txb3+",
+   "meilleur": "axb3",
+   "eval": "+5,7 avant, -0,2 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "27... axb3 28. fxe5 bxa2+ 29. Rxa2 f5 30. gxf5 gxf5 31. Td1",
+   "suite_jouee": "Txb3+ 28. axb3 Fxf4 29. bxa4 Cc6 30. Rb2 f5 31. gxf5 gxf5",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "piece_lost",
+     "description": "le joueur perd son tour (axb3, demi-coup 1 de la suite jouée) ; cause : hanging_moved"
+    },
+    {
+     "k": 1,
+     "type": "missed_capture",
+     "description": "le joueur pouvait prendre le tour adverse en b3 avec axb3"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "La pièce que tu viens de jouer n'est pas en sécurité : l'adversaire peut prendre ta tour avec axb3.\nAprès ton coup, attends-toi à : 28. axb3 Fxf4 29. bxa4"
+  },
+  {
+   "id": "reel-800-plus-fort-1|5|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "rnbqkbnr/pppppp2/8/6Bp/3PP3/8/PPP2PPP/RN1QKBNR b KQkq - 0 3",
+   "joue": "f5",
+   "meilleur": "d5",
+   "eval": "-2,6 avant, -5,1 après le coup joué",
+   "classe": "mistake",
+   "suite_meilleure": "3... d5 4. exd5 Dxd5 5. Cf3 Fg4 6. Cbd2 e6 7. Fc4",
+   "suite_jouee": "f5 4. Fe2 Fh6 5. Fxh6 Txh6 6. Cc3 fxe4 7. Cxe4 d5",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "position_worse",
+     "description": "pas de perte de matériel mais la position se dégrade (activity)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Après ce coup, tes pièces ont moins de place pour bouger.\nAprès ton coup, attends-toi à : 4. Fe2 Fh6 5. Fxh6 Txh6"
+  },
+  {
+   "id": "moyen-contre-moyen-6|43|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "r1b4r/8/2p1kB1p/4N1p1/pp2P3/2N4P/PPP2PP1/4RRK1 b - - 0 22",
+   "joue": "Fa6",
+   "meilleur": "Rxf6",
+   "eval": "-5,0 avant, -8,1 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "22... Rxf6 23. f4 bxc3 24. bxc3 a3 25. Cxc6 Fe6 26. Cb4",
+   "suite_jouee": "Fa6 23. Cxc6 bxc3 24. Fxh8 Txh8 25. bxc3 Fxf1 26. Cd4+ Re5",
+   "menace_signalee": "Il menace Fxh8 : il prendrait ta tour en h8.",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "recapture_missed",
+     "description": "le joueur pouvait reprendre le fou en f6 (Rxf6)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Coup jouable, mais il y avait nettement mieux : regarde le détail."
+  },
+  {
+   "id": "moyen-contre-faible-6|113|debutant",
+   "niveau": "débutant (environ 800 Elo, souvent un enfant)",
+   "fen": "4r3/3QP3/k5p1/P6p/1P3p1P/8/5PK1/8 b - - 0 57",
+   "joue": "f3+",
+   "meilleur": "Txe7",
+   "eval": "-19,9 avant, mat en 11 contre toi après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "57... Txe7 58. Dxe7 Rb5 59. Dc5+ Ra4 60. a6 g5 61. hxg5",
+   "suite_jouee": "f3+ 58. Rxf3 Txe7 59. Dxe7 Rb5 60. Dc5+ Ra4 61. a6 g5",
+   "menace_signalee": "Il menace Dxe8 : il prendrait ta tour en e8.",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "mate_allowed",
+     "description": "le coup permet un mat en 11 (premier coup adverse : Rxf3)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Attention à ton roi : l'adversaire peut toujours forcer le mat. Regarde ses échecs avant chaque coup.\nAprès ton coup, attends-toi à : touche ici pour voir les coups sur l'échiquier."
+  },
+  {
+   "id": "reel-400-egal-1|89|debutant",
+   "niveau": "débutant (environ 800 Elo, souvent un enfant)",
+   "fen": "8/p1p3q1/P3K3/2k1p3/3rP3/3P4/8/1q6 b - - 1 45",
+   "joue": "Df1",
+   "meilleur": "Td6+",
+   "eval": "mat en 2 pour toi avant, 0,0 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "45... Td6+ 46. Rf5 Df1#",
+   "suite_jouee": null,
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "mate_missed",
+     "description": "le joueur avait un mat en 2 (Td6+)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Tu avais une attaque gagnante contre le roi adverse. Cherche le bon coup ! Le bon réflexe : regarde toujours tes échecs, l'un d'eux peut faire mat."
+  },
+  {
+   "id": "reel-800-plus-faible-2|8|debutant",
+   "niveau": "débutant (environ 800 Elo, souvent un enfant)",
+   "fen": "rnbqkbnr/pp4pp/2p2p2/3pp3/2PP4/1P2P3/P4PPP/RNBQKBNR w KQkq - 0 5",
+   "joue": "c5",
+   "meilleur": "dxe5",
+   "eval": "+0,8 avant, -0,3 après le coup joué",
+   "classe": "mistake",
+   "suite_meilleure": "5. dxe5 Ff5 6. Cf3 fxe5 7. Cxe5 Cf6 8. Cf3 Ca6",
+   "suite_jouee": "c5 5... Fe7 6. Cc3 Ch6 7. b4 O-O 8. Fd3 e4 9. Fc2",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "missed_capture",
+     "description": "le joueur pouvait prendre le pion adverse en e5 avec dxe5"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Tu pouvais prendre le pion adverse et gagner du matériel. Cherche le bon coup ! Le bon réflexe : à chaque coup, regarde si une pièce adverse est sans protection.\nAprès ton coup, attends-toi à : touche ici pour voir les coups sur l'échiquier."
+  },
+  {
+   "id": "faible-contre-faible-2|29|debutant",
+   "niveau": "débutant (environ 800 Elo, souvent un enfant)",
+   "fen": "1r1qk1nr/2pp1p1p/p7/3B4/6Q1/2p3P1/Pb2PP1P/1RBR2K1 b k - 1 15",
+   "joue": "Fxc1",
+   "meilleur": "Cf6",
+   "eval": "-3,2 avant, -11,6 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "15... Cf6 16. Dg7 Tf8 17. Td3 Cxd5 18. Txd5 d6 19. Fxb2",
+   "suite_jouee": "Fxc1 16. Dg7 Re7 17. Dxf7+ Rd6 18. Tbxc1 Cf6 19. Txc3 Re5",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "piece_lost",
+     "description": "le joueur perd son fou (Tbxc1, demi-coup 5 de la suite jouée) ; cause : line"
+    },
+    {
+     "k": 1,
+     "type": "missed_gain",
+     "description": "Cf6 gagnait du matériel (un fou)"
+    }
+   ],
+   "choix_du_coach": 1,
+   "texte_du_coach": "Tu pouvais gagner du matériel. Cherche le bon coup ! Le bon réflexe : à chaque coup, regarde si une pièce adverse est sans protection.\nAprès ton coup, attends-toi à : touche ici pour voir les coups sur l'échiquier."
+  },
+  {
+   "id": "reel-400-plus-faible-2|46|debutant",
+   "niveau": "débutant (environ 800 Elo, souvent un enfant)",
+   "fen": "5rk1/6pp/BB1p1p2/4p3/1P1PPnq1/PRQ2N2/2P2KPP/8 w - - 1 24",
+   "joue": "h3",
+   "meilleur": "dxe5",
+   "eval": "+8,8 avant, +7,2 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "24. dxe5 fxe5 25. Re1 Dxg2 26. Rd1 h6 27. Dc4+ Rh7",
+   "suite_jouee": "h3 24... Dxg2+ 25. Re1 f5 26. Rd1 fxe4 27. Ce1 Dg6 28. Dc6",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "piece_lost",
+     "description": "le joueur perd son pion (Dxg2+, demi-coup 1 de la suite jouée) ; cause : defended_lost"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Coup jouable. Il y avait un peu mieux, mais l'écart est faible."
+  },
+  {
+   "id": "reel-400-plus-faible-1|3|debutant",
+   "niveau": "débutant (environ 800 Elo, souvent un enfant)",
+   "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 2",
+   "joue": "f5",
+   "meilleur": "Cf6",
+   "eval": "-0,1 avant, -2,1 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "2... Cf6 3. Cf3 Cc6 4. Fb5 Fb4 5. O-O O-O 6. Fxc6",
+   "suite_jouee": "f5 3. exf5 De7 4. Fc4 Cf6 5. Cf3 d6 6. O-O Fxf5",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "position_worse",
+     "description": "pas de perte de matériel mais la position se dégrade"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Il y avait un coup plus solide. Cherche le bon coup !\nAprès ton coup, attends-toi à : touche ici pour voir les coups sur l'échiquier."
+  },
+  {
+   "id": "faible-contre-faible-4|69|debutant",
+   "niveau": "débutant (environ 800 Elo, souvent un enfant)",
+   "fen": "r7/1r6/3k3p/3p1pp1/1PnP3P/N1P3P1/3BR3/2NK1B2 b - - 0 35",
+   "joue": "Rc7",
+   "meilleur": "Txa3",
+   "eval": "-5,0 avant, -9,9 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "35... Txa3 36. Th2 Cxd2 37. Rxd2 Tb8 38. Fd3 Tc8 39. Ce2",
+   "suite_jouee": "Rc7 36. Cxc4 dxc4 37. Te7+ Rb8 38. Txb7+ Rxb7 39. Fg2+ Rb8",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "piece_lost",
+     "description": "le joueur perd son pion (hxg5, demi-coup 9 de la suite jouée) ; cause : line"
+    },
+    {
+     "k": 1,
+     "type": "recapture_missed",
+     "description": "le joueur pouvait reprendre le cavalier en a3 (Txa3)"
+    }
+   ],
+   "choix_du_coach": 1,
+   "texte_du_coach": "L'adversaire venait de prendre : tu pouvais reprendre le cavalier. Cherche le bon coup ! Le bon réflexe : quand l'adversaire prend, regarde d'abord si tu peux reprendre.\nAprès ton coup, attends-toi à : touche ici pour voir les coups sur l'échiquier."
+  },
+  {
+   "id": "reel-1400-egal-1|30|club",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "r4rk1/1p2q1pp/p1np4/3ppPpn/3P4/P3P1PB/1PP1N2P/R2Q1RK1 w - - 0 16",
+   "joue": "g4",
+   "meilleur": "dxe5",
+   "eval": "+0,2 avant, -0,5 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "16. dxe5 Dxe5 17. Cc3 Cf6 18. Dd3 Ce7 19. Tad1 Tac8",
+   "suite_jouee": "g4 16... Cf6 17. Dd2 Df7 18. Cg3 h6 19. Dd1 b5 20. Tf2",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "opportunity_missed",
+     "description": "l'adversaire venait de se tromper (occasion signalée par le coach)"
+    }
+   ],
+   "choix_du_coach": -1,
+   "texte_du_coach": "Coup jouable, mais il y avait nettement mieux : regarde le détail."
+  },
+  {
+   "id": "moyen-contre-fort-4|73|club",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "6R1/1p5n/2p4k/2P1r3/1pB5/P3P3/8/2K3R1 b - - 1 37",
+   "joue": "b5",
+   "meilleur": "Tg5",
+   "eval": "-7,2 avant, mat en 3 contre toi après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "37... Tg5 38. Th1+ Th5 39. Txh5+ Rxh5 40. Th8 bxa3 41. Txh7+",
+   "suite_jouee": "b5 38. T8g6+ Rh5 39. Fe2+ Rh4 40. Th1#",
+   "menace_signalee": "Il menace T8g6+, avec un mat en 3 coups !",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "mate_allowed",
+     "description": "le coup permet un mat en 3 (premier coup adverse : T8g6+)"
+    },
+    {
+     "k": 1,
+     "type": "threat_ignored",
+     "description": "la menace adverse T8g6+ existait avant le coup et le coach l'avait signalée"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Ton coup permet un mat en 3, qui commence par T8g6+. C'était la menace que je t'avais signalée.\nAprès ton coup, attends-toi à : 38. T8g6+ Rh5 39. Fe2+ Rh4"
+  },
+  {
+   "id": "expert-contre-fort-5|126|fort",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "8/8/7B/1p3B2/1P5p/6b1/R7/5K1k w - - 2 64",
+   "joue": "Th2+",
+   "meilleur": "Fe4#",
+   "eval": "mat en 1 pour toi avant, +6,9 après le coup joué",
+   "classe": "mistake",
+   "suite_meilleure": "64. Fe4#",
+   "suite_jouee": "Th2+ 64... Rxh2 65. Fe3 Fe1 66. Rxe1 Rg2 67. Re2 Rg3 68. Fc5",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "mate_missed",
+     "description": "le joueur avait un mat en 1 (Fe4#)"
+    },
+    {
+     "k": 1,
+     "type": "piece_lost",
+     "description": "le joueur perd son tour (Rxh2, demi-coup 1 de la suite jouée) ; cause : hanging_moved ; il récupère un fou"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Tu avais un mat en 1. Reprends ton coup et cherche-le !\nAprès ton coup, attends-toi à : 64... Rxh2 65. Fe3 Fe1 66. Rxe1"
+  },
+  {
+   "id": "moyen-contre-fort-4|27|club",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "r1b1rnk1/pp2bpp1/2pp1n1p/q3p1P1/2PP4/PPN1PN1P/1BQ1BP2/2KR3R b - - 0 14",
+   "joue": "C6h7",
+   "meilleur": "hxg5",
+   "eval": "-1,2 avant, -4,4 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "14... hxg5 15. b4 Dc7 16. Cxg5 a5 17. b5 Fd7 18. h4",
+   "suite_jouee": "C6h7 15. gxh6 g6 16. Thg1 exd4 17. Cxd4 Fxh3 18. Rb1 Ff6",
+   "menace_signalee": "Il menace gxf6 : il prendrait ton cavalier en f6.",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "missed_capture",
+     "description": "le joueur pouvait prendre le pion adverse en g5 avec hxg5"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Tu pouvais gagner du matériel dans cette position.\nAprès ton coup, attends-toi à : 15. gxh6 g6 16. Thg1 exd4 17. Cxd4 Fxh3"
+  },
+  {
+   "id": "reel-2300-plus-fort-1|32|maitre",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "r1b2rk1/pp3ppp/4pn2/2np4/q2N1B2/P1PBPP2/2P3PP/R3QRK1 w - - 1 17",
+   "joue": "Fd6",
+   "meilleur": "Fb5",
+   "eval": "+2,0 avant, +0,4 après le coup joué",
+   "classe": "mistake",
+   "suite_meilleure": "17. Fb5 Da5 18. Fd6 Db6 19. Fxf8 Rxf8 20. Fe2 e5",
+   "suite_jouee": "Fd6 17... Cxd3 18. cxd3 Te8 19. Dg3 e5 20. Fxe5 Ch5 21. Dg5",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "missed_gain",
+     "description": "Fb5 gagnait du matériel (un tour)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Tu pouvais gagner du matériel dans cette position.\nAprès ton coup, attends-toi à : 17... Cxd3 18. cxd3 Te8 19. Dg3 e5 20. Fxe5"
+  },
+  {
+   "id": "moyen-contre-fort-6|57|club",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "5rk1/1p3pp1/3NpP1p/8/3P4/1R2B2P/1p3PPK/r7 b - - 3 29",
+   "joue": "gxf6",
+   "meilleur": "b1=D",
+   "eval": "+5,9 avant, -3,6 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "29... b1=D 30. Txb1 Txb1 31. Ce4 g6 32. h4 b5 33. h5",
+   "suite_jouee": "gxf6 30. Txb2 Rg7 31. Txb7 h5 32. Ce4 Taa8 33. Cg3 h4",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "piece_lost",
+     "description": "le joueur perd son pion (Txb2, demi-coup 1 de la suite jouée) ; cause : left_hanging"
+    },
+    {
+     "k": 1,
+     "type": "missed_motif",
+     "description": "le meilleur coup b1=D était un motif (promote) qui gagnait du matériel"
+    }
+   ],
+   "choix_du_coach": 1,
+   "texte_du_coach": "Tu pouvais promouvoir ton pion. En plus, ton coup te coûte ton pion (Txb2).\nAprès ton coup, attends-toi à : 30. Txb2 Rg7 31. Txb7"
+  },
+  {
+   "id": "club-contre-club-5|94|club",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "8/4r3/4N1p1/3p3k/5P2/p2K2P1/P1R5/8 w - - 10 48",
+   "joue": "f5",
+   "meilleur": "Cc7",
+   "eval": "+6,5 avant, +5,0 après le coup joué",
+   "classe": "mistake",
+   "suite_meilleure": "48. Cc7 d4 49. Cd5 Tb7 50. Rxd4 Tb2 51. Ce3 Tb4+",
+   "suite_jouee": "f5 48... gxf5 49. Cd4 Rg4 50. Tc3 Te4 51. Tb3 Rxg3 52. Cxf5+",
+   "menace_signalee": "Il menace Txe6 : il prendrait ton cavalier en e6.",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "piece_lost",
+     "description": "le joueur perd son pion (gxf5, demi-coup 1 de la suite jouée) ; cause : hanging_moved"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Le pion que tu viens de jouer n'est pas défendu : l'adversaire peut le prendre avec gxf5.\nAprès ton coup, attends-toi à : 48... gxf5 49. Cd4 Rg4"
+  },
+  {
+   "id": "club-contre-club-5|102|club",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "8/8/8/3p1p2/3N2k1/p5P1/P2KR3/1r6 w - - 6 52",
+   "joue": "Tf2",
+   "meilleur": "Rc3",
+   "eval": "+4,7 avant, +2,7 après le coup joué",
+   "classe": "mistake",
+   "suite_meilleure": "52. Rc3 Tc1+ 53. Tc2 Tf1 54. Ce2 Rf3 55. Rd2 Rg2",
+   "suite_jouee": "Tf2 52... Rxg3 53. Tf3+ Rg2 54. Txa3 f4 55. Cf3 Tb2+ 56. Rc3",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "position_worse",
+     "description": "pas de perte de matériel mais la position se dégrade (passed)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Ta position se dégrade : dans la suite, l'adversaire obtient un pion passé en f4, qu'aucun de tes pions ne peut plus arrêter.\nAprès ton coup, attends-toi à : 52... Rxg3 53. Tf3+ Rg2 54. Txa3"
+  },
+  {
+   "id": "club-contre-fort-4|13|fort",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "r1bqk2r/1pp1bppp/n3pn2/p2P4/3PP3/2N2N2/PP3PPP/R1BQKB1R b KQkq - 0 7",
+   "joue": "h6",
+   "meilleur": "exd5",
+   "eval": "-0,6 avant, -3,7 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "7... exd5 8. e5 Ce4 9. Fd3 Ff5 10. O-O O-O 11. De2",
+   "suite_jouee": "h6 8. Fb5+ c6 9. dxc6 O-O 10. O-O Db6 11. Ce5 bxc6",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "piece_lost",
+     "description": "le joueur perd son pion (dxc6, demi-coup 3 de la suite jouée) ; cause : line"
+    },
+    {
+     "k": 1,
+     "type": "recapture_missed",
+     "description": "le joueur pouvait reprendre le pion en d5 (exd5)"
+    }
+   ],
+   "choix_du_coach": 1,
+   "texte_du_coach": "L'adversaire vient de te prendre un pion : tu pouvais le reprendre. En plus, ton coup te coûte ton pion (dxc6).\nAprès ton coup, attends-toi à : 8. Fb5+ c6 9. dxc6 O-O"
+  },
+  {
+   "id": "moyen-contre-moyen-2|59|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "8/4n1kp/5pp1/8/3b1PP1/Pp6/7P/1K1R4 b - - 0 30",
+   "joue": "Fc5",
+   "meilleur": "Cc6",
+   "eval": "+0,8 avant, -0,3 après le coup joué",
+   "classe": "mistake",
+   "suite_meilleure": "30... Cc6 31. Td3 b2 32. Tb3 Rf7 33. Tb5 Re6 34. a4",
+   "suite_jouee": "Fc5 31. a4 Fe3 32. Td7 Rf7 33. a5 Re6 34. Tc7 Fxf4",
+   "menace_signalee": "Il menace Txd4 : il prendrait ton fou en d4.",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "opportunity_missed",
+     "description": "l'adversaire venait de se tromper (occasion signalée par le coach)"
+    }
+   ],
+   "choix_du_coach": -1,
+   "texte_du_coach": "Il y avait mieux dans cette position : cherche un coup plus actif.\nAprès ton coup, attends-toi à : 31. a4 Fe3 32. Td7"
+  },
+  {
+   "id": "faible-contre-moyen-5|46|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "1k5r/pp3ppp/1q6/8/Pn1r4/4P3/1PP2KPP/5B1R w - - 4 24",
+   "joue": "Re2",
+   "meilleur": "exd4",
+   "eval": "-20,8 avant, mat en 5 contre toi après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "24. exd4 Dxd4+ 25. Rf3 Te8 26. g3 De4+ 27. Rf2 Dxh1",
+   "suite_jouee": "Re2 24... Te8 25. Re1 Td2 26. Fe2 Dxe3 27. Rf1 Dxe2+ 28. Rg1",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "mate_allowed",
+     "description": "le coup permet un mat en 5 (premier coup adverse : Te8)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Attention : après ton coup, ton roi est en grand danger. L'adversaire peut forcer le mat.\nMeilleure suite : 24. exd4 Dxd4+ 25. Rf3\nAprès ton coup, attends-toi à : 24... Te8 25. Re1 Td2 26. Fe2 Dxe3"
+  },
+  {
+   "id": "faible-contre-moyen-3|120|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "8/4k3/Q4N2/6P1/4P3/1K1B4/6P1/8 w - - 1 61",
+   "joue": "De6+",
+   "meilleur": "Fc4",
+   "eval": "mat en 3 pour toi avant, +16,7 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "61. Fc4 Rd8 62. Dd6+ Rc8 63. Fa6#",
+   "suite_jouee": "De6+ 61... Rxe6 62. Cd5 Rf7 63. Rc3 Re8 64. g6 Rf8 65. e5",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "mate_missed",
+     "description": "le joueur avait un mat en 3 (Fc4)"
+    },
+    {
+     "k": 1,
+     "type": "piece_lost",
+     "description": "le joueur perd son dame (Rxe6, demi-coup 1 de la suite jouée) ; cause : hanging_moved"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Tu avais une attaque gagnante contre le roi adverse. Cherche le bon coup !\nAprès ton coup, attends-toi à : 61... Rxe6 62. Cd5 Rf7"
+  },
+  {
+   "id": "fort-contre-moyen-2|53|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "8/2kb1p1p/3p2p1/p7/3bB3/2N4P/Pr3PP1/5K2 b - - 1 27",
+   "joue": "Txf2+",
+   "meilleur": "Fxc3",
+   "eval": "+11,1 avant, +9,0 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "27... Fxc3 28. Fd5 Fb5+ 29. Rg1 Fd4 30. Rh1 Txf2 31. h4",
+   "suite_jouee": "Txf2+ 28. Re1 Tb2 29. Cd5+ Rd8 30. a3 Fc6 31. Ff3 Ta2",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "missed_capture",
+     "description": "le joueur pouvait prendre le cavalier adverse en c3 (non défendu) avec Fxc3"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Coup jouable. Il y avait un peu mieux, mais l'écart est faible."
+  },
+  {
+   "id": "moyen-contre-moyen-2|39|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "r2qk1nr/7p/1N1n1pp1/8/p3PP2/4Q3/PbP3PP/1K1R3R b - - 0 20",
+   "joue": "Rf8",
+   "meilleur": "Tb8",
+   "eval": "+6,5 avant, -3,6 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "20... Tb8 21. Rxb2 Cc4+ 22. Rc1 Cxe3 23. Txd8+ Txd8 24. c4",
+   "suite_jouee": "Rf8 21. Cxa8 Ch6 22. Rxb2 Cc4+ 23. Rc3 Dc8 24. Da7 Ca3+",
+   "menace_signalee": "Il menace Cxa8 : il prendrait ta tour en a8.",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "threat_ignored",
+     "description": "la menace adverse Cxa8 existait avant le coup et le coach l'avait signalée"
+    },
+    {
+     "k": 1,
+     "type": "opportunity_missed",
+     "description": "l'adversaire venait de se tromper (occasion signalée par le coach)"
+    },
+    {
+     "k": 2,
+     "type": "piece_lost",
+     "description": "le joueur perd son tour (Cxa8, demi-coup 1 de la suite jouée) ; cause : left_hanging ; il récupère un pion"
+    },
+    {
+     "k": 3,
+     "type": "missed_gain",
+     "description": "Tb8 gagnait du matériel (un dame)"
+    }
+   ],
+   "choix_du_coach": 3,
+   "texte_du_coach": "Tu pouvais gagner du matériel dans cette position. En plus, ton coup te coûte ta tour (Cxa8). L'adversaire t'avait laissé une occasion : avec un peu d'entraînement, tu la verras la prochaine fois !\nAprès ton coup, attends-toi à : 21. Cxa8 Ch6 22. Rxb2"
+  },
+  {
+   "id": "moyen-contre-moyen-1|20|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "r1bqkbr1/pp3p1p/8/n1pP1pp1/8/PPN1PB2/3P1PPP/R1B1K1NR w KQq - 0 11",
+   "joue": "Ta2",
+   "meilleur": "Tb1",
+   "eval": "-6,2 avant, -7,2 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "11. Tb1 Fg7 12. Fe2 Fxc3 13. dxc3 c4 14. bxc4 g4",
+   "suite_jouee": "Ta2 11... Cxb3 12. Rd1 Tg6 13. Tb2 Cxc1 14. Rxc1 g4 15. h4",
+   "menace_signalee": "Il menace Cxb3 : dans la suite, il gagnerait ton fou en c1.",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "piece_lost",
+     "description": "le joueur perd son pion (Cxb3, demi-coup 1 de la suite jouée) ; cause : left_hanging"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Coup jouable. Il y avait un peu mieux, mais l'écart est faible."
+  },
+  {
+   "id": "reel-1100-plus-fort-2|42|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "1k1r4/1pprnppp/8/1N2P1N1/1n2P1P1/8/2R1KP1P/7R w - - 2 22",
+   "joue": "Tc4",
+   "meilleur": "e6",
+   "eval": "-0,5 avant, -4,4 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "22. e6 fxe6 23. Txc7 Td2+ 24. Rf1 Tf8 25. Rg2 Tdxf2+",
+   "suite_jouee": "Tc4 22... Td2+ 23. Rf3 T8d3+ 24. Rg2 Cg6 25. Tf1 Cc2 26. Rg1",
+   "menace_signalee": "Il menace Cxc2 : il prendrait ta tour en c2.",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "position_worse",
+     "description": "pas de perte de matériel mais la position se dégrade (doubled)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Il y avait un coup plus solide.\nAprès ton coup, attends-toi à : 22... Td2+ 23. Rf3 T8d3+ 24. Rg2"
+  },
+  {
+   "id": "fort-contre-moyen-4|71|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "5rk1/2NqRpp1/7p/r1pp3P/p7/3P2P1/PP3P2/2R3K1 b - - 0 36",
+   "joue": "Dh3",
+   "meilleur": "Dxe7",
+   "eval": "+11,7 avant, +5,5 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "36... Dxe7 37. Cxd5 Db7 38. Ce3 Dxb2 39. Tc2 a3 40. Rg2",
+   "suite_jouee": "Dh3 37. Te5 a3 38. bxa3 c4 39. Txd5 Ta7 40. Te5 Txc7",
+   "menace_signalee": "Il menace Txd7 : il prendrait ta dame en d7.",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "recapture_missed",
+     "description": "le joueur pouvait reprendre le tour en e7 (Dxe7)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "L'adversaire vient de te prendre une tour : tu pouvais la reprendre.\nAprès ton coup, attends-toi à : 37. Te5 a3 38. bxa3"
+  },
+  {
+   "id": "moyen-contre-faible-3|54|debutant",
+   "niveau": "débutant (environ 800 Elo, souvent un enfant)",
+   "fen": "4r2k/pp3p1p/5p2/3rnq1P/8/PP1bQ1R1/1B5P/3RK3 w - - 3 28",
+   "joue": "h3",
+   "meilleur": "Fd4",
+   "eval": "-23,3 avant, mat en 7 contre toi après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "28. Fd4 Txd4 29. h6 Df1+ 30. Rd2 Fe2+ 31. Rc3 Txd1",
+   "suite_jouee": "h3 28... Df1+ 29. Rd2 Fc2+ 30. Fd4 Dxd1+ 31. Rc3 Tc8+ 32. Fc5",
+   "menace_signalee": "Il menace Df1+ : dans la suite, il gagnerait ta tour en d1.",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "mate_allowed",
+     "description": "le coup permet un mat en 7 (premier coup adverse : Df1+)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Attention : après ton coup, ton roi est en grand danger. L'adversaire peut forcer le mat. Le bon réflexe : avant de jouer, regarde tous les échecs que l'adversaire peut faire.\nAprès ton coup, attends-toi à : touche ici pour voir les coups sur l'échiquier."
+  },
+  {
+   "id": "reel-400-egal-1|27|debutant",
+   "niveau": "débutant (environ 800 Elo, souvent un enfant)",
+   "fen": "r1b1k3/ppp4p/5qN1/3pp2Q/2BnP3/3K4/PPPP2PP/RNB5 b q - 0 14",
+   "joue": "hxg6",
+   "meilleur": "Df1+",
+   "eval": "mat en 3 pour toi avant, +8,3 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "14... Df1+ 15. De2 Dxe2+ 16. Rc3 Dxc4#",
+   "suite_jouee": "hxg6 15. Fb5+ Cxb5 16. Df3 dxe4+ 17. Rxe4 Ff5+ 18. Re3 Db6+",
+   "menace_signalee": "Il menace Cxe5+ : il prendrait ton pion en e5.",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "mate_missed",
+     "description": "le joueur avait un mat en 3 (Df1+)"
+    },
+    {
+     "k": 1,
+     "type": "missed_motif",
+     "description": "le meilleur coup Df1+ était un motif (fork) qui gagnait du matériel"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Tu avais une attaque gagnante contre le roi adverse. Cherche le bon coup ! Le bon réflexe : regarde toujours tes échecs, l'un d'eux peut faire mat.\nAprès ton coup, attends-toi à : touche ici pour voir les coups sur l'échiquier."
+  },
+  {
+   "id": "reel-400-plus-faible-3|20|debutant",
+   "niveau": "débutant (environ 800 Elo, souvent un enfant)",
+   "fen": "r1b1kbnr/pp3ppp/8/2pP2q1/8/8/PPP2PPP/RNBQ1RK1 w kq - 1 11",
+   "joue": "Te1+",
+   "meilleur": "Fxg5",
+   "eval": "+8,9 avant, +6,3 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "11. Fxg5 f6 12. Te1+ Rd8 13. Cc3 Fd6 14. Cb5 Fb8",
+   "suite_jouee": "Te1+ 11... De7 12. d6 Dxe1+ 13. Dxe1+ Fe6 14. Ff4 Cf6 15. Cc3",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "opportunity_missed",
+     "description": "l'adversaire venait de se tromper (occasion signalée par le coach)"
+    },
+    {
+     "k": 1,
+     "type": "missed_capture",
+     "description": "le joueur pouvait prendre le dame adverse en g5 (non défendu) avec Fxg5"
+    }
+   ],
+   "choix_du_coach": 1,
+   "texte_du_coach": "La dame adverse n'était pas protégée : tu pouvais la prendre gratuitement. Cherche le bon coup ! Le bon réflexe : à chaque coup, regarde si une pièce adverse est sans protection.\nAprès ton coup, attends-toi à : touche ici pour voir les coups sur l'échiquier."
+  },
+  {
+   "id": "fort-contre-faible-6|13|debutant",
+   "niveau": "débutant (environ 800 Elo, souvent un enfant)",
+   "fen": "rnbq1rk1/ppp1nppp/8/3PQ3/8/N7/PPPP1PPP/R1B1KB1R b KQ - 0 7",
+   "joue": "Cxd5",
+   "meilleur": "Te8",
+   "eval": "+4,4 avant, +0,9 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "7... Te8 8. Rd1 Fg4+ 9. Fe2 Cxd5 10. Dxe8+ Dxe8 11. Fxg4",
+   "suite_jouee": "Cxd5 8. Dg3 Te8+ 9. Rd1 a6 10. Fd3 Cb4 11. Te1 Txe1+",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "missed_gain",
+     "description": "Te8 gagnait du matériel (un dame)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Tu pouvais gagner du matériel. Cherche le bon coup ! Le bon réflexe : à chaque coup, regarde si une pièce adverse est sans protection.\nAprès ton coup, attends-toi à : touche ici pour voir les coups sur l'échiquier."
+  },
+  {
+   "id": "reel-400-plus-faible-2|74|debutant",
+   "niveau": "débutant (environ 800 Elo, souvent un enfant)",
+   "fen": "2R5/3q2pp/B3np2/1KB3k1/1P6/P7/2P5/8 w - - 0 38",
+   "joue": "Tc6",
+   "meilleur": "Ra5",
+   "eval": "-1,6 avant, -6,4 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "38. Ra5 Cc7 39. Fe3+ Rf5 40. Th8 Cxa6 41. Rxa6 Da4+",
+   "suite_jouee": "Tc6 38... Cd8 39. Rc4 Cxc6 40. Rc3 Ce5 41. Fe3+ Rg6 42. Ff1",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "piece_lost",
+     "description": "le joueur perd son tour (Cxc6, demi-coup 3 de la suite jouée) ; cause : cannot_save, coup clé Cd8"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Ce coup te fait perdre ta tour un peu plus loin. Cherche un coup plus sûr !\nAprès ton coup, attends-toi à : touche ici pour voir les coups sur l'échiquier."
+  },
+  {
+   "id": "reel-400-egal-1|35|debutant",
+   "niveau": "débutant (environ 800 Elo, souvent un enfant)",
+   "fen": "r1b1k3/ppp4Q/6p1/4p3/3nP3/4K3/PPqP2PP/RNB5 b q - 1 18",
+   "joue": "Dxc1",
+   "meilleur": "Fe6",
+   "eval": "+2,7 avant, 0,0 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "18... Fe6 19. Dh8+ Rf7 20. Dxe5 Dxc1 21. Dxd4 c5 22. De5",
+   "suite_jouee": "Dxc1 19. Dxg6+ Rf8 20. Df6+ Re8 21. Dg6+",
+   "menace_signalee": "La dame en h7 attaque ton pion en g6.",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "position_worse",
+     "description": "pas de perte de matériel mais la position se dégrade (activity)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Après ce coup, tes pièces ont moins de place pour bouger. Cherche le bon coup !\nAprès ton coup, attends-toi à : touche ici pour voir les coups sur l'échiquier."
+  },
+  {
+   "id": "reel-1700-plus-faible-2|32|club",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "2k1rb1r/1pp1q1p1/p2pN3/3Ppn1p/1PP2p2/3P4/P3QPPP/R1B1R1K1 w - - 6 17",
+   "joue": "a4",
+   "meilleur": "De4",
+   "eval": "+3,0 avant, +1,7 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "17. De4 Df7 18. b5 a5 19. b6 c5 20. Cxf4 Fe7",
+   "suite_jouee": "a4 17... g5 18. Fd2 Cg7 19. Cxg7 Fxg7 20. Tab1 Df6 21. b5",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "opportunity_missed",
+     "description": "l'adversaire venait de se tromper (occasion signalée par le coach)"
+    }
+   ],
+   "choix_du_coach": -1,
+   "texte_du_coach": "Coup jouable, mais il y avait nettement mieux : regarde le détail."
+  },
+  {
+   "id": "reel-1700-egal-3|31|fort",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "r1b2rk1/pp4p1/1bn1pq1p/3pN3/1P1P4/P1NBP3/2Q3PP/R4RK1 b - - 1 16",
+   "joue": "Dg5",
+   "meilleur": "Dxf1+",
+   "eval": "-5,2 avant, mat en 2 contre toi après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "16... Dxf1+ 17. Txf1 Txf1+ 18. Rxf1 Cxe5 19. dxe5 Fd7 20. Fb5",
+   "suite_jouee": "Dg5 17. Fh7+ Rh8 18. Txf8#",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "mate_allowed",
+     "description": "le coup permet un mat en 2 (premier coup adverse : Fh7+)"
+    },
+    {
+     "k": 1,
+     "type": "threat_ignored",
+     "description": "la menace adverse Fh7+ existait avant le coup"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Ton coup permet un mat en 2, qui commence par Fh7+. Avant de jouer, demande-toi toujours ce que menace le dernier coup adverse.\nAprès ton coup, attends-toi à : 17. Fh7+ Rh8 18. Txf8#"
+  },
+  {
+   "id": "club-contre-club-5|74|club",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "r5k1/3Q2p1/2ppR1p1/6N1/1P6/p7/P4PP1/2K5 w - - 1 38",
+   "joue": "Dxg7+",
+   "meilleur": "Te8+",
+   "eval": "mat en 2 pour toi avant, +7,1 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "38. Te8+ Txe8 39. Dxe8#",
+   "suite_jouee": "Dxg7+ 38... Rxg7 39. Txd6 Tb8 40. Txc6 Txb4 41. Cf3 g5 42. Cxg5",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "mate_missed",
+     "description": "le joueur avait un mat en 2 (Te8+)"
+    },
+    {
+     "k": 1,
+     "type": "piece_lost",
+     "description": "le joueur perd son dame (Rxg7, demi-coup 1 de la suite jouée) ; cause : hanging_moved ; il récupère un pion"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Tu avais un mat en 2. Reprends ton coup et cherche-le !\nAprès ton coup, attends-toi à : 38... Rxg7 39. Txd6 Tb8 40. Txc6 Txb4"
+  },
+  {
+   "id": "moyen-contre-fort-4|37|club",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "r3rnk1/pp2bp1n/2p3pP/q1P1p3/4Q3/PP2PN1P/1B2BP2/2KR3R b - - 0 19",
+   "joue": "Ff6",
+   "meilleur": "Dxc5+",
+   "eval": "-2,0 avant, -5,1 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "19... Dxc5+ 20. Rb1 Cf6 21. Dxe5 Dxe5 22. Cxe5 Fxa3 23. Fa1",
+   "suite_jouee": "Ff6 20. b4 Da4 21. Fc4 a5 22. Td6 axb4 23. axb4 Te7",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "missed_capture",
+     "description": "le joueur pouvait prendre le pion adverse en c5 (non défendu) avec Dxc5+"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Une pièce adverse n'était pas défendue : tu pouvais la prendre.\nAprès ton coup, attends-toi à : 20. b4 Da4 21. Fc4"
+  },
+  {
+   "id": "reel-1700-plus-fort-2|12|club",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "rn1qk2r/ppp2ppp/3b1p2/3p4/3P4/3QP3/PPP2PPP/RN2K1NR w KQkq - 1 7",
+   "joue": "f4",
+   "meilleur": "Db5+",
+   "eval": "+0,9 avant, -0,5 après le coup joué",
+   "classe": "mistake",
+   "suite_meilleure": "7. Db5+ Dd7 8. Dxb7 O-O 9. Dxa8 c6 10. Cf3 Ca6",
+   "suite_jouee": "f4 7... O-O 8. Ce2 Te8 9. O-O f5 10. Cd2 g6 11. c4",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "missed_gain",
+     "description": "Db5+ gagnait du matériel (un tour)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Tu pouvais gagner du matériel dans cette position.\nAprès ton coup, attends-toi à : 7... O-O 8. Ce2 Te8"
+  },
+  {
+   "id": "faible-contre-fort-6|27|club",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "rn2kb1r/pp1bp3/2pq4/B4pNp/3PpP2/8/PPP1B1PP/2KRQ1R1 b kq - 0 14",
+   "joue": "Ca6",
+   "meilleur": "Dxf4+",
+   "eval": "+0,7 avant, -2,9 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "14... Dxf4+ 15. Dd2 Dxd2+ 16. Fxd2 Ca6 17. Fxa6 bxa6 18. h4",
+   "suite_jouee": "Ca6 15. Dh4 Dh6 16. Fc4 e6 17. Fxa6 bxa6 18. De1 Fd6",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "opportunity_missed",
+     "description": "l'adversaire venait de se tromper (occasion signalée par le coach)"
+    },
+    {
+     "k": 1,
+     "type": "missed_motif",
+     "description": "le meilleur coup Dxf4+ était un motif (fork) qui gagnait du matériel"
+    }
+   ],
+   "choix_du_coach": 1,
+   "texte_du_coach": "Tu avais un coup qui attaque deux pièces à la fois. L'adversaire venait de se tromper : c'était le moment d'en profiter.\nAprès ton coup, attends-toi à : 15. Dh4 Dh6 16. Fc4"
+  },
+  {
+   "id": "fort-contre-fort-3|160|fort",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "8/8/5p2/R2Pkp1p/6rP/8/4K3/8 w - - 3 81",
+   "joue": "Ta6",
+   "meilleur": "d6+",
+   "eval": "0,0 avant, -0,6 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "81. d6+ Re6 82. d7 Td4 83. Ta6+ Re7 84. Ta5",
+   "suite_jouee": "Ta6 81... Txh4 82. Rf2 Td4 83. Te6+ Rf4 84. Txf6 Txd5 85. Rg2",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "piece_lost",
+     "description": "le joueur perd son pion (Txh4, demi-coup 1 de la suite jouée) ; cause : left_hanging"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Ton pion en h4 était déjà attaqué, et ton coup ne règle pas le problème : l'adversaire peut jouer Txh4.\nMeilleure suite : 81. d6+ Re6 82. d7 Td4\nAprès ton coup, attends-toi à : 81... Txh4 82. Rf2 Td4 83. Te6+ Rf4 84. Txf6 Txd5"
+  },
+  {
+   "id": "reel-1700-plus-fort-3|16|fort",
+   "niveau": "joueur de club ou plus fort",
+   "fen": "r1b1k2r/pp1p1ppp/n1p2n2/q2P4/2P1p3/P1b1P3/1P1BNPPP/R2QKB1R w KQkq - 0 9",
+   "joue": "Cxc3",
+   "meilleur": "Fxc3",
+   "eval": "+4,3 avant, +1,4 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "9. Fxc3 Dd8 10. d6 Cc5 11. Cg3 Ce6 12. Cf5 Rf8",
+   "suite_jouee": "Cxc3 9... Dc7 10. Fe2 O-O 11. f4 exf3 12. gxf3 cxd5 13. cxd5",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "position_worse",
+     "description": "pas de perte de matériel mais la position se dégrade (activity)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Ta position se dégrade : dans la suite, tes pièces ont beaucoup moins de place. Cherche un coup qui les garde actives !\nAprès ton coup, attends-toi à : 9... Dc7 10. Fe2 O-O 11. f4 exf3 12. gxf3 cxd5 13. cxd5"
+  },
+  {
+   "id": "reel-1100-plus-fort-2|40|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "1k1r4/1pprnppp/8/1N2P1N1/4P1P1/8/n3KP1P/2R4R w - - 0 21",
+   "joue": "Tc2",
+   "meilleur": "Tcd1",
+   "eval": "-0,1 avant, -0,8 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "21. Tcd1 Cg6 22. Txd7 Txd7 23. e6 Cf4+ 24. Re3 Cxe6",
+   "suite_jouee": "Tc2 21... Cb4 22. e6 fxe6 23. Txc7 Td2+ 24. Rf1 Tf8 25. Rg2",
+   "menace_signalee": "Il menace Td2+ : dans la suite, il gagnerait ta tour en c1.",
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "opportunity_missed",
+     "description": "l'adversaire venait de se tromper (occasion signalée par le coach)"
+    }
+   ],
+   "choix_du_coach": -1,
+   "texte_du_coach": "Coup jouable, mais il y avait nettement mieux : regarde le détail."
+  },
+  {
+   "id": "fort-contre-moyen-6|133|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "8/4k3/8/p7/3R2p1/6P1/5K2/8 b - - 6 67",
+   "joue": "a4",
+   "meilleur": "Rf6",
+   "eval": "-76,0 avant, mat en 17 contre toi après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "67... Rf6 68. Re2 Rf5 69. Rd3 a4 70. Td5+ Re6 71. Re4",
+   "suite_jouee": "a4 68. Txa4 Re6 69. Txg4 Rd5 70. Re3 Re5 71. Td4 Rf5",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "mate_allowed",
+     "description": "le coup permet un mat en 17 (premier coup adverse : Txa4)"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Attention : après ton coup, ton roi est en grand danger. L'adversaire peut forcer le mat.\nMeilleure suite : 67... Rf6 68. Re2 Rf5\nAprès ton coup, attends-toi à : 68. Txa4 Re6 69. Txg4"
+  },
+  {
+   "id": "fort-contre-moyen-1|88|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "6R1/2R5/kp6/p1p2p2/P1P4p/4P3/8/4n2K w - - 6 45",
+   "joue": "Txc5",
+   "meilleur": "Ta8#",
+   "eval": "mat en 1 pour toi avant, +2,4 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "45. Ta8#",
+   "suite_jouee": "Txc5 45... bxc5 46. Td8 Rb6 47. Rg1 h3 48. Td6+ Rb7 49. Td5",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "mate_missed",
+     "description": "le joueur avait un mat en 1 (Ta8#)"
+    },
+    {
+     "k": 1,
+     "type": "piece_lost",
+     "description": "le joueur perd son tour (bxc5, demi-coup 1 de la suite jouée) ; cause : hanging_moved"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Tu avais un mat en 1. Reprends ton coup et cherche-le !\nAprès ton coup, attends-toi à : 45... bxc5 46. Td8 Rb6"
+  },
+  {
+   "id": "moyen-contre-moyen-3|16|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "r1bqk2r/pp2bpp1/2n1pn1p/2p5/2pP4/1PN1BNP1/P3PPBP/R2QK2R w KQkq - 0 9",
+   "joue": "Tc1",
+   "meilleur": "dxc5",
+   "eval": "-0,1 avant, -0,9 après le coup joué",
+   "classe": "inaccuracy",
+   "suite_meilleure": "9. dxc5 Dxd1+ 10. Txd1 cxb3 11. axb3 Cg4 12. Ce4 Cxe3",
+   "suite_jouee": "Tc1 9... cxb3 10. axb3 Cg4 11. dxc5 Cxe3 12. fxe3 Fxc5 13. Dxd8+",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "missed_capture",
+     "description": "le joueur pouvait prendre le pion adverse en c5 avec dxc5"
+    }
+   ],
+   "choix_du_coach": 0,
+   "texte_du_coach": "Coup jouable, mais il y avait nettement mieux : regarde le détail."
+  },
+  {
+   "id": "faible-contre-moyen-6|7|novice",
+   "niveau": "novice (environ 1200 Elo)",
+   "fen": "rn1qkb1r/ppp1pppp/5n2/3p1b2/3P4/1P2PN2/P1P2PPP/RNBQKB1R b KQkq - 0 4",
+   "joue": "Fxc2",
+   "meilleur": "e6",
+   "eval": "+0,1 avant, -5,5 après le coup joué",
+   "classe": "blunder",
+   "suite_meilleure": "4... e6 5. Fd3 Fxd3 6. cxd3 c5 7. Fb2 Cc6 8. O-O",
+   "suite_jouee": "Fxc2 5. Dxc2 e6 6. Fb2 Fd6 7. Cbd2 O-O 8. g3 Cbd7",
+   "menace_signalee": null,
+   "affirmations": [
+    {
+     "k": 0,
+     "type": "piece_lost",
+     "description": "le joueur perd son fou (Dxc2, demi-coup 1 de la suite jouée) ; cause : hanging_moved"
+    },
+    {
+     "k": 1,
+     "type": "missed_gain",
+     "description": "e6 gagnait du matériel (un fou)"
+    }
+   ],
+   "choix_du_coach": 1,
+   "texte_du_coach": "Tu pouvais gagner du matériel dans cette position. En plus, ton coup te coûte ton fou (Dxc2).\nAprès ton coup, attends-toi à : 5. Dxc2 e6 6. Fb2"
+  }
+ ]
+}

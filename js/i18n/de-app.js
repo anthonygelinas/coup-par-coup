@@ -528,4 +528,13 @@ export default {
   "Piège déjoué ! Refais-le une fois pour bien l'ancrer.": 'Falle abgewehrt! Mach es noch einmal, damit es richtig sitzt.',
   'Tu es mat. Ça arrive à tout le monde : on reprend.': 'Du bist matt. Das passiert jedem: Wir versuchen es noch einmal.',
   'Échec et mat. Chaque partie perdue apprend quelque chose : tu peux reculer pour chercher mieux, ou lancer une nouvelle partie.': 'Schachmatt. Aus jeder verlorenen Partie lernt man etwas: Du kannst zurückgehen und etwas Besseres suchen oder eine neue Partie beginnen.',
+  // Bilan de partie : bons réflexes relevés par le coach
+  'pièce mise à l\'abri': 'Figur in Sicherheit gebracht',
+  'pièces mises à l\'abri': 'Figuren in Sicherheit gebracht',
+  'menace parée': 'Drohung abgewehrt',
+  'menaces parées': 'Drohungen abgewehrt',
+  'prise gratuite repérée': 'freier Schlag erkannt',
+  'prises gratuites repérées': 'freie Schläge erkannt',
+  'Bons réflexes dans cette partie : {}.': 'Gute Gewohnheiten in dieser Partie: {0}.',
+  'C\'est plus que dans tes parties précédentes : tu progresses !': 'Das ist mehr als in deinen letzten Partien: Du machst Fortschritte!',
 };

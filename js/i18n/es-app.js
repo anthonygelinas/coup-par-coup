@@ -464,4 +464,13 @@ export default {
   "Piège déjoué ! Refais-le une fois pour bien l'ancrer.": "¡Trampa evitada! Repítela una vez para fijarla bien.",
   "Tu es mat. Ça arrive à tout le monde : on reprend.": "Te han dado mate. Le pasa a todo el mundo: volvemos a intentarlo.",
   "Échec et mat. Chaque partie perdue apprend quelque chose : tu peux reculer pour chercher mieux, ou lancer une nouvelle partie.": "Jaque mate. Cada partida perdida enseña algo: puedes retroceder para buscar algo mejor, o empezar una nueva partida.",
+  // Bilan de partie : bons réflexes relevés par le coach
+  'pièce mise à l\'abri': 'pieza puesta a salvo',
+  'pièces mises à l\'abri': 'piezas puestas a salvo',
+  'menace parée': 'amenaza parada',
+  'menaces parées': 'amenazas paradas',
+  'prise gratuite repérée': 'captura gratis vista',
+  'prises gratuites repérées': 'capturas gratis vistas',
+  'Bons réflexes dans cette partie : {}.': 'Buenos reflejos en esta partida: {0}.',
+  'C\'est plus que dans tes parties précédentes : tu progresses !': 'Es más que en tus partidas anteriores: ¡estás progresando!',
 };

@@ -18,6 +18,8 @@
     "legendes": "node tools/caption-shots.mjs",
     "test:ios": "node tools/test-ios.mjs",
     "test:coach": "node tools/test-coach.mjs --cases",
+    "bench": "node tools/bench/run.mjs",
+    "bench:corpus": "node tools/bench/corpus.mjs",
     "voix:es": "COACH_LANG=es node --env-file-if-exists=.env tools/record-voice.mjs",
     "voix:de": "COACH_LANG=de node --env-file-if-exists=.env tools/record-voice.mjs",
     "voix:zh": "COACH_LANG=zh node --env-file-if-exists=.env tools/record-voice.mjs",

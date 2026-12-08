@@ -99,10 +99,15 @@ export class Engine {
 
   _start(job) {
     job.info = null;
+    job.multi = null;
     this.current = job;
     for (const [name, value] of Object.entries(job.options)) {
       this._send(`setoption name ${name} value ${value}`);
     }
+    // MultiPV reste réglé d'une recherche à l'autre : une recherche qui ne le demande pas revient à une ligne.
+    const multipv = job.options.MultiPV || 1;
+    if (multipv !== (this.multipv || 1) && !('MultiPV' in job.options)) this._send('setoption name MultiPV value 1');
+    this.multipv = multipv;
     this._send(`position ${job.position}`);
     this._send(`go ${job.go}`);
   }
@@ -118,7 +123,9 @@ export class Engine {
     if (!job) return;
     if (line.startsWith('info ') && line.includes(' pv ')) {
       const info = parseInfo(line);
-      if (info.multipv !== 1 || !info.score || info.bound) return;
+      if (!info.score || info.bound) return;
+      // Avec l'option MultiPV, les autres lignes (2e, 3e meilleur coup…) sont gardées à part.
+      if (info.multipv !== 1) { (job.multi = job.multi || {})[info.multipv] = info; return; }
       job.info = info;
       if (job.onInfo && !job.cancelled) job.onInfo(info);
       if (job.stopAtDepth && info.depth >= job.stopAtDepth) this._send('stop');
@@ -130,6 +137,12 @@ export class Engine {
       if (best && best !== '(none)' && job.info) {
         const pv = job.info.pv[0] === best ? job.info.pv : [best];
         result = { best, score: job.info.score, depth: job.info.depth, pv };
+        // Autres lignes demandées (MultiPV), à la même profondeur que la première, dans l'ordre.
+        if (job.multi) {
+          const lines = Object.entries(job.multi).filter(([, x]) => x.depth >= job.info.depth - 1)
+            .sort((a, b) => a[0] - b[0]).map(([, x]) => ({ score: x.score, pv: x.pv, depth: x.depth }));
+          if (lines.length) result.lines = [{ score: job.info.score, pv, depth: job.info.depth }, ...lines];
+        }
       } else if (best && best !== '(none)') {
         result = { best, score: null, depth: 0, pv: [best] };
       }

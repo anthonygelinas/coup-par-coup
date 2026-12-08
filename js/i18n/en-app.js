@@ -528,4 +528,13 @@ export default {
   "Piège déjoué ! Refais-le une fois pour bien l'ancrer.": 'Trap avoided! Do it once more to make it stick.',
   'Tu es mat. Ça arrive à tout le monde : on reprend.': "You've been checkmated. It happens to everyone: let's try again.",
   'Échec et mat. Chaque partie perdue apprend quelque chose : tu peux reculer pour chercher mieux, ou lancer une nouvelle partie.': 'Checkmate. Every lost game teaches something: you can go back to look for something better, or start a new game.',
+  // Bilan de partie : bons réflexes relevés par le coach
+  'pièce mise à l\'abri': 'piece moved to safety',
+  'pièces mises à l\'abri': 'pieces moved to safety',
+  'menace parée': 'threat parried',
+  'menaces parées': 'threats parried',
+  'prise gratuite repérée': 'free capture spotted',
+  'prises gratuites repérées': 'free captures spotted',
+  'Bons réflexes dans cette partie : {}.': 'Good habits this game: {0}.',
+  'C\'est plus que dans tes parties précédentes : tu progresses !': 'That\'s more than in your previous games: you\'re improving!',
 };

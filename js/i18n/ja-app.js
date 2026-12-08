@@ -528,4 +528,13 @@ export default {
   "Piège déjoué ! Refais-le une fois pour bien l'ancrer.": 'トラップをさけました！しっかり覚えるために、もう一度やってみましょう。',
   'Tu es mat. Ça arrive à tout le monde : on reprend.': 'チェックメイトされました。だれにでもあることです。もう一度やりましょう。',
   'Échec et mat. Chaque partie perdue apprend quelque chose : tu peux reculer pour chercher mieux, ou lancer une nouvelle partie.': 'チェックメイトです。負けたゲームからも学べることがあります。もどってもっと良い手をさがすか、新しいゲームを始めましょう。',
+  // Bilan de partie : bons réflexes relevés par le coach
+  'pièce mise à l\'abri': '回 駒を安全な場所に逃がした',
+  'pièces mises à l\'abri': '回 駒を安全な場所に逃がした',
+  'menace parée': '回 脅威を防いだ',
+  'menaces parées': '回 脅威を防いだ',
+  'prise gratuite repérée': '回 タダで取れる駒を見つけた',
+  'prises gratuites repérées': '回 タダで取れる駒を見つけた',
+  'Bons réflexes dans cette partie : {}.': 'このゲームのいい習慣：{0}。',
+  'C\'est plus que dans tes parties précédentes : tu progresses !': 'これまでのゲームより多いです。上達していますね！',
 };

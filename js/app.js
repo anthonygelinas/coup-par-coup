@@ -2,14 +2,15 @@ import { Chess } from '../vendor/chess.js';
 import { pickEngine } from './engine.js';
 import { OPENINGS, matchingLines, nextMoves, ideaFor, openingName } from './openings.js';
 import { initVoices, setVoice, speak, speakAfter, shout, stopSpeaking, htmlToSpeech, voiceSupported, setTts, sayMove, setUseClips, recordedReady } from './voice.js';
-import { judge, brief, gameAccuracy, teaches, extraDepth, LEVEL_HELP, classLabel, frSan, winPct, scoreToCp, uciToMove, pieceInfo, playLine, hintFor, opportunityNote, nullMoveFen, findThreat, attackNotice, negate, fmtScore, evalWord } from './coach.js';
+import { judge2, brief2, hintFor2, findThreat2, opportunityNote2 } from './coach2.js';
+import { gameAccuracy, teaches, extraDepth, LEVEL_HELP, classLabel, frSan, winPct, scoreToCp, uciToMove, pieceInfo, playLine, nullMoveFen, attackNotice, negate, fmtScore, evalWord } from './coach.js';
 import { PUZZLES } from './puzzles.js';
 import { ENDGAMES } from './endgames.js';
 import { LESSONS } from './lessons.js';
 import { THEMES } from './themes.js';
 import { TRAPS } from './traps.js';
 import { storeKey, profiles, currentProfile, addProfile, switchProfile, renameProfile, removeProfile, nameSession } from './profile.js';
-import { ERROR_THEMES, dueAfter, isDue, whenText, recordMistake, allMistakes, dueMistakes, nextMistakeDue, reviewMistake, weakestTheme, recordGame, previousAverage, themeTrends, helpStreak } from './review.js';
+import { ERROR_THEMES, dueAfter, isDue, whenText, recordMistake, allMistakes, dueMistakes, nextMistakeDue, reviewMistake, weakestTheme, recordGame, previousAverage, previousHabits, themeTrends, helpStreak } from './review.js';
 import { PATH } from './path.js';
 import { t, lang, grammar, LANGS, setLang, translatePage, lower } from './lang.js';
 
@@ -17,6 +18,7 @@ const STORE_KEY = storeKey('echecs-coach');   // chaque profil a ses réglages e
 let PRE_DEPTH = 18;      // profondeur d'analyse du coach avant ton coup
 let MIN_PRE_DEPTH = 12;  // minimum garanti si tu joues très vite
 let THREAT_DEPTH = 10;   // profondeur de la recherche des menaces adverses
+const COACH_LINES = 3;   // lignes (MultiPV) des recherches du coach avant et après le coup du joueur (js/coach2.js)
 const FILES = 'abcdefgh';
 
 const $ = (id) => document.getElementById(id);
@@ -48,6 +50,9 @@ const settings = {
     : saved.askThreat === false ? 'off' : 'serious',
   profile: saved.profile === 'custom' ? 'custom' : null,   // 'custom' : réglages faits à la main dans l'assistant
   routine: saved.routine ?? false,       // rappel avant chaque coup : échecs, prises, menaces
+  // Profondeur des explications (LEVEL_HELP.explain) : simple (débutant), medium (novice), full.
+  explain: ['simple', 'medium', 'full'].includes(saved.explain) ? saved.explain
+    : (saved.elo ?? 1500) < 1000 ? 'simple' : (saved.elo ?? 1500) < 1400 ? 'medium' : 'full',
   encourage: saved.encourage ?? (saved.elo ?? 1500) < 1400,   // féliciter les bons réflexes en nommant le principe suivi
   // Bilan de partie chiffré (précision, compte des coups par qualité). Sans lui, le bilan reste court et
   // encourageant : c'est le choix par défaut pour ceux qui apprennent.
@@ -109,6 +114,10 @@ const state = {
   notes: [],           // classement des coups du joueur, par index de demi-coup
   losses: [],          // chances de gain perdues par chaque coup du joueur (sur 100), par index de demi-coup
   pre: null,           // analyse en cours de la position où le joueur doit jouer
+  // Ce que le coach a vu et dit avant le coup du joueur (une seule analyse par tour) : la recherche de menace,
+  // la menace montrée (null : aucune), et l'occasion signalée. Le verdict y renvoie (js/coach2.js).
+  turn: { threatRes: null, announced: undefined, occasion: false },
+  coachMemory: {},     // mémoire du coach pour la partie (annonces déjà faites, bons réflexes comptés)
   oppJob: null,
   reviewResolve: null,
   expectedCp: null,    // évaluation attendue (point de vue du joueur) avant la réponse adverse
@@ -515,7 +524,9 @@ async function runDemo(demo) {
       arrows.push({ from: next.slice(0, 2), to: next.slice(2, 4), color });
     }
     state.preview = { chess: line.chess, arrows };
-    box.innerHTML = `<p class="line"><span>${demo.title}</span> ${line.text}</p>`
+    // Débutant : les coups se voient sur l'échiquier ; la notation n'est pas écrite.
+    const plain = state.mode === 'coach' && settings.explain === 'simple';
+    box.innerHTML = `<p class="line"><span>${demo.title}</span>${plain ? '' : ` ${line.text}`}</p>`
       + (done ? `<p>${demo.summary}</p>` : '');
     const back = document.createElement('button');
     back.textContent = t`Retour à la partie`;
@@ -539,7 +550,7 @@ async function runDemo(demo) {
 const learner = () => teaches(settings.elo);
 
 // Sous le seuil choisi, le coach reste bref (voir brief dans coach.js).
-const soften = (verdict) => brief(verdict, settings.detail);
+const soften = (verdict) => brief2(verdict, settings.detail);
 
 function revealBest(verdict) {
   if (!verdict.bestUci) return;
@@ -719,6 +730,20 @@ function gameSummary(result) {
   // La suite (félicitations, progrès, réglages ajustés) s'affiche telle quelle sous le tableau.
   const cut = html.length;
   if (!weak && !count('mistake') && !count('blunder')) html += `<p class="note">${t`Aucune erreur sérieuse : belle partie !`}</p>`;
+  // Bons réflexes relevés par le coach pendant la partie (pièce mise à l'abri, menace parée, prise gratuite vue),
+  // gardés sur l'appareil avec la partie pour montrer les progrès d'une partie à l'autre.
+  const counted = state.coachMemory && state.coachMemory.habits;   // undefined : le coach ne les comptait pas
+  const habits = counted || {};
+  const habitTotal = Object.values(habits).reduce((a, n) => a + n, 0);
+  if (habitTotal) {
+    const list = [
+      habits.save && plural(habits.save, t`pièce mise à l'abri`, t`pièces mises à l'abri`),
+      habits.parry && plural(habits.parry, t`menace parée`, t`menaces parées`),
+      habits.take && plural(habits.take, t`prise gratuite repérée`, t`prises gratuites repérées`),
+    ].filter(Boolean).join(t`, `);
+    const before = previousHabits();
+    html += `<p class="note">${t`Bons réflexes dans cette partie : ${list}.`}${before != null && habitTotal >= before + 1 ? ` ${t`C'est plus que dans tes parties précédentes : tu progresses !`}` : ''}</p>`;
+  }
   // Progrès : les pièces laissées en prise, comparées aux parties précédentes (seulement quand c'est mieux).
   if (!state.logged && mine.length >= 15) {
     state.logged = true;
@@ -730,7 +755,7 @@ function gameSummary(result) {
     } else if (before != null && hung <= before - 1) {
       html += `<p class="note">${t`Pièces laissées en prise : ${hung} dans cette partie, contre ${num1(before)} en moyenne dans tes parties précédentes. Tu progresses.`}</p>`;
     }
-    recordGame({ result, moves: mine.length, themes: errors.map((e) => e.theme) });
+    recordGame({ result, moves: mine.length, themes: errors.map((e) => e.theme), habits: counted || null });
     const way = helpStreak(missed);
     const change = way && settings.autoHelp ? adjustHelp(way) : '';
     keepAuto('threatHelp', 'routine');
@@ -806,9 +831,12 @@ function startPlayerTurn() {
   const expected = state.expectedCp;
   const side = game.turn();
   let holder = null;
+  const turn = { threatRes: null, announced: undefined, occasion: false };
+  state.turn = turn;
   // Le coach cherche d'abord si l'adversaire menace quelque chose : selon le réglage, il avertit ou pose la question.
+  // Sans aide sur les menaces, la recherche sert quand même au verdict (« demande-toi ce que menace l'adversaire »).
   const help = settings.threatHelp;
-  if (state.mode === 'coach' && help !== 'off' && !game.inCheck() && game.history().length >= 2) {
+  if (state.mode === 'coach' && !game.inCheck() && game.history().length >= 2) {
     const fen = game.fen();
     const nullFen = nullMoveFen(fen);
     const hist = game.history({ verbose: true });
@@ -816,8 +844,11 @@ function startPlayerTurn() {
     const ref = hist.length >= 2 ? hist[hist.length - 2].before : null;   // position de ton tour précédent
     coach.search({ position: `fen ${nullFen}`, go: `depth ${THREAT_DEPTH}` }).promise.then((res) => {
       if (!res || gen !== state.gen || state.pre !== holder || state.phase !== 'player') return;
+      turn.threatRes = res;
+      if (help === 'off') return;
       // Une menace sérieuse (mat, grosse perte) d'abord ; sinon, pour les débutants, toute pièce attaquée.
-      const threat = findThreat(nullFen, res) || (help === 'warn' || help === 'ask' ? attackNotice(fen, last, ref, res) : null);
+      const threat = findThreat2(nullFen, res) || (help === 'warn' || help === 'ask' ? attackNotice(fen, last, ref, res) : null);
+      turn.announced = threat || null;
       if (!threat) return;
       if (help === 'warn') warnThreat(threat);
       else askThreat(threat);
@@ -828,6 +859,8 @@ function startPlayerTurn() {
   const job = coach.search({
     position: positionCmd(),
     go: `depth ${PRE_DEPTH + extraDepth(game.fen())}`,
+    // Trois lignes en mode coach : le coach v2 s'en sert (seul bon coup, perte qui tient dans toutes les défenses).
+    options: state.mode === 'coach' ? { MultiPV: COACH_LINES } : {},
     onInfo: (info) => { if (gen === state.gen) setEval(info.score, side); },
   });
   holder = { job, complete: false };
@@ -837,7 +870,8 @@ function startPlayerTurn() {
     holder.complete = true;
     // L'adversaire vient-il de se tromper ?
     if (state.mode === 'coach' && expected != null && res.score && winPct(scoreToCp(res.score)) - winPct(expected) >= 15) {
-      addCoachNote(opportunityNote(game.fen(), res.best));
+      turn.occasion = true;
+      addCoachNote(opportunityNote2(game.fen(), res.best, res.score));
     }
   });
 }
@@ -868,6 +902,7 @@ function startOpponentSearch() {
 async function playerMove(moveSpec) {
   const gen = state.gen;
   const pre = state.pre;
+  const turn = state.turn;
   const fenBefore = game.fen();
   const retry = state.retry && state.retry.fen === fenBefore ? state.retry : null;   // coup repris après une erreur
   state.retry = null;
@@ -900,6 +935,7 @@ async function playerMove(moveSpec) {
       post = await coach.search({
         position: posAfter,
         go: `depth ${Math.max(10, preRes.depth - 1)}`,
+        options: state.mode === 'coach' ? { MultiPV: COACH_LINES } : {},
         onInfo: (info) => { if (gen === state.gen) setEval(info.score, side); },
       }).promise;
       if (gen !== state.gen) return;
@@ -907,7 +943,11 @@ async function playerMove(moveSpec) {
     if (uci === preRes.best || post || over) {
       const drawReason = !over ? null : game.isStalemate() ? 'stalemate' : game.isThreefoldRepetition() ? 'repetition'
         : game.isInsufficientMaterial() ? 'material' : 'fifty';
-      verdict = soften(judge({ fenBefore, move, pre: preRes, post, drawnAfter: over, drawReason, maxLine: settings.maxLine, prev, encourage: settings.encourage, dogma: learner() }));
+      const args = { fenBefore, move, pre: preRes, post, drawnAfter: over, drawReason, maxLine: settings.maxLine, prev, encourage: settings.encourage, dogma: learner() };
+      verdict = soften(judge2(args, {
+        threatRes: turn.threatRes, announced: turn.announced, occasion: turn.occasion, help: settings.threatHelp,
+        memory: state.coachMemory, explain: settings.explain, focus: (weakestTheme() || {}).id || null,
+      }));
     }
   }
   // Après une erreur, tu as repris ton coup et trouvé mieux : c'est l'effort de recherche qu'on salue.
@@ -1020,6 +1060,7 @@ function newGame() {
   state.gameErrors = [];
   state.leveled = false;
   state.logged = false;
+  state.coachMemory = {};
   setPosition(null, settings.color === 'r' ? (Math.random() < 0.5 ? 'w' : 'b') : settings.color);
   coach.newGame();
   opponent.newGame();
@@ -1046,9 +1087,10 @@ function hint() {
     addCoachNote(t`Je réfléchis encore, redemande-moi dans une seconde.`);
     return;
   }
-  const h = hintFor(game.fen(), best, game.history({ verbose: true }).pop() || null,
+  const h = hintFor2(game.fen(), best, game.history({ verbose: true }).pop() || null,
     (job.result && job.result.pv) || (job.info && job.info.pv) || null,
-    (job.result && job.result.score) || (job.info && job.info.score) || null);
+    (job.result && job.result.score) || (job.info && job.info.score) || null,
+    state.turn.threatRes, state.mode === 'coach' ? settings.explain : 'full');
   if (!h) return;
   if (state.retry) state.retry.hints++;
   state.hintStep++;
@@ -1705,7 +1747,7 @@ function mistakeHelp(wrong, same) {
   state.phase = 'player';
   tac.errors++;
   tac.tries++;
-  const h = hintFor(game.fen(), m.best, null, m.pv);
+  const h = hintFor2(game.fen(), m.best, null, m.pv);
   if (!h) return;
   const prefix = !wrong ? '' : `<p>${same ? t`C'est le coup que tu avais joué dans la partie. Cherche une autre idée.` : t`Pas encore, mais continue : on y arrive.`}</p>`;
   clearSelection();
@@ -2846,6 +2888,7 @@ function applyLevel(l) {
   $('routineOn').checked = l.routine;
   settings.encourage = !!l.encourage;
   $('encourage').checked = settings.encourage;
+  settings.explain = l.explain || 'full';
   settings.stats = !!l.stats;
   $('stats').checked = settings.stats;
   $('detail').value = l.detail;
