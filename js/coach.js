@@ -18,6 +18,22 @@ export function winPct(cp) {
   return 50 + 50 * (2 / (1 + Math.exp(-0.00368208 * cp)) - 1);
 }
 
+// Précision d'un coup, de 0 à 100, selon les chances de gain qu'il a coûtées (formule de Lichess).
+export function moveAccuracy(loss) {
+  return Math.max(0, Math.min(100, 103.1668 * Math.exp(-0.04354 * Math.max(0, loss)) - 3.1669));
+}
+
+// Précision d'une partie : entre la moyenne ordinaire et la moyenne harmonique des précisions de chaque coup,
+// comme chez Lichess (sans sa pondération par phase de la partie). La moyenne harmonique fait peser les gaffes :
+// une partie propre avec deux grosses fautes ne ressort pas à 95.
+export function gameAccuracy(losses) {
+  if (!losses.length) return null;
+  const acc = losses.map(moveAccuracy);
+  const mean = acc.reduce((a, b) => a + b, 0) / acc.length;
+  const harmonic = acc.length / acc.reduce((a, b) => a + 1 / Math.max(b, 1), 0);
+  return (mean + harmonic) / 2;
+}
+
 export function scoreToCp(score) {
   if (score.mate != null) {
     return score.mate > 0 ? 100000 - score.mate * 100 : -100000 - score.mate * 100;
@@ -758,7 +774,7 @@ export function judge({ fenBefore, move, pre, post, drawnAfter = false, drawReas
   const playedScore = drawnAfter ? { cp: 0 } : negate(post.score);
   const playedCp = scoreToCp(playedScore);
   const loss = winPct(bestCp) - winPct(playedCp);
-  let cls = loss >= 20 ? 'blunder' : loss >= 10 ? 'mistake' : loss >= 5 ? 'inaccuracy' : 'good';
+  let cls = loss >= 15 ? 'blunder' : loss >= 10 ? 'mistake' : loss >= 5 ? 'inaccuracy' : 'good';
 
   const bestLine = playLine(fenBefore, pre.pv.length ? pre.pv : [pre.best], 7);
   const bestMove = bestLine.moves[0];

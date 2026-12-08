@@ -315,6 +315,12 @@ export default {
   // Bilan de fin de partie
   'meilleur coup': 'best move',
   'meilleurs coups': 'best moves',
+  'Précision': 'Accuracy',
+  'Moment clé': 'Key moment',
+  'À travailler': 'To work on',
+  'imprécision': 'inaccuracy',
+  'imprécisions': 'inaccuracies',
+  'Précision de tes coups : <b>{} sur 100</b>. À 100, tu joues à chaque fois le meilleur coup.': 'Accuracy of your moves: <b>{0} out of 100</b>. At 100, you play the best move every time.',
   'erreur': 'mistake',
   'erreurs': 'mistakes',
   'gaffe': 'blunder',

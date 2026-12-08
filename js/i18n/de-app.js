@@ -315,6 +315,12 @@ export default {
   // Bilan de fin de partie
   'meilleur coup': 'bester Zug',
   'meilleurs coups': 'beste Züge',
+  'Précision': 'Genauigkeit',
+  'Moment clé': 'Schlüsselmoment',
+  'À travailler': 'Zum Üben',
+  'imprécision': 'Ungenauigkeit',
+  'imprécisions': 'Ungenauigkeiten',
+  'Précision de tes coups : <b>{} sur 100</b>. À 100, tu joues à chaque fois le meilleur coup.': 'Genauigkeit deiner Züge: <b>{0} von 100</b>. Bei 100 spielst du jedes Mal den besten Zug.',
   'erreur': 'Fehler',
   'erreurs': 'Fehler',
   'gaffe': 'Patzer',

@@ -315,6 +315,12 @@ export default {
   // Bilan de fin de partie
   'meilleur coup': '手がベストの手',
   'meilleurs coups': '手がベストの手',
+  'Précision': '正確さ',
+  'Moment clé': '勝負の分かれ目',
+  'À travailler': '練習するところ',
+  'imprécision': '手が少しあまい手',
+  'imprécisions': '手が少しあまい手',
+  'Précision de tes coups : <b>{} sur 100</b>. À 100, tu joues à chaque fois le meilleur coup.': '手の正確さ：<b>100点中{0}点</b>。100点なら、毎回ベストの手を指しています。',
   'erreur': '手がミス',
   'erreurs': '手がミス',
   'gaffe': '手が大きなミス',

@@ -2,7 +2,7 @@ import { Chess } from '../vendor/chess.js';
 import { pickEngine } from './engine.js';
 import { OPENINGS, matchingLines, nextMoves, ideaFor, openingName } from './openings.js';
 import { initVoices, setVoice, speak, speakAfter, shout, stopSpeaking, htmlToSpeech, voiceSupported, setTts, sayMove, setUseClips, recordedReady } from './voice.js';
-import { judge, brief, teaches, extraDepth, LEVEL_HELP, classLabel, frSan, winPct, scoreToCp, uciToMove, pieceInfo, playLine, hintFor, opportunityNote, nullMoveFen, findThreat, attackNotice, negate, fmtScore, evalWord } from './coach.js';
+import { judge, brief, gameAccuracy, teaches, extraDepth, LEVEL_HELP, classLabel, frSan, winPct, scoreToCp, uciToMove, pieceInfo, playLine, hintFor, opportunityNote, nullMoveFen, findThreat, attackNotice, negate, fmtScore, evalWord } from './coach.js';
 import { PUZZLES } from './puzzles.js';
 import { ENDGAMES } from './endgames.js';
 import { LESSONS } from './lessons.js';
@@ -104,6 +104,7 @@ const state = {
   hintStep: 0,
   mark: null,          // case mise en évidence : destination du coup recommandé par le coach
   notes: [],           // classement des coups du joueur, par index de demi-coup
+  losses: [],          // chances de gain perdues par chaque coup du joueur (sur 100), par index de demi-coup
   pre: null,           // analyse en cours de la position où le joueur doit jouer
   oppJob: null,
   reviewResolve: null,
@@ -128,6 +129,7 @@ const state = {
     player: saved.player ?? 'w',
     moves: Array.isArray(saved.moves) ? saved.moves : [],
     notes: Array.isArray(saved.notes) ? saved.notes : [],
+    losses: Array.isArray(saved.losses) ? saved.losses : [],
     errors: Array.isArray(saved.errors) ? saved.errors : [],
   },
   op: null,            // état du mode Ouvertures
@@ -146,7 +148,7 @@ let settingsBefore = null;
 const keepAuto = (...keys) => { if (settingsBefore) for (const k of keys) settingsBefore[k] = settings[k]; };
 
 // La partie du mode coach telle qu'on la met de côté ou qu'on la sauvegarde : coups, notes et erreurs relevées.
-const gameSnap = () => ({ player: state.player, moves: game.history(), notes: state.notes.slice(), errors: state.gameErrors.slice() });
+const gameSnap = () => ({ player: state.player, moves: game.history(), notes: state.notes.slice(), losses: state.losses.slice(), errors: state.gameErrors.slice() });
 
 function save() {
   try {
@@ -194,6 +196,7 @@ function setPosition(fen, player) {
   if (fen) game.load(fen); else game.reset();
   state.baseFen = fen || null;
   state.notes = [];
+  state.losses = [];
   state.redo = [];
   state.player = player;
   $('evalbar').classList.toggle('flipped', flipped());
@@ -682,12 +685,17 @@ function adjustHelp(way) {
 // progrès par rapport aux parties précédentes.
 function gameSummary(result) {
   const white = state.player === 'w';
-  const mine = state.notes.filter((cls, i) => cls && (i % 2 === 0) === white);
+  const isMine = (cls, i) => cls && (i % 2 === 0) === white;
+  const mine = state.notes.filter(isMine);
   if (mine.length < 5) return;
+  // Précision : seulement si la perte de chaque coup jugé est connue (pas une partie sauvegardée avant ce suivi).
+  const losses = state.notes.map((cls, i) => (isMine(cls, i) ? state.losses[i] : undefined)).filter((x) => typeof x === 'number');
+  const accuracy = losses.length === mine.length ? Math.round(gameAccuracy(losses)) : null;
   const count = (cls) => mine.filter((x) => x === cls).length;
   const parts = [plural(mine.length, t`coup joué`, t`coups joués`), plural(count('best'), t`meilleur coup`, t`meilleurs coups`),
-    plural(count('mistake'), t`erreur`, t`erreurs`), plural(count('blunder'), t`gaffe`, t`gaffes`)];
+    plural(count('inaccuracy'), t`imprécision`, t`imprécisions`), plural(count('mistake'), t`erreur`, t`erreurs`), plural(count('blunder'), t`gaffe`, t`gaffes`)];
   let html = `<p class="note">${t`<b>Bilan de la partie</b> : ${parts.join(t`, `)}.`}</p>`;
+  if (accuracy != null) html += `<p class="note">${t`Précision de tes coups : <b>${accuracy} sur 100</b>. À 100, tu joues à chaque fois le meilleur coup.`}</p>`;
   const errors = state.gameErrors.filter((e) => e.ply < game.history().length);
   // Un seul moment clé : l'erreur qui a coûté le plus cher. Une longue liste ne se retient pas.
   const key = [...errors].sort((a, b) => (b.loss || 0) - (a.loss || 0) || a.ply - b.ply)[0];
@@ -697,7 +705,10 @@ function gameSummary(result) {
   }
   const weak = weakestTheme(errors.map((e) => e.theme));
   if (weak) html += `<p class="note">${t`À travailler : <b>${weak.name}</b>. ${weak.tip}`}</p>`;
-  else if (!count('mistake') && !count('blunder')) html += `<p class="note">${t`Aucune erreur sérieuse : belle partie !`}</p>`;
+  // Jusqu'ici, le texte sert à la voix : à l'écran, ces chiffres sont montrés par le tableau (summaryCard).
+  // La suite (félicitations, progrès, réglages ajustés) s'affiche telle quelle sous le tableau.
+  const cut = html.length;
+  if (!weak && !count('mistake') && !count('blunder')) html += `<p class="note">${t`Aucune erreur sérieuse : belle partie !`}</p>`;
   // Progrès : les pièces laissées en prise, comparées aux parties précédentes (seulement quand c'est mieux).
   if (!state.logged && mine.length >= 15) {
     state.logged = true;
@@ -727,7 +738,7 @@ function gameSummary(result) {
         : t`Ton prochain adversaire sera un peu moins fort (${eloName(elo)}), pour des parties plus serrées.`}</p>`;
     }
   }
-  $('coachMsg').insertAdjacentHTML('beforeend', html);
+  $('coachMsg').insertAdjacentHTML('beforeend', summaryCard({ total: mine.length, count, accuracy, key, weak, more: html.slice(cut) }));
   if (settings.voice) speakAfter(htmlToSpeech(html));
   const actions = [];
   if (key && allMistakes().some((m) => m.fen === key.fen)) {
@@ -741,6 +752,27 @@ function gameSummary(result) {
   }
   actions.push({ label: t`Nouvelle partie`, onClick: newGame });
   setActions(actions);
+}
+
+// Le bilan à l'écran : la précision dans un anneau, la répartition des coups par qualité, puis le moment clé
+// et le thème à travailler.
+function summaryCard({ total, count, accuracy, key, weak, more }) {
+  const classes = ['best', 'good', 'inaccuracy', 'mistake', 'blunder'];
+  const moves = plural(total, t`coup joué`, t`coups joués`);
+  const ring = accuracy == null ? '' : `<svg class="sum-ring" viewBox="0 0 64 64" role="img" aria-label="${accuracy}">
+    <circle cx="32" cy="32" r="27"/><circle class="fill" cx="32" cy="32" r="27" pathLength="100" stroke-dasharray="${accuracy} 100" transform="rotate(-90 32 32)"/>
+    <text x="32" y="33" text-anchor="middle" dominant-baseline="middle">${accuracy}</text></svg>`;
+  const top = accuracy == null ? `<div class="sum-top"><div><b>${moves}</b></div></div>`
+    : `<div class="sum-top">${ring}<div><b>${t`Précision`}</b><span>${moves}</span></div></div>`;
+  const bar = classes.filter((c) => count(c)).map((c) => `<i class="${c}" style="flex:${count(c)}"></i>`).join('');
+  const rows = classes.map((c) => `<li class="${c}${count(c) ? '' : ' none'}"><span>${classLabel(c)}</span><b>${count(c)}</b></li>`).join('');
+  let facts = '';
+  if (key) {
+    const move = `${Math.floor(key.ply / 2) + 1}${key.ply % 2 ? '...' : '.'} ${frSan(key.san)}`;
+    facts += `<div class="sum-fact"><span>${t`Moment clé`}</span><div><b>${move}</b> <em class="${key.cls}">${classLabel(key.cls)}</em></div></div>`;
+  }
+  if (weak) facts += `<div class="sum-fact"><span>${t`À travailler`}</span><div><b>${weak.name}</b><small>${weak.tip}</small></div></div>`;
+  return `<div class="summary"><h3>${t`Bilan de la partie`}</h3>${top}<div class="sum-bar">${bar}</div><ul class="sum-counts">${rows}</ul>${facts}${more}</div>`;
 }
 
 function startPlayerTurn() {
@@ -872,6 +904,7 @@ async function playerMove(moveSpec) {
   if (verdict) {
     state.verdict = verdict;
     state.notes[ply] = verdict.cls;
+    state.losses[ply] = Math.max(0, verdict.loss || 0);
     // Erreur ou gaffe : elle compte pour le bilan de la partie et reviendra en exercice (sauf si tout était déjà perdu).
     if (state.mode === 'coach' && (verdict.cls === 'mistake' || verdict.cls === 'blunder') && verdict.bestUci
       && winPct(scoreToCp(preRes.score)) >= 15) {
@@ -932,12 +965,13 @@ function undo(retry) {
   const group = [];
   const pop = () => {
     const m = game.undo();
-    group.unshift({ san: m.san, note: state.notes[game.history().length] });
+    group.unshift({ san: m.san, note: state.notes[game.history().length], loss: state.losses[game.history().length] });
   };
   pop();
   if (game.turn() !== state.player) pop();
   state.redo.push(group);
   state.notes.length = Math.min(state.notes.length, game.history().length);
+  state.losses.length = Math.min(state.losses.length, game.history().length);
   if (search) {
     state.retry = { fen: game.fen(), hints: 0 };
     setCoach('', t`<p>Bonne idée de reprendre ton coup. Cherche d'abord par toi-même : quel coup évite le problème ? Je te donne un indice quand tu veux.</p>`,
@@ -956,6 +990,7 @@ function redo() {
   for (const m of group) {
     game.move(m.san);
     if (m.note) state.notes[game.history().length - 1] = m.note;
+    if (m.loss != null) state.losses[game.history().length - 1] = m.loss;
   }
   setCoach('', t`<p>Coup rétabli.</p>`, [], { silent: true });
   proceed();
@@ -1063,6 +1098,7 @@ function restoreCoach() {
   setPosition(null, stash.player);
   try { for (const san of stash.moves) game.move(san); } catch { game.reset(); }
   state.notes = stash.notes;
+  state.losses = Array.isArray(stash.losses) ? stash.losses : [];
   state.gameErrors = Array.isArray(stash.errors) ? stash.errors : [];
   state.leveled = game.isGameOver();   // une partie déjà finie ne compte pas deux fois
   state.logged = state.leveled;
@@ -1075,6 +1111,7 @@ function continueWithCoach() {
   abortAsync();
   state.stash = null;
   state.notes = [];
+  state.losses = [];
   state.redo = [];
   state.gameErrors = [];
   state.leveled = false;

@@ -798,3 +798,37 @@ html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
     max-height: calc(100dvh - var(--head) - 24px); overflow-y: auto; -webkit-overflow-scrolling: touch;
   }
 }
+
+/* Bilan de fin de partie : précision, répartition des coups par qualité, moment clé. */
+.summary { margin-top: 12px; padding: 12px; border-radius: 10px; background: var(--raise); }
+.summary h3 { margin: 0 0 10px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+#coachMsg .summary b { border: 0; }
+.sum-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.sum-top > div { display: flex; flex-direction: column; gap: 2px; }
+.sum-top b { font-size: 16px; }
+.sum-top span { font-size: 13px; color: var(--muted); }
+.sum-ring { width: 60px; height: 60px; flex: none; }
+.sum-ring circle { fill: none; stroke: var(--line); stroke-width: 6; }
+.sum-ring .fill { stroke: var(--accent); stroke-linecap: round; }
+.sum-ring text { fill: var(--text); font-size: 20px; font-weight: 700; }
+.sum-bar { display: flex; gap: 2px; height: 8px; border-radius: 4px; overflow: hidden; margin-bottom: 10px; }
+.sum-bar i { min-width: 4px; }
+.sum-bar .best, .sum-counts .best::before { background: var(--best); }
+.sum-bar .good, .sum-counts .good::before { background: var(--good); }
+.sum-bar .inaccuracy, .sum-counts .inaccuracy::before { background: var(--inaccuracy); }
+.sum-bar .mistake, .sum-counts .mistake::before { background: var(--mistake); }
+.sum-bar .blunder, .sum-counts .blunder::before { background: var(--blunder); }
+.sum-counts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; font-size: 13px; }
+.sum-counts li { display: flex; align-items: center; gap: 7px; }
+.sum-counts li::before { content: ""; width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.sum-counts span { flex: 1; }
+.sum-counts b { font-variant-numeric: tabular-nums; }
+.sum-counts .none { color: var(--muted); }
+.sum-counts .none b { font-weight: 400; }
+.sum-fact { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13.5px; }
+.sum-fact > span { display: block; margin-bottom: 2px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.sum-fact em { font-style: normal; font-size: 12px; font-weight: 700; margin-left: 4px; }
+.sum-fact em.mistake { color: var(--mistake); }
+.sum-fact em.blunder { color: var(--blunder); }
+.sum-fact small { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); }
+#coachMsg .summary .note { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--line); }
