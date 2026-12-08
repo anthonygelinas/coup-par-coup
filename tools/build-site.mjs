@@ -14,6 +14,7 @@
 import { cp, rm, mkdir, readFile, writeFile, access } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
+import { createHash } from 'node:crypto';
 import TEXTS from '../site/texts.mjs';
 
 const ORIGIN = 'https://chouki-chess.com';
@@ -36,6 +37,11 @@ for (const file of ['site.css', 'site.js', 'img']) {
   await cp(join(root, 'site', file), join(out, file), { recursive: true, filter: (src) => !src.endsWith('.DS_Store') });
 }
 const template = await readFile(join(root, 'site', 'page.html'), 'utf8');
+// Empreinte du style et du script, ajoutée à leur adresse (site.js?v=...) : le navigateur et Cloudflare les
+// gardent en cache plusieurs heures, et sans elle une page neuve tournerait avec un ancien script.
+const version = createHash('sha1')
+  .update(await readFile(join(root, 'site', 'site.css'))).update(await readFile(join(root, 'site', 'site.js')))
+  .digest('hex').slice(0, 8);
 const langs = Object.keys(TEXTS);
 const alternates = [...langs.map((l) => [TEXTS[l].htmlLang, address(l)]), ['x-default', address(DEFAULT)]];
 
@@ -64,6 +70,7 @@ for (const lang of langs) {
   const built = {
     lang,
     root: DEFAULT,
+    v: version,
     base,
     home: base || './',
     origin: ORIGIN,
