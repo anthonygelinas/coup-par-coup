@@ -49,6 +49,9 @@ const settings = {
   profile: saved.profile === 'custom' ? 'custom' : null,   // 'custom' : réglages faits à la main dans l'assistant
   routine: saved.routine ?? false,       // rappel avant chaque coup : échecs, prises, menaces
   encourage: saved.encourage ?? (saved.elo ?? 1500) < 1400,   // féliciter les bons réflexes en nommant le principe suivi
+  // Bilan de partie chiffré (précision, compte des coups par qualité). Sans lui, le bilan reste court et
+  // encourageant : c'est le choix par défaut pour ceux qui apprennent.
+  stats: saved.stats ?? (saved.elo ?? 1500) >= 1400,
   autoLevel: saved.autoLevel ?? true,    // la force de l'adversaire suit tes résultats
   autoHelp: saved.autoHelp ?? true,      // l'aide du coach (rappel, menaces) s'allège ou se renforce selon tes parties
   // Un niveau a déjà été choisi (sinon la séance du jour le demande avant la première partie).
@@ -694,17 +697,24 @@ function gameSummary(result) {
   const count = (cls) => mine.filter((x) => x === cls).length;
   const parts = [plural(mine.length, t`coup joué`, t`coups joués`), plural(count('best'), t`meilleur coup`, t`meilleurs coups`),
     plural(count('inaccuracy'), t`imprécision`, t`imprécisions`), plural(count('mistake'), t`erreur`, t`erreurs`), plural(count('blunder'), t`gaffe`, t`gaffes`)];
-  let html = `<p class="note">${t`<b>Bilan de la partie</b> : ${parts.join(t`, `)}.`}</p>`;
-  if (accuracy != null) html += `<p class="note">${t`Précision de tes coups : <b>${accuracy} sur 100</b>. À 100, tu joues à chaque fois le meilleur coup.`}</p>`;
+  // Bilan court et encourageant (débutants, enfants) : ni note ni compte d'erreurs. Le moment clé et le thème
+  // restent proposés par les boutons ; le texte ne retient que ce qui a bien marché et une piste pour la suite.
+  const cheer = !settings.stats;
+  const goodMoves = count('best') + count('good');
+  const head = result === 'win' ? t`Quelle belle victoire !` : result === 'draw' ? t`Belle partie !` : t`Bravo d'avoir joué jusqu'au bout !`;
+  const goodLine = goodMoves >= 3 ? t`Tu as joué <b>${goodMoves}</b> bons coups.` : '';
+  let html = cheer ? `<p class="note">${head}${goodLine ? ` ${goodLine}` : ''}</p>`
+    : `<p class="note">${t`<b>Bilan de la partie</b> : ${parts.join(t`, `)}.`}</p>`;
+  if (!cheer && accuracy != null) html += `<p class="note">${t`Précision de tes coups : <b>${accuracy} sur 100</b>. À 100, tu joues à chaque fois le meilleur coup.`}</p>`;
   const errors = state.gameErrors.filter((e) => e.ply < game.history().length);
   // Un seul moment clé : l'erreur qui a coûté le plus cher. Une longue liste ne se retient pas.
   const key = [...errors].sort((a, b) => (b.loss || 0) - (a.loss || 0) || a.ply - b.ply)[0];
-  if (key) {
+  if (key && !cheer) {
     const move = `${Math.floor(key.ply / 2) + 1}${key.ply % 2 ? '...' : '.'} ${frSan(key.san)}`;
     html += `<p class="note">${t`Le moment clé : <b>${move}</b> (${lower(classLabel(key.cls))}). C'est la position à retravailler en premier.`}</p>`;
   }
   const weak = weakestTheme(errors.map((e) => e.theme));
-  if (weak) html += `<p class="note">${t`À travailler : <b>${weak.name}</b>. ${weak.tip}`}</p>`;
+  if (weak) html += `<p class="note">${cheer ? t`Pour progresser encore : <b>${weak.name}</b>. ${weak.tip}` : t`À travailler : <b>${weak.name}</b>. ${weak.tip}`}</p>`;
   // Jusqu'ici, le texte sert à la voix : à l'écran, ces chiffres sont montrés par le tableau (summaryCard).
   // La suite (félicitations, progrès, réglages ajustés) s'affiche telle quelle sous le tableau.
   const cut = html.length;
@@ -738,7 +748,8 @@ function gameSummary(result) {
         : t`Ton prochain adversaire sera un peu moins fort (${eloName(elo)}), pour des parties plus serrées.`}</p>`;
     }
   }
-  $('coachMsg').insertAdjacentHTML('beforeend', summaryCard({ total: mine.length, count, accuracy, key, weak, more: html.slice(cut) }));
+  $('coachMsg').insertAdjacentHTML('beforeend', cheer ? cheerCard({ head, goodLine, weak, more: html.slice(cut) })
+    : summaryCard({ total: mine.length, count, accuracy, key, weak, more: html.slice(cut) }));
   if (settings.voice) speakAfter(htmlToSpeech(html));
   const actions = [];
   if (key && allMistakes().some((m) => m.fen === key.fen)) {
@@ -752,6 +763,14 @@ function gameSummary(result) {
   }
   actions.push({ label: t`Nouvelle partie`, onClick: newGame });
   setActions(actions);
+}
+
+// Le bilan court des débutants : un bravo, les bons coups joués, une seule piste pour la suite.
+function cheerCard({ head, goodLine, weak, more }) {
+  const star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
+  const good = goodLine ? `<p class="cheer-good">${star}<span>${goodLine}</span></p>` : '';
+  const next = weak ? `<div class="sum-fact"><span>${t`Pour progresser encore`}</span><div><b>${weak.name}</b><small>${weak.tip}</small></div></div>` : '';
+  return `<div class="summary cheer"><p class="cheer-head">${head}</p>${good}${next}${more}</div>`;
 }
 
 // Le bilan à l'écran : la précision dans un anneau, la répartition des coups par qualité, puis le moment clé
@@ -2645,6 +2664,8 @@ function initControls() {
   $('routineOn').onchange = (e) => { settings.routine = e.target.checked; save(); renderRoutine(); };
   $('encourage').checked = settings.encourage;
   $('encourage').onchange = (e) => { settings.encourage = e.target.checked; save(); };
+  $('stats').checked = settings.stats;
+  $('stats').onchange = (e) => { settings.stats = e.target.checked; save(); };
   $('autoLevel').checked = settings.autoLevel;
   $('autoLevel').onchange = (e) => { settings.autoLevel = e.target.checked; save(); };
   $('autoHelp').checked = settings.autoHelp;
@@ -2702,6 +2723,7 @@ function initControls() {
     $('autoLevel').checked = settings.autoLevel;
     $('autoHelp').checked = settings.autoHelp;
     $('encourage').checked = settings.encourage;
+    $('stats').checked = settings.stats;
     applyTheme();
     renderBoard();
     $('showEval').checked = settings.showEval;
@@ -2824,6 +2846,8 @@ function applyLevel(l) {
   $('routineOn').checked = l.routine;
   settings.encourage = !!l.encourage;
   $('encourage').checked = settings.encourage;
+  settings.stats = !!l.stats;
+  $('stats').checked = settings.stats;
   $('detail').value = l.detail;
   $('maxLine').value = l.maxLine;
   $('maxLine').oninput();   // met à jour le libellé et enregistre

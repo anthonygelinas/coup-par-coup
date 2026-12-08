@@ -88,6 +88,8 @@ export default {
   'Aucun coup joué.': 'Noch kein Zug gespielt.',
   'Appliquer': 'Übernehmen',
   'Profils': 'Profile',
+  'Afficher les chiffres dans le bilan de partie': 'Zahlen in der Partiebilanz anzeigen',
+  "À la fin d'une partie, le bilan montre la précision et le compte des coups par qualité. Sans cette option, il reste court et encourageant": 'Am Ende einer Partie zeigt die Bilanz deine Genauigkeit und die Zahl der Züge nach Qualität. Ohne diese Option bleibt sie kurz und ermutigend',
   'Féliciter les bons réflexes': 'Gute Reflexe loben',
   'Quand ton coup suit un principe (sortir une pièce, contrôler le centre, roquer), le coach te félicite et nomme ce principe': 'Wenn dein Zug einem Prinzip folgt (eine Figur entwickeln, das Zentrum kontrollieren, rochieren), lobt dich der Coach und nennt das Prinzip',
 

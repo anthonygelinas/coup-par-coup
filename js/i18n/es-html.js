@@ -68,6 +68,8 @@ export default {
   "Aucun coup joué.": "Todavía no se ha hecho ninguna jugada.",
   "Appliquer": "Aplicar",
   "Profils": "Perfiles",
+  "Afficher les chiffres dans le bilan de partie": "Mostrar las cifras en el resumen de la partida",
+  "À la fin d'une partie, le bilan montre la précision et le compte des coups par qualité. Sans cette option, il reste court et encourageant": "Al final de una partida, el resumen muestra tu precisión y el número de jugadas según su calidad. Sin esta opción, es breve y alentador",
   "Féliciter les bons réflexes": "Felicitar los buenos reflejos",
   "Quand ton coup suit un principe (sortir une pièce, contrôler le centre, roquer), le coach te félicite et nomme ce principe": "Cuando tu jugada sigue un principio (sacar una pieza, controlar el centro, enrocar), el entrenador te felicita y nombra ese principio",
   "Mon parcours": "Mi recorrido",

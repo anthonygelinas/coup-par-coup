@@ -683,15 +683,16 @@ function drawText(reasonKey) {
 // Aide du coach à chaque niveau proposé (js/app.js y ajoute le nom et la description affichés) :
 //   help : aide sur les menaces ('warn' avertit, 'ask' questionne, 'serious' ne questionne que sur les menaces
 //   graves, 'off') ; routine : rappel avant chaque coup ; encourage : félicitations qui nomment le principe ;
-//   detail : ce que le coach détaille ; maxLine : longueur des suites montrées.
+//   detail : ce que le coach détaille ; maxLine : longueur des suites montrées ; stats : bilan de partie chiffré
+//   (précision, compte des coups par qualité) au lieu du bilan court et encourageant des débutants.
 export const LEVEL_HELP = [
   { elo: 800, help: 'warn', routine: true, encourage: true, detail: 'mistakes', maxLine: 2 },
   { elo: 1200, help: 'ask', routine: false, encourage: true, detail: 'mistakes', maxLine: 3 },
-  { elo: 1600, help: 'serious', routine: false, detail: 'mistakes', maxLine: 3 },
-  { elo: 2000, help: 'off', routine: false, detail: 'all', maxLine: 4 },
-  { elo: 2300, help: 'off', routine: false, detail: 'all', maxLine: 5 },
-  { elo: 2700, help: 'off', routine: false, detail: 'all', maxLine: 5 },
-  { elo: 3200, help: 'off', routine: false, detail: 'all', maxLine: 5 },
+  { elo: 1600, help: 'serious', routine: false, detail: 'mistakes', maxLine: 3, stats: true },
+  { elo: 2000, help: 'off', routine: false, detail: 'all', maxLine: 4, stats: true },
+  { elo: 2300, help: 'off', routine: false, detail: 'all', maxLine: 5, stats: true },
+  { elo: 2700, help: 'off', routine: false, detail: 'all', maxLine: 5, stats: true },
+  { elo: 3200, help: 'off', routine: false, detail: 'all', maxLine: 5, stats: true },
 ];
 
 // Les rappels de principe (dame sortie tôt, pièce rejouée, pion du bord) s'adressent à ceux qui apprennent :

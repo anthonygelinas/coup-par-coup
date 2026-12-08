@@ -69,6 +69,8 @@ export default {
   "Aucun coup joué.": "目前还没有走棋。",
   "Appliquer": "应用",
   "Profils": "档案",
+  "Afficher les chiffres dans le bilan de partie": "在对局总结中显示数据",
+  "À la fin d'une partie, le bilan montre la précision et le compte des coups par qualité. Sans cette option, il reste court et encourageant": "对局结束后，总结会显示你的精确度和各类着法的数量。关闭此选项时，总结会简短并以鼓励为主",
   "Féliciter les bons réflexes": "表扬好习惯",
   "Quand ton coup suit un principe (sortir une pièce, contrôler le centre, roquer), le coach te félicite et nomme ce principe": "当你的着法符合某条原则（出子、控制中心、王车易位）时，教练会表扬你，并说出这条原则",
   "Mon parcours": "我的学习路线",

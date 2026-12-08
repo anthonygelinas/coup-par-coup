@@ -88,6 +88,8 @@ export default {
   'Aucun coup joué.': 'No moves played yet.',
   'Appliquer': 'Apply',
   'Profils': 'Profiles',
+  'Afficher les chiffres dans le bilan de partie': 'Show the numbers in the game summary',
+  "À la fin d'une partie, le bilan montre la précision et le compte des coups par qualité. Sans cette option, il reste court et encourageant": 'At the end of a game, the summary shows your accuracy and the count of moves by quality. Without this option, it stays short and encouraging',
   'Féliciter les bons réflexes': 'Praise good instincts',
   'Quand ton coup suit un principe (sortir une pièce, contrôler le centre, roquer), le coach te félicite et nomme ce principe': 'When your move follows a principle (bringing out a piece, controlling the centre, castling), the coach praises you and names that principle',
 

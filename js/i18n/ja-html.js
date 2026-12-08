@@ -88,6 +88,8 @@ export default {
   'Aucun coup joué.': 'まだ1手も指されていません。',
   'Appliquer': '適用',
   'Profils': 'プロフィール',
+  'Afficher les chiffres dans le bilan de partie': 'ゲームのまとめに数字を表示する',
+  "À la fin d'une partie, le bilan montre la précision et le compte des coups par qualité. Sans cette option, il reste court et encourageant": 'ゲームが終わると、まとめに正確さと手の質ごとの数が表示されます。このオプションを切ると、短くてはげましてくれるまとめになります',
   'Féliciter les bons réflexes': '良い判断をほめる',
   'Quand ton coup suit un principe (sortir une pièce, contrôler le centre, roquer), le coach te félicite et nomme ce principe': 'あなたの手が原則（駒を出す、中央をコントロールする、キャスリングする）に合っているとき、コーチがほめて、その原則の名前を教えます',
 
