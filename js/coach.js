@@ -663,6 +663,8 @@ function ownMerits(args, move, dogma = true) {
     if (x.kind === 'save' || x.kind === 'dodge') {
       const from = x.kind === 'save' ? x.square : args.bestMove.from;
       const sq = move.from === from ? move.to : from;
+      // La pièce attaquée a été échangée contre une pièce qui la vaut : le coup joué s'en est occupé aussi.
+      if (move.from === from && move.captured && VALUES[move.captured] >= VALUES[move.piece]) return false;
       const p = after.get(sq);
       return !p || p.color !== move.color || enPrise(after, { ...p, square: sq });
     }

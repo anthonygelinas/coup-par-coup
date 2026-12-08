@@ -408,4 +408,10 @@ export default [
     oui: [/classe=good/], non: [/Avancer le pion f/], note: 'aucun échec ne profite de la poussée : pas de rappel' },
   { nom: 'piece-clouee-menacee', niveau: 'debutant', fen: 'r3k2r/ppp2ppp/4b3/8/5P2/2N5/PPP3PP/R3R1K1 b kq - 0 1', coups: 'a6 a3 h6',
     oui: [/\[menace\] avertissement : Il menace f5 : ton fou en e6 serait attaqué et ne pourrait pas se sauver/, /ton fou en e6 se fait enfermer : après f5/] },
+
+  // ----- Partie d'un joueur : commentaires faux relevés à la relecture -----
+  { nom: 'echange-de-dames-pas-dame-attaquee', niveau: 'club', fen: '1r3rk1/pP1R2pp/2Q1qp2/4p3/1Pb1Pn2/2N1RN2/2P2PPP/6K1 w - - 3 22', coups: 'Qxe6+',
+    non: [/ta dame en c6 était attaquée/, /mettait à l'abri ta dame/], note: 'la dame attaquée a été échangée : ce n\'est pas ce qui manquait au coup' },
+  { nom: 'echec-decouverte-piece-pas-en-prise', niveau: 'club', fen: '1r6/1P1k3p/p2N1p2/4pPn1/1P6/3R4/2P2PPP/6K1 w - - 1 32', coups: 'Ne4+',
+    non: [/est attaqué et pas assez défendu/], note: 'le roi est en échec par la tour : le cavalier ne peut pas être pris' },
 ];

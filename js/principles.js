@@ -590,8 +590,11 @@ export function critiques({ fenBefore, move, line = [], best = [], severe = fals
     const already = new Set(hanging(before, me).map((p) => p.square));
     // Une pièce qui vient de prendre une pièce de même valeur n'est pas « en prise » : c'est un échange.
     const traded = move.captured && VALUE[move.captured] >= VALUE[move.piece];
+    // Si le coup donne échec, une pièce n'est « en prise » que si la prendre pare l'échec : sinon l'adversaire
+    // doit d'abord s'occuper de son roi (échec à la découverte, par exemple), et la pièce pourra repartir.
+    const takeable = after.isCheck() ? new Set(after.moves({ verbose: true }).filter((m) => m.captured).map((m) => m.to)) : null;
     const loose = hanging(after, me).find((p) => !already.has(p.square) && !(chased && p.square === move.to)
-      && !(traded && p.square === move.to));
+      && !(traded && p.square === move.to) && !(takeable && !takeable.has(p.square)));
     if (loose) {
       const L = pieceInfo(loose.type);
       out.push(t`${cap(L.poss)} ${L.name} en ${loose.square} est attaqué${fem(L)} et pas assez défendu${fem(L)}.`);
