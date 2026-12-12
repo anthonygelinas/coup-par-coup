@@ -1,5 +1,6 @@
 import { Chess } from '../vendor/chess.js';
 import { pickEngine } from './engine.js';
+import { opponentParams, humanMove, pickCheese, cheeseMove } from './opponent.js';
 import { OPENINGS, matchingLines, nextMoves, ideaFor, openingName } from './openings.js';
 import { initVoices, setVoice, speak, speakAfter, shout, stopSpeaking, htmlToSpeech, voiceSupported, setTts, sayMove, setUseClips, recordedReady } from './voice.js';
 import { judge2, brief2, hintFor2, findThreat2, opportunityNote2 } from './coach2.js';
@@ -131,6 +132,7 @@ const state = {
   demoToken: 0,
   mode: 'coach',       // coach | opening | tactics | endgame | lesson
   baseFen: null,       // position de départ si ce n'est pas la position initiale
+  cheese: null,        // plan de mat rapide de l'adversaire dans cette partie (js/opponent.js), ou null
   ask: null,           // question en cours : « que menace l'adversaire ? »
   tac: null,           // état du mode Tactiques
   eg: null,            // état du mode Finales
@@ -177,18 +179,6 @@ function eloName(elo) {
   const name = elo < 1000 ? t`Débutant` : elo < 1400 ? t`Novice` : elo < 1800 ? t`Joueur de club`
     : elo < 2200 ? t`Fort joueur` : elo < 2500 ? t`Maître` : t`Grand maître`;
   return `${name} · ~${elo}`;
-}
-
-function opponentParams(elo) {
-  if (elo >= 3200) {
-    return { options: { UCI_LimitStrength: false, 'Skill Level': 20 }, go: 'movetime 1500' };
-  }
-  if (elo >= 1400) {
-    return { options: { UCI_LimitStrength: true, UCI_Elo: Math.min(elo, 3190), 'Skill Level': 20 }, go: 'movetime 700' };
-  }
-  // Sous le minimum de Stockfish (1320) : niveau 0 avec une profondeur très limitée.
-  const depth = Math.max(1, Math.round((elo - 700) / 100));
-  return { options: { UCI_LimitStrength: false, 'Skill Level': 0 }, go: `depth ${depth}` };
 }
 
 // ---------- Aides ----------
@@ -763,7 +753,7 @@ function gameSummary(result) {
   }
   // La force de l'adversaire suit le résultat, pour viser des parties serrées.
   if (settings.autoLevel && !state.leveled && result !== 'draw' && game.history().length >= 20) {
-    const elo = Math.max(800, Math.min(3200, settings.elo + (result === 'win' ? 100 : -100)));
+    const elo = Math.max(500, Math.min(3200, settings.elo + (result === 'win' ? 100 : -100)));
     if (elo !== settings.elo) {
       state.leveled = true;
       setElo(elo);
@@ -885,7 +875,11 @@ async function opponentTurn(job) {
   if (gen !== state.gen || !res) return;
   state.oppJob = null;
   state.arrows = state.arrows.filter((a) => a.color === 'green'); // la menace n'est plus d'actualité
-  game.move(uciToMove(res.best));
+  // Aux bas niveaux, l'adversaire est parfois distrait, comme un vrai débutant (js/opponent.js).
+  // Aux plus bas niveaux, il tente parfois un mat rapide en ouverture (le coup du berger) : à l'élève de le parer.
+  const cheese = state.mode === 'coach' ? cheeseMove(game, state.cheese) : null;
+  const slip = !cheese && state.mode !== 'endgame' ? humanMove(game, settings.elo) : null;
+  game.move(cheese ? cheese.san : slip ? slip.san : uciToMove(res.best));
   proceed();
 }
 
@@ -1062,6 +1056,7 @@ function newGame() {
   state.logged = false;
   state.coachMemory = {};
   setPosition(null, settings.color === 'r' ? (Math.random() < 0.5 ? 'w' : 'b') : settings.color);
+  state.cheese = pickCheese(settings.elo, state.player === 'w' ? 'b' : 'w');
   coach.newGame();
   opponent.newGame();
   $('evalbar').classList.toggle('flipped', flipped());
