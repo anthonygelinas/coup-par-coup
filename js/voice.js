@@ -10,6 +10,10 @@ import { lang, grammar } from './lang.js';
 export { htmlToSpeech, sayMove };
 
 const synth = window.speechSynthesis;
+// App Android : la WebView n'a pas de voix (speechSynthesis absent). La voix de l'appareil passe alors par le
+// plugin natif de synthèse vocale (@capacitor-community/text-to-speech), enregistré par l'app. Sur iOS et
+// dans un navigateur, speechSynthesis existe et le plugin n'est pas utilisé.
+const native = !synth && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.TextToSpeech || null;
 let voices = [];
 let chosen = null;
 const FALLBACK_LANG = grammar.speech;   // sans voix trouvée : langue demandée au navigateur
@@ -28,7 +32,7 @@ function loadVoices() {
   voices.sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
 }
 
-export const voiceSupported = () => !!synth;
+export const voiceSupported = () => !!(synth || native);
 
 export function initVoices(onChange) {
   if (!synth) return;
@@ -224,7 +228,16 @@ function playUrl(url) {
   });
 }
 
+// Voix native (Android) : speak se termine quand la phrase est dite, ou en erreur si elle est coupée.
+function nativeSay(text, { rate = 1, pitch = 1 } = {}) {
+  return new Promise((resolve) => {
+    current = { stop: () => { Promise.resolve(native.stop()).catch(() => {}); resolve(); } };
+    native.speak({ text, lang: FALLBACK_LANG, rate, pitch, volume: 1 }).then(resolve, resolve);
+  });
+}
+
 function browserSay(text) {
+  if (native && text) return nativeSay(text, { rate: 1.05 });
   return new Promise((resolve) => {
     if (!synth || !text) { resolve(); return; }
     const u = new SpeechSynthesisUtterance(text);
@@ -284,6 +297,7 @@ async function playLoud(url) {
 }
 
 function loudSay(text) {
+  if (native) return native.speak({ text, lang: FALLBACK_LANG, rate: 0.9, pitch: 1.25, volume: 1 }).catch(() => {});
   return new Promise((resolve) => {
     if (!synth) { resolve(); return; }
     const u = new SpeechSynthesisUtterance(text);
@@ -363,6 +377,7 @@ function stopLocal() {
   current = null;
   if (playing) playing.stop();
   if (synth && !shouting) synth.cancel();
+  if (native && !shouting) Promise.resolve(native.stop()).catch(() => {});
   setSpeaking(false);
 }
 

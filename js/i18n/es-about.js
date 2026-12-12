@@ -5,7 +5,6 @@ export default {
   "dessin des pièces, par Colin M.L. Burnett": "dibujo de las piezas, por Colin M.L. Burnett",
   "problèmes tactiques": "problemas de táctica",
   'police de caractères': 'tipografía',
-  "enveloppe de l'app iOS": "envoltorio de la app para iOS",
   "À propos": "Acerca de",
   "Fermer": "Cerrar",
   "version {}": "versión {0}",
@@ -18,4 +17,7 @@ export default {
   "Code source :": "Código fuente:",
   "Composants": "Componentes",
   "À propos et licences": "Acerca de y licencias",
+  'enveloppe des apps iOS et Android': 'envoltorio de las apps para iOS y Android',
+  'voix de l\'appareil dans l\'app Android': 'voz del dispositivo en la app para Android',
+  'bouton Retour dans l\'app Android': 'botón Atrás en la app para Android',
 };

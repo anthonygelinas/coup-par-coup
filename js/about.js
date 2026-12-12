@@ -13,7 +13,9 @@ const PARTS = [
   ['cburnett', t`dessin des pièces, par Colin M.L. Burnett`, 'GPLv2+', 'https://github.com/lichess-org/lila/tree/master/public/piece/cburnett'],
   ['Lichess', t`problèmes tactiques`, 'CC0', 'https://database.lichess.org/#puzzles'],
   ['Fredoka', t`police de caractères`, 'OFL 1.1', 'https://github.com/hafontia/Fredoka-One'],
-  ['Capacitor', t`enveloppe de l'app iOS`, 'MIT', 'https://capacitorjs.com'],
+  ['Capacitor', t`enveloppe des apps iOS et Android`, 'MIT', 'https://capacitorjs.com'],
+  ['Capacitor App', t`bouton Retour dans l'app Android`, 'MIT', 'https://capacitorjs.com'],
+  ['Capacitor Text to Speech', t`voix de l'appareil dans l'app Android`, 'MIT', 'https://github.com/capacitor-community/text-to-speech'],
 ];
 
 let modal = null;

@@ -2,5 +2,11 @@
   "appId": "com.anthonygelinas.coupparcoup",
   "appName": "Chouki Chess",
   "webDir": "www",
-  "backgroundColor": "#1f1d1a"
+  "backgroundColor": "#1f1d1a",
+  "plugins": {
+    "SystemBars": {
+      "style": "DARK",
+      "initialViewportFitValueHint": "cover"
+    }
+  }
 }

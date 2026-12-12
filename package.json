@@ -12,6 +12,8 @@
     "app": "node tools/build-app.mjs",
     "ios": "npm run app && cap sync ios",
     "ios:ouvrir": "cap open ios",
+    "android": "npm run app && cap sync android && node tools/android-res.mjs",
+    "android:ouvrir": "cap open android",
     "voix:en": "COACH_LANG=en node --env-file-if-exists=.env tools/record-voice.mjs",
     "captures": "node tools/screenshots.mjs",
     "visuels": "node tools/store-art.mjs",
@@ -29,9 +31,12 @@
     "site:images": "node tools/site-images.mjs"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.17.0"
+    "@anthropic-ai/sdk": "^1.17.0",
+    "@capacitor-community/text-to-speech": "^8.0.2",
+    "@capacitor/app": "^9.0.2"
   },
   "devDependencies": {
+    "@capacitor/android": "^9.1.1",
     "@capacitor/cli": "^9.1.0",
     "@capacitor/core": "^9.1.0",
     "@capacitor/ios": "^9.1.0"

@@ -5,7 +5,6 @@ export default {
   'dessin des pièces, par Colin M.L. Burnett': '駒のデザイン（Colin M.L. Burnett 作）',
   'problèmes tactiques': 'タクティクス問題',
   'police de caractères': 'フォント',
-  "enveloppe de l'app iOS": 'iOSアプリのラッパー',
   'À propos': 'このアプリについて',
   'Fermer': '閉じる',
   'version {}': 'バージョン {0}',
@@ -18,4 +17,7 @@ export default {
   'Code source :': 'ソースコード：',
   'Composants': 'コンポーネント',
   'À propos et licences': 'このアプリについてとライセンス',
+  'enveloppe des apps iOS et Android': 'iOS・Androidアプリのラッパー',
+  'voix de l\'appareil dans l\'app Android': 'Androidアプリでの端末の音声',
+  'bouton Retour dans l\'app Android': 'Androidアプリの戻るボタン',
 };

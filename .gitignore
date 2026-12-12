@@ -11,9 +11,13 @@ tests/resultats/
 audio/
 online/audio/
 ios/
+# Projet Android généré par Capacitor (npx cap add android) : icônes refaites par tools/android-res.mjs
+android/
 appstore/
 # Notes personnelles : idées futures
 IDEES.md
 # Gros corpus du banc du coach (tools/bench/corpus.mjs --dir) : régénérable, trop lourd pour git
 tools/bench/corpus-large/
 tools/bench/reference-corpus-large.json
+# Réglages de l’éditeur (JetBrains)
+.idea/

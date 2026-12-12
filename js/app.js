@@ -3622,6 +3622,23 @@ function toggleHeadMenu(open = !$('headTools').classList.contains('open')) {
   $('btnMenu').setAttribute('aria-expanded', open);
 }
 
+// Bouton Retour d'Android (app) : il ferme d'abord la fenêtre ouverte (À propos, réglages), puis revient à
+// l'accueil (en gardant la partie, comme le bouton Accueil) ; à l'accueil, il ferme l'assistant de partie,
+// et seulement ensuite l'app. Sans cela, Retour quittait l'app au milieu d'une partie.
+const capApp = globalThis.Capacitor && globalThis.Capacitor.Plugins && globalThis.Capacitor.Plugins.App;
+if (capApp && globalThis.Capacitor.getPlatform && globalThis.Capacitor.getPlatform() === 'android') {
+  capApp.addListener('backButton', () => {
+    const about = document.getElementById('aboutModal');
+    if (about && !about.hidden) { document.getElementById('aboutClose').click(); return; }
+    if (!$('home').hidden) {
+      if (wiz) { closeWizard(); return; }
+      capApp.exitApp();
+      return;
+    }
+    goHome();
+  });
+}
+
 // Dans l'app iOS, pincer l'écran ne zoome pas la page : sans barre d'adresse, on ne peut pas en ressortir facilement.
 for (const type of ['gesturestart', 'gesturechange']) document.addEventListener(type, (e) => e.preventDefault());
 

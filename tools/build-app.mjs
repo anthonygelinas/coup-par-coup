@@ -1,4 +1,4 @@
-// Prépare le contenu de l'app iOS : copie dans www/ uniquement ce que l'app embarque (la page, le moteur
+// Prépare le contenu des apps iOS et Android : copie dans www/ uniquement ce que l'app embarque (la page, le moteur
 // d'échecs, les pièces et les enregistrements de la voix), sans le serveur, les outils ni les clés.
 // Lancer : npm run app
 //
@@ -27,10 +27,14 @@ for (const item of items) {
 }
 // Même liste de composants que la version en ligne, mais ici tout est embarqué : rien n'est chargé d'un CDN.
 const licences = (await readFile(join(root, 'online', 'LICENCES.txt'), 'utf8')).replace(/, chargé depuis [\w.]+/g, ', inclus dans l\'app');
-// L'app iOS embarque en plus Capacitor et sa couche Cordova : leurs licences demandent d'en livrer le texte
+// Les apps embarquent en plus Capacitor et sa couche Cordova (et, sur Android, le plugin de voix) : leurs licences demandent d'en livrer le texte
 // (vendor/capacitor-LICENSE.txt et vendor/cordova-LICENSE.txt, copiés avec le dossier vendor).
-const shell = `- Capacitor 9 (enveloppe de l'app iOS), © Drifty Co. : licence MIT, texte dans vendor/capacitor-LICENSE.txt.
+const shell = `- Capacitor 9 (enveloppe des apps iOS et Android), © Drifty Co. : licence MIT, texte dans vendor/capacitor-LICENSE.txt.
   https://capacitorjs.com
+- Capacitor App (bouton Retour dans l'app Android), © Drifty Co. : licence MIT, même texte que Capacitor.
+- Capacitor Text to Speech (voix de l'appareil dans l'app Android), © Robin Genz : licence MIT, texte dans
+  vendor/capacitor-text-to-speech-LICENSE.txt.
+  https://github.com/capacitor-community/text-to-speech
 - Apache Cordova (couche de compatibilité incluse dans Capacitor) : licence Apache 2.0, texte dans vendor/cordova-LICENSE.txt.
   https://cordova.apache.org
 `;

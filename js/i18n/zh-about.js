@@ -6,7 +6,6 @@ export default {
   "dessin des pièces, par Colin M.L. Burnett": "棋子图案，作者 Colin M.L. Burnett",
   "problèmes tactiques": "战术习题",
   'police de caractères': '字体',
-  "enveloppe de l'app iOS": "iOS 应用外壳",
   "À propos": "关于",
   "Fermer": "关闭",
   "version {}": "版本 {0}",
@@ -19,4 +18,7 @@ export default {
   "Code source :": "源代码：",
   "Composants": "组件",
   "À propos et licences": "关于与许可证",
+  'enveloppe des apps iOS et Android': 'iOS 和 Android 应用外壳',
+  'voix de l\'appareil dans l\'app Android': 'Android 应用中的设备语音',
+  'bouton Retour dans l\'app Android': 'Android 应用中的返回键',
 };
